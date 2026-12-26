@@ -676,3 +676,168 @@ function App() {
                         .filter(p => ubicaciones[p.id] === nivel.id)
                         .map(p => tarjeta(p, true))}
                       <span className="drop-hint">
+                        Arrastra los personajes hasta aquí
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <aside className="gallery">
+              <div className="gallery-heading">
+                <span className="editor-label">COLECCIÓN DE PERSONAJES</span>
+                <h3>Personajes disponibles</h3>
+                <span className="character-count">
+                  {disponibles.length} disponibles de {personajes.length}
+                </span>
+              </div>
+              <input
+                className="search-input"
+                value={busqueda}
+                onChange={evento => setBusqueda(evento.target.value)}
+                placeholder="Buscar personaje..."
+              />
+              <div className="character-gallery">
+                {disponibles.map(p => tarjeta(p))}
+                {disponibles.length === 0 && (
+                  <p className="empty-message">No hay personajes disponibles.</p>
+                )}
+              </div>
+              <p className="gallery-note">
+                Arrastra cada personaje al nivel deseado. Haz doble clic en uno
+                clasificado para devolverlo.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        {/* POTENCIALES DE LA ORDEN */}
+        <section className="potenciales-section" id="potenciales">
+          <div className="section-heading">
+            <span>✦ REGISTRO DE LA ORDEN</span>
+            <h2>Potenciales de tu cuenta.</h2>
+            <p>
+              Escribe solo el número (0 a 10) y la P se añade sola. Deja vacío
+              lo que no tengas.
+            </p>
+          </div>
+
+          <div className="potenciales-panel">
+            <div className="potenciales-toolbar">
+              <div className="potenciales-inputs">
+                <input
+                  className="potenciales-name-input"
+                  value={nombreJugador}
+                  onChange={e => setNombreJugador(e.target.value)}
+                  maxLength={35}
+                  placeholder="Tu nombre o nick en la Orden..."
+                />
+                <input
+                  className="search-input potenciales-search"
+                  value={busquedaPotencial}
+                  onChange={e => setBusquedaPotencial(e.target.value)}
+                  placeholder="Buscar personaje..."
+                />
+              </div>
+
+              <div className="potenciales-actions">
+                <button
+                  className="reset-button"
+                  onClick={vaciarPlantillaPotenciales}
+                >
+                  Vaciar plantilla
+                </button>
+                <button
+                  className="create-image-button"
+                  onClick={crearImagenPotenciales}
+                  disabled={creandoImagenPotenciales}
+                >
+                  {creandoImagenPotenciales ? 'Creando...' : 'Crear imagen'}
+                </button>
+              </div>
+            </div>
+
+            <div className="potenciales-export" ref={areaPotencialesRef}>
+              <div className="export-header">
+                <div className="export-title-info">
+                  <span className="editor-label">
+                    MAHU • SEVEN DEADLY SINS: ORIGIN
+                  </span>
+                  <h3>
+                    {nombreJugador.trim()
+                      ? `POTENCIALES — ${nombreJugador.trim()}`
+                      : 'POTENCIALES DE LA ORDEN'}
+                  </h3>
+                </div>
+                <img
+                  src="/channels4_profile.jpg"
+                  alt="Logo MAHU"
+                  className="export-logo"
+                />
+              </div>
+
+              <div className="potenciales-grid">
+                {personajesPotenciales.map(personaje => {
+                  const valor = potenciales[personaje.id] ?? ''
+                  const tienePotencial = valor !== ''
+                  return (
+                    <div
+                      key={personaje.id}
+                      className={`potencial-card ${
+                        tienePotencial ? 'potencial-activo' : ''
+                      }`}
+                    >
+                      <img
+                        src={`/personajes/${personaje.imagen}`}
+                        alt={personaje.nombre}
+                        className="potencial-avatar"
+                      />
+                      <div className="potencial-meta">
+                        <strong>{personaje.nombre}</strong>
+                        <label className="potencial-input-box">
+                          <span className="potencial-prefix">P</span>
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={2}
+                            value={valor}
+                            onChange={e =>
+                              cambiarPotencial(personaje.id, e.target.value)
+                            }
+                            placeholder="-"
+                            aria-label={`Potencial de ${personaje.nombre}`}
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="coming-soon">
+          <span>✦ LA EXPERIENCIA MAHU</span>
+          <h2>
+            Tu clasificación.
+            <br />
+            <span>Tus reglas.</span>
+          </h2>
+          <p>Una nueva forma de compartir tu pasión por el anime.</p>
+        </section>
+      </main>
+
+      <footer>
+        <a className="logo" href="#inicio">
+          MAHU<span>.</span>
+        </a>
+        <p>Creado con pasión para la comunidad.</p>
+        <span>© 2026 MAHU</span>
+      </footer>
+    </div>
+  )
+}
+
+export default App
