@@ -17,12 +17,17 @@ const personajes = [
     pasivaAventura: { nombre: 'Cazador de Recompensas', descripcion: 'Pasiva de aventura registrada en el compendio de Ban.' },
     historia: 'Miembro de los 7 pecados capitales que porta la marca de la Avaricia. Obtuvo la inmortalidad tras beber de la Fuente de la Juventud en el Bosque del Rey Hada. Pese a su apariencia ruda, es un cocinero excepcional con un toque delicado.',
     maestrias: [
-      {
+     {
         arma: 'Maestría de Espadón',
         rol: 'Atacante',
         elemento: 'Tierra',
         habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo de Tierra', descripcion: 'Maestría de Espadón registrada para Ban.' },
+          { tipo: 'Ataque normal', nombre: 'Filo Desencadenado', meta: '8 golpes · Daño 157% · Medidor +7 · Magia +3', descripcion: 'Ataque básico con espadón de atributo Tierra.', },
+          { tipo: 'Habilidad normal', nombre: 'Golpe Demoledor', meta: 'CD 20.4 s · 2 golpes · Daño 82% · Coste 15 T·12 M', descripcion: 'Inflige daño igual al 82% del Ataque. [Berserker] Elimina el enfriamiento de la Habilidad normal. Acertar la Habilidad normal 4 veces potencia la Habilidad normal, infligiendo daño igual al 225% del Ataque y aumentando el Daño Crítico en un 30%. Usar la Habilidad normal potenciada contra un enemigo con Estallido de Tierra activo aumenta el daño en un 100% y restaura los PS del héroe en un 70% del Ataque.', },
+          { tipo: 'Ataque especial', nombre: 'Trituración Bruta', meta: 'CD 11.6 s · 1 golpe · Daño 164% · Coste 82 T·35 M', descripcion: 'Inflige daño igual al 164% del Ataque. Aumenta la Probabilidad Crítica del héroe en un 25% durante 20 s.', },
+          { tipo: 'Definitiva', nombre: 'Aullido Inquebrantable', meta: 'CD 10 s · 1 golpe · Cargas 3', descripcion: 'Reinicia el enfriamiento de la Habilidad normal del héroe y entra en el estado [Berserker] durante 12 s.', },
+          { tipo: 'Habilidad de relevo', nombre: 'Impacto Demoledor', meta: '1 golpe · Daño 134% · Coste 225 M', descripcion: 'Ataque de relevo con espadón de Tierra.', },
+          { tipo: 'Pasiva', nombre: 'Físico Imperecedero', meta: '1 golpe', descripcion: 'Cada vez que el héroe usa la Habilidad normal mientras [Berserker] está activo, aumenta el daño de la Habilidad normal en un 10% durante 10 s (máx. 5 veces). Mientras este efecto está activo, el Daño Crítico del héroe aumenta en un 20% y la Defensa Crítica en un 25%.', },
         ],
       },
       {
