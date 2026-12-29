@@ -376,3 +376,151 @@ body {
   line-height: 1.5;
   color: #cbd5e1;
 }
+/* =========================================
+   MAHU - STATS, PASIVA Y MAESTRÍAS
+========================================= */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stat-chip {
+  background: #120b1e;
+  border: 1px solid #c9a45d35;
+  border-radius: 8px;
+  padding: 10px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-chip small {
+  color: #a995bc;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.stat-chip strong {
+  color: #f5d88c;
+  font-size: 14px;
+}
+
+.adventure-box {
+  background: rgba(201, 164, 93, 0.08);
+  border: 1px solid rgba(216, 182, 107, 0.35);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.adventure-box small {
+  color: #e5c678;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.adventure-box p {
+  margin: 6px 0 0;
+  color: #e8def5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.masteries-block {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff14;
+}
+
+.masteries-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mastery-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #c9a45d44;
+  background: #120b1e;
+  color: #e8def5;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mastery-tab.is-active {
+  border-color: #e5c678;
+  background: rgba(216, 182, 107, 0.16);
+  color: #fff3cc;
+}
+
+.mastery-tab span {
+  font-size: 11px;
+  color: #b6a9c5;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-card {
+  background: #120b1e;
+  border: 1px solid #ffffff14;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.skill-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.skill-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #e5c678;
+}
+
+.skill-head h4 {
+  margin: 2px 0 0;
+  font-size: 16px;
+  color: #f5efff;
+}
+
+.skill-meta {
+  font-size: 11px;
+  color: #d8c7eb;
+  background: #1f1430;
+  border: 1px solid #c9a45d44;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.skill-card p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c7b8d6;
+}
+
+@media (max-width: 800px) {
+  .stats-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
