@@ -1,1639 +1,838 @@
-import { useEffect, useRef, useState } from 'react'
-import html2canvas from 'html2canvas'
-import './App.css'
+import React, { useMemo, useState } from "react";
+import "./App.css";
 
-const YOUTUBE_URL = 'https://www.youtube.com/@Mahu-'
-
-const personajes = [
+const HEROES = [
   {
-    id: 'ban',
-    nombre: 'Ban',
-    imagen: 'Ban.webp',
-    rol: 'Atacante / Ruptor / Guardián',
-    elemento: 'Físico / Tierra / Oscuridad',
-    arma: 'Espadón / Guanteletes / Nunchakus',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Cazador de Recompensas', descripcion: 'Pasiva de aventura registrada en el compendio de Ban.' },
-    historia: 'Miembro de los 7 pecados capitales que porta la marca de la Avaricia. Obtuvo la inmortalidad tras beber de la Fuente de la Juventud en el Bosque del Rey Hada. Pese a su apariencia ruda, es un cocinero excepcional con un toque delicado.',
-    maestrias: [
+    id: "mannie",
+    name: "Mannie",
+    rarity: "SSR",
+    element: "Holy",
+    role: "Supporter",
+    subtitle: "Priestess Mannie of the Dracos. She looks different from the other Dracos, but it gives her a look of virtuousness.",
+    weapons: ["Staff Mastery", "Dual Swords Mastery", "Longsword Mastery"],
+    baseStats: { hp: 2000, atk: 250, def: 200, spd: 500, accuracy: 80, block: 50, crit: 10 },
+    adventurePassive: {
+      name: "Starlight Resonation",
+      desc: "Highlights nearby Star Fragments by resonating with them. (Effect activates upon obtaining the hero)",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Espadón',
-        rol: 'Atacante',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo de Tierra', descripcion: 'Maestría de Espadón registrada para Ban.' },
+        weapon: "Staff Mastery",
+        role: "Supporter",
+        element: "Holy",
+        skills: [
+          { type: "Normal Attack", name: "Priestess's Light", hits: "5", damage: "83%", gauge: "+55", magic: "+12", desc: "" },
+          { type: "Normal Skill", name: "Holy Judgment", cd: "21 s", hits: "1", damage: "168%", cost: "623 T · 270 M", desc: "Inflicts damage equal to 168% of Attack. Inflicts Punishment for 15 SEC. Results in a Critical Hit when attacking enemies affected by Punishment. ※ Punishment: Inflicts Holy damage equal to 3% of damage dealt every 0.4 SEC." },
+          { type: "Special Attack", name: "Priestess's Blessing", cd: "15 s", hits: "1", cost: "390 T · 90 M", desc: "Grants allies in range Draco Priestess for 15 SEC. ※ Draco Priestess: Increases Crit Damage by 30% and Magic Charging Efficiency by 25%." },
+          { type: "Ultimate Attack", name: "Flash Explosion", cd: "10 s", hits: "2", damage: "93%", stacks: "3", desc: "Resets Normal Skill cooldowns of all allied heroes. The first strike inflicts damage equal to 93% of Attack and inflicts Star Trace for 30 SEC. Inflicts damage equal to 20% of Attack on enemies hit every 1 SEC for 5 SEC. ※ Star Trace: Decreases All Elemental Resistance by 20%." },
+          { type: "Tag Skill", name: "Holy Light", hits: "1", damage: "87%", cost: "350 M", desc: "" },
         ],
+        passive: {
+          name: "Dragon Priestess",
+          hits: "1",
+          damage: "30%",
+          desc: "Increases Ultimate Move damage by 30% when an allied hero attacks an enemy affected by Punishment. Landing a Normal Attack additionally restores the Magic Gauge by 15. Increases all allied heroes' Combined Attack damage by 30% for 10 SEC when the hero uses the Ultimate Move.",
+        },
       },
       {
-        arma: 'Maestría de Guanteletes',
-        rol: 'Ruptor',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Puño Oscuro', meta: '10 golpes · Daño 129% · Medidor +12 · Magia +4', descripcion: 'Inflige daño igual al 129% del Ataque, con golpes críticos garantizados contra enemigos afectados por Brecha. 1.er golpe: 18%, 2.º: 20%, 3.º: 36%, 4.º: 55%.' },
-          { tipo: 'Habilidad normal', nombre: '"Snatch"', meta: 'CD 27.3 s · 2 golpes · Daño 79% · Coste 181 T·144 M', descripcion: 'El primer golpe inflige daño igual al 79% del Ataque y luego reduce la Defensa de Oscuridad en un 20% de la Defensa durante 30 s. Después, el golpe final inflige daño igual al 100% del Ataque y aumenta el Ataque de Oscuridad de todos los aliados en un 30% durante 30 s.' },
-          { tipo: 'Ataque especial', nombre: 'Uppercut Abismal', meta: 'CD 10 s · 2 golpes · Daño 269% · Cargas 2', descripcion: 'Inflige daño igual al 269% del Ataque y aplica Brecha durante 6 s. Brecha: reduce toda la Resistencia a Estallido Elemental en 10 y aumenta el daño de Oscuridad recibido en un 150%.' },
-          { tipo: 'Definitiva', nombre: 'Estallido Negro', meta: 'CD 19.6 s · 2 golpes · Daño 111% · Coste 111 T·43 M', descripcion: 'Inflige daño igual al 111% del Ataque. Usar un Ataque Combinado basado en la Definitiva del héroe potencia la Habilidad normal un 20% (se consume al usarla una vez): hace 25% de daño y congela la duración del Estallido de Oscuridad activo durante 30 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Golpe de Emboscada', meta: '2 golpes · Daño 87% · Coste 175 M', descripcion: 'Ataque de relevo con guanteletes de Ban.' },
-          { tipo: 'Pasiva', nombre: 'Instinto Ladrón', meta: '1 golpe', descripcion: 'Cada 10 golpes a un enemigo sin Estallido activo aplica "Snatch" durante 30 s y aumenta el Daño Crítico de Ataque normal en un 100% contra objetivos con "Snatch". Si hay Estallido de Oscuridad activo, aumenta el daño por debilidad de Oscuridad en un 10% durante 15 s; al recibir golpes del equipo, sube el Ataque de Oscuridad del equipo durante 10 s en 0.6% del ATQ de Ban por golpe (hasta 20 veces, máx. 3000).' },
+        weapon: "Dual Swords Mastery",
+        role: "Supporter",
+        element: "Ice",
+        skills: [
+          { type: "Normal Attack", name: "Flying Blades", hits: "11", damage: "71%", gauge: "+27", magic: "+6", desc: "Inflicts damage equal to 71% of Attack. 25% chance to inflict Frostbite for 20 SEC. 1st hit: 11% 2nd hit: 11% 3rd hit: 18% 4th hit: 31% ※ Frostbite: Decreases Crit Defense by 2% (Max: 10 times). Inflicts Cold damage equal to 20% of Attack as a Critical Hit every 1 SEC if at its max." },
+          { type: "Normal Skill", name: "Frozen Soul Shatter", cd: "26.9 s", hits: "5", damage: "113%", cost: "758 T · 328 M", desc: "Inflicts damage equal to 113% of Attack. Each hit inflicts Frostbite for 20 SEC. Damage increases by 10% every 1 stack(s) when the enemy has Frostbite. ※ Frostbite: Decreases Crit Defense by 2% (Max: 10 times). Inflicts Cold damage equal to 20% of Attack as a Critical Hit every 1 SEC if at its max." },
+          { type: "Special Attack", name: "Frost Spike Dash", cd: "13.6 s", hits: "2", damage: "73%", cost: "355 T · 75 M", desc: "Inflicts damage equal to 73% of Attack. Decreases Cold Resistance by 15% for 40 SEC. (Max: 2 time(s))" },
+          { type: "Ultimate Attack", name: "Snowfield of the Void", cd: "10 s", hits: "2", damage: "225%", stacks: "3", desc: "Inflicts damage equal to 225% of Attack. Each hit inflicts Frostbite on the enemy for 20 SEC, then increases Cold Attack of allies by 15% for 40 SEC. ※ Frostbite: Decreases Crit Defense by 2% (Max: 10 time(s)). Inflicts Cold damage equal to 20% of Attack as a Critical Hit every 1 SEC if at its max." },
+          { type: "Tag Skill", name: "White Snow", hits: "1", damage: "61%", cost: "350 M", desc: "" },
         ],
+        passive: {
+          name: "Priestess of Frost",
+          hits: "1",
+          damage: "35%",
+          desc: "When an allied hero attacks an enemy with max Frostbite stack(s), their Cold damage increases by 35%.",
+        },
       },
       {
-        arma: 'Maestría de Nunchakus',
-        rol: 'Atacante',
-        elemento: 'Físico',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Cadena Triple', meta: '7 golpes · Daño 160% · Medidor +14 · Magia +5', descripcion: 'Inflige daño igual al 160% del Ataque y reduce el enfriamiento del Ataque especial en 1 s cada vez que golpea a un enemigo afectado por Cadena.' },
-          { tipo: 'Habilidad normal', nombre: 'Embestida Espiral', meta: 'CD 18.6 s · 6 golpes · Daño 208% · Coste 151 T·132 M', descripcion: 'Inflige daño igual al 208% del Ataque al enemigo y aumenta todo el Ataque Elemental del héroe en un 30% durante 30 s.' },
-          { tipo: 'Ataque especial', nombre: 'Giro Rápido', meta: 'CD 15.6 s · 8 golpes · Daño 404% · Coste 14 T·5 M', descripcion: 'Inmune a Reacciones al lanzar e inflige daño igual al 404% del Ataque. El Daño Crítico aumenta en un 20% por cada acumulación de Cadena.' },
-          { tipo: 'Definitiva', nombre: 'Cacería del Zorro', meta: 'CD 10 s · 2 golpes · Daño 182% · Cargas 2', descripcion: 'Inflige daño igual al 182% del Ataque y aumenta el daño infligido en un 12% durante 10 s por acumulación de Cadena.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Golpe en Cadena', meta: '5 golpes · Daño 125% · Coste 225 M', descripcion: 'Ataque de relevo con nunchakus de Ban.' },
-          { tipo: 'Pasiva', nombre: 'Ritmo Estimulante', meta: '1 golpe · Daño 90%', descripcion: 'Aumenta el Ataque del héroe en un 90% en todos los elementos excepto Físico. Cada 3 golpes inflige Cadena por 20 s (máx. 5).' },
+        weapon: "Longsword Mastery",
+        role: "Attacker",
+        element: "Ice",
+        skills: [
+          { type: "Normal Attack", name: "Sword Dance", hits: "5", damage: "126%", desc: "" },
+          { type: "Normal Skill", name: "Frost Release", cd: "31 s", hits: "1", damage: "120%", cost: "264 T · 230 M", desc: "Inflicts damage equal to 120% of Attack, then gains Frost for 20 SEC. While Frost is active, landing the Normal Attack 15 time(s) converts the hero's Normal Skill to Normal Skill: Frost Strike. This is removed upon using it once. ※ Frost: Adds sword blasts to Normal Attacks, inflicting damage equal to 45% of Attack. Frost Strike Becomes immune to Reactions while casting. Inflicts damage equal to 350% of Attack on enemies." },
+          { type: "Special Attack", name: "Frost Blade Whirl", cd: "10 s", hits: "1", damage: "33%", stacks: "3", desc: "Inflicts damage equal to 33% of Attack on the enemy. The number of hits increases by 10 if the target is Crystallized." },
+          { type: "Ultimate Attack", name: "Priestess's Barrier", cd: "10 s", hits: "1", damage: "33%", stacks: "3", desc: "Creates an area for 10 SEC, where the hero's Cold damage increases by 40% and enemies take damage equal to 33% of Attack every 1 SEC." },
+          { type: "Tag Skill", name: "Frost Blade", hits: "2", damage: "104%", cost: "225 M", desc: "" },
         ],
+        passive: {
+          name: "Priestess of the Sword",
+          hits: "1",
+          damage: "18%",
+          desc: "Attacking an enemy with Cold Burst activated increases Crit Chance by 18% and Crit Damage by 45%.",
+        },
       },
     ],
   },
   {
-    id: 'bug',
-    nombre: 'Bug',
-    imagen: 'Bug.webp',
-    rol: 'Atacante / Soporte',
-    elemento: 'Oscuridad',
-    arma: 'Hacha / Espadas dobles / Grimorio',
-    rareza: 'SR',
-    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
-    pasivaAventura: { nombre: 'Reducir tamaño', descripcion: 'Se convierte en un pequeño demonio capaz de volar.' },
-    historia: 'Aunque es un demonio, admira en secreto a los 7 pecados capitales que derrotaron al Rey Demonio y a los 10 mandamientos. Normalmente adopta la forma de un hombre alto y atlético, pero puede transformarse en un monstruo pequeño cuando la situación lo requiere.',
-    maestrias: [
+    id: "melascula",
+    name: "Melascula",
+    rarity: "SSR",
+    element: "Dark",
+    role: "Warden",
+    subtitle: "A Demon belonging to <The Ten Commandments>, wielding the Commandment of Faith.",
+    weapons: ["Sword and Shield Mastery", "Rapier Mastery", "Lance Mastery"],
+    baseStats: { hp: 2000, atk: 250, def: 200, spd: 500, accuracy: 80, block: 50, crit: 10 },
+    adventurePassive: {
+      name: "Cocoon of Life",
+      desc: "With Melascula on the team, Life Energy charges whenever a monster that has taken damage dies, up to a maximum of 5 charge(s). Using an Adventure Skill consumes all Life Energy and recovers Max HP by 10% per Life Energy consumed.",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Hacha',
-        rol: 'Atacante',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Hendedor de Sombras', meta: '4 golpes · Daño 160% · Medidor +21 · Magia +6', descripcion: 'Ataque básico con hacha de atributo Oscuridad.' },
-          { tipo: 'Habilidad normal', nombre: 'Golpe Oscuro', meta: 'CD 14 s · 2 golpes · Daño 188% · Coste 147 T·129 M', descripcion: 'Inflige daño igual al 188% del Ataque al enemigo y lo atrae hacia el centro.' },
-          { tipo: 'Ataque especial', nombre: 'Aplastador del Abismo', meta: '1 golpe · Daño 166%', descripcion: 'Inflige 166% / 237% del Ataque según carga (100% adicional en sobrecarga).' },
-          { tipo: 'Definitiva', nombre: 'Enjambre Mortal', meta: 'CD 10 s · 1 golpe · Cargas 2', descripcion: '+30% daño de Oscuridad por 20 s y luego 380% del Ataque.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Tajo de Hacha Oscura', meta: '2 golpes · Daño 129% · Coste 225 M', descripcion: 'Ataque de relevo con hacha.' },
-          { tipo: 'Pasiva', nombre: 'Alborotador', meta: '1 golpe · Daño 45%', descripcion: '+45% Daño Crítico contra Estallido de Oscuridad activo.' },
+        weapon: "Sword and Shield Mastery",
+        role: "Warden",
+        element: "Dark",
+        skills: [
+          { type: "Normal Attack", name: "Viper Needle", hits: "17", damage: "68%", gauge: "+15", magic: "+8", desc: "Inflicts damage equal to 68% of Defense and decreases Darkness Resistance by 5% for 40 SEC. (Max 5 times) 1st hit: 10% 2nd hit: 12% 3rd hit: 16% 4th hit: 30%" },
+          { type: "Normal Skill", name: "Viper Chaser", cd: "22.5 s", hits: "1", cost: "381 T · 449 M", desc: "Summons a snake that tracks enemies while dealing damage equal to 6% of Defense every 0.3 SEC for 10 SEC. The snake Taunts nearby enemies and inflicts Venom for 30 SEC with each hit. (Max 10 time(s)) ※ Venom: Increases Darkness Damage by 3% and decreases Crit Defense by 4%." },
+          { type: "Special Attack", name: "Soul Siphon", cd: "25 s", hits: "2", damage: "70%", cost: "348 T · 201 M", desc: "Becomes immune to Reactions while using the skill. Grants all allied heroes barriers equal to 120% of Defense for 15 SEC, inflicts damage equal to 70% of Defense and restores all allies' HP equal to 230% of Defense." },
+          { type: "Ultimate Attack", name: "Deadly Poison", cd: "30 s", hits: "1", damage: "10%", stacks: "3", desc: "Inflicts damage equal to 10% of Defense up to 290%. Every 5 hit(s) of the attack grants barriers to nearby allies equal to 200% of Defense for 20 SEC. Each hit of the attack on an enemy with maximum Venom stacks increases all allied heroes' barrier efficiency by 10% for 5 SEC. (Max: 20 time(s))" },
+          { type: "Tag Skill", name: "Venom Rain", hits: "8", damage: "59%", cost: "650 M", desc: "" },
         ],
+        passive: {
+          name: "Viper's Embrace",
+          hits: "1",
+          damage: "8%",
+          desc: "If an allied hero has a barrier, increases Darkness Attack by 8% of the hero's Defense (Max: 4500) and restores Magic Gauge by 0.2% of Defense (Max: 100) every 1 SEC.",
+        },
       },
       {
-        arma: 'Maestría de Espadas dobles',
-        rol: 'Atacante',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo Sombrío Dual', meta: '12 golpes · Daño 162% · Medidor +10 · Magia +3', descripcion: 'Ataque básico rápido con espadas dobles.' },
-          { tipo: 'Habilidad normal', nombre: 'Aniquilación', meta: 'CD 20.9 s · 2 golpes · Daño 263% · Coste 197 T·173 M', descripcion: '263% ATQ; ataques por la espalda reinician el CD del Ataque especial.' },
-          { tipo: 'Ataque especial', nombre: 'Tajo Abismal Dual', meta: 'CD 14 s · 1 golpe · Coste 115 T·49 M', descripcion: '+10% daño de Oscuridad por 20 s (máx. 3) y teletransporte a la espalda por 165% ATQ.' },
-          { tipo: 'Definitiva', nombre: 'El Fin', meta: 'CD 10 s · 5 golpes · Daño 326% · Cargas 3', descripcion: '326% ATQ + 32% extra por golpe con Estallido de Oscuridad; el golpe final lo elimina.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Danza de Espadas', meta: '4 golpes · Daño 120% · Coste 225 M', descripcion: 'Ataque de relevo con espadas dobles.' },
-          { tipo: 'Pasiva', nombre: 'Blitz', meta: '1 golpe · Daño 35%', descripcion: 'Ataques por la espalda aumentan el daño en un 35%.' },
+        weapon: "Rapier Mastery",
+        role: "Supporter",
+        element: "Dark",
+        skills: [
+          { type: "Normal Attack", name: "Death's Beckoning", hits: "7", damage: "72%", gauge: "+22", magic: "+4", desc: "Inflicts damage equal to 72% of Attack. Upon attacking the enemy with this attack 5 time(s), gains Soul Eater for 20 SEC. 1st hit: 11% 2nd hit: 11% 3rd hit: 18% 4th hit: 32% ※ Soul Eater: Decreases the enemy's Crit Resistance by 4% with each hit for 40 SEC (Max: 5 time(s)), and restores Tag Gauge equal to 0.4% of Attack. (Max: 100) (Cooldown: 0.5 SEC)" },
+          { type: "Special Attack", name: "Soul Surge", cd: "10 s", hits: "1", damage: "321%", stacks: "3", desc: "Inflicts damage equal to 321% of Attack. If Soul Eater and Gloom Spirit are both active, inflicts Soul Rip on enemies for 100% sec. ※ Soul Rip: Decreases Shatter Resistance by 40 and Defense by 50%." },
+          { type: "Ultimate Attack", name: "Black Bloom", cd: "19.3 s", hits: "1", damage: "74%", cost: "402 T · 85 M", desc: "Inflicts damage equal to 74% of Attack. This attack increases Crit Damage by 40 if Soul Eater is active, and if Gloom Spirit is active, increases the enemies' damage taken by 15% for 10% sec." },
+          { type: "Tag Skill", name: "Hand of Darkness", hits: "1", damage: "63%", cost: "350 M", desc: "" },
         ],
+        passive: {
+          name: "Soul Thirst",
+          hits: "1",
+          damage: "30%",
+          desc: "If Soul Eater and Gloom Spirit are both active, Magic Consumption decreases by 30% and Ultimate Move Damage increases by 120%. When an allied hero has a Burst, all allied heroes' Crit Damage increases by 40% for 30 SEC.",
+        },
       },
       {
-        arma: 'Maestría de Grimorio',
-        rol: 'Soporte',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Puño Oscuro', meta: '5 golpes · Daño 74% · Medidor +54 · Magia +11', descripcion: 'Ataque básico a distancia con grimorio.' },
-          { tipo: 'Habilidad normal', nombre: 'El Pícaro', meta: 'CD 20 s · 1 golpe · Coste 600 T·260 M', descripcion: 'Señuelo que provoca 5 s y sigilo 10 s; al desaparecer explota y aturde 3 s.' },
-          { tipo: 'Ataque especial', nombre: 'Activación de Estallido Oscuro', meta: 'CD 15 s · 1 golpe · Coste 381 T·81 M', descripcion: 'Potencia Ataques normales 10 s (111%); 4 golpes reducen Resistencia a Oscuridad 15% por 40 s.' },
-          { tipo: 'Definitiva', nombre: 'Escenario Solitario', meta: 'CD 10 s · 2 golpes · Daño 191% · Cargas 3', descripcion: '191% ATQ en rango por 10 s; aplica Maldición 15 s y +1 s a Estallido de Oscuridad.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Llamarada Oscura', meta: '1 golpe · Daño 56% · Coste 350 M', descripcion: 'Ataque de relevo con grimorio.' },
-          { tipo: 'Pasiva', nombre: 'Mofa', meta: '1 golpe · Daño 20%', descripcion: 'Aliados hacen +20% daño de Oscuridad contra malditos.' },
+        weapon: "Lance Mastery",
+        role: "Attacker",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Light of Karmic Fire", hits: "6", damage: "159%", gauge: "+7", magic: "+3", desc: "Inflicts damage equal to 159% of Attack. Attacking an enemy without Dark Veil 10 time(s) resets Normal Skill cooldown. 1st hit: 23% 2nd hit: 25% 3rd hit: 42% 4th hit: 69%" },
+          { type: "Normal Skill", name: "Demonic Reach", cd: "20 s", hits: "1", damage: "249%", cost: "160 T · 140 M", desc: "Inflicts damage equal to 249% of Attack, then inflicts Dark Veil for 15 SEC. (Max: 10 time(s)) ※ Dark Veil: Decreases Block Rate by 1% and increases Fire Damage by 5% against attacks from Melascula." },
+          { type: "Special Attack", name: "Hellgate Breach", cd: "15 s", hits: "1", damage: "68%", cost: "55 T · 24 M", desc: "Inflicts damage equal to 68% of Attack, up to 340%. Each hit on an enemy with Fire Burst activated increases Fire Attack by 500 for 12 SEC. (Max: 10 time(s))" },
+          { type: "Ultimate Attack", name: "Ring of Repose", cd: "10 s", hits: "1", damage: "45%", stacks: "2", desc: "Grants Shed for 10 SEC, resets the Special Attack's cooldown then decreases it by 95% for 9 SEC, and inflicts damage equal to 45% of Attack, up to 540%. ※ Shed: Inflicts additional damage equal to 20% of the damage dealt." },
+          { type: "Tag Skill", name: "Infernal Grip", hits: "1", damage: "135%", cost: "225 M", desc: "" },
         ],
-      },
-    ],
-  },
-  {
-    id: 'clotho',
-    nombre: 'Clotho',
-    imagen: 'Clotho.webp',
-    rol: 'Ruptor / Guardián / Atacante',
-    elemento: 'Viento / Hielo',
-    arma: 'Estoque / Grimorio / Bastón',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Fractura Espacial', descripcion: 'Invoca un clon en una ubicación designada, tras lo cual puedes teletransportarte a ese lugar durante un tiempo determinado.' },
-    historia: 'Una erudita misteriosa de origen desconocido. Aunque a menudo habla y actúa en acertijos, posee un conocimiento muy superior al de los demás. Por razones desconocidas, permanece cerca de Tristan, ofreciéndole consejos crípticos pero perspicaces.',
-    maestrias: [
-      {
-        arma: 'Maestría de Estoque',
-        rol: 'Ruptor',
-        elemento: 'Viento',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Aluvión de Inscripciones', meta: '6 golpes · Daño 138% · Medidor +10 · Magia +4', descripcion: 'Ataque básico con estoque.' },
-          { tipo: 'Habilidad normal', nombre: 'Tajo de Tormenta', meta: 'CD 17.5 s · 1 golpe · Daño 151% · Coste 123 T·97 M', descripcion: '151% ATQ; contra Grieta Dimensional consume acumulación y hace 3 golpes críticos del 50%.' },
-          { tipo: 'Ataque especial', nombre: 'Persecución de Inscripción: Cadena Perforante', meta: '1 golpe · Daño 10%', descripcion: 'Inmune a Reacciones; 10% ATQ y sube Medidor de Estallido cada 3 golpes.' },
-          { tipo: 'Definitiva', nombre: 'Inscripción Rúnica: Colapso', meta: 'CD 10 s · 10 golpes · Daño 342% · Cargas 2', descripcion: '342% ATQ; crítico asegurado y +20% daño de Viento recibido contra Grieta Dimensional.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Ráfaga de Inscripciones', meta: '8 golpes · Daño 89% · Coste 175 M', descripcion: 'Ataque de relevo con estoque.' },
-          { tipo: 'Pasiva', nombre: 'Inscripción de Grieta', meta: '1 golpe', descripcion: '5 golpes aplican Grieta Espacial 20 s; Estallido de Viento la vuelve Grieta Dimensional 15 s.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Grimorio',
-        rol: 'Guardián',
-        elemento: 'Hielo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Proyección Rúnica', meta: '6 golpes · Daño 81% · Medidor +29 · Magia +15', descripcion: '81% ATQ y otorga Piedra Rúnica 30 s cada 5 golpes (máx. 3).' },
-          { tipo: 'Habilidad normal', nombre: 'Runa de Escarcha: Despliegue', meta: 'CD 18 s · 2 golpes · Daño 76% · Coste 314 T·370 M', descripcion: '76% ATQ; con Despertar Rúnico 45% cada 0.5 s y Congela 6 s tras 5 golpes.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Runa de Escarcha: Impacto Demoledor', meta: '6 golpes · Daño 74% · Coste 650 M', descripcion: 'Ataque de relevo con grimorio de escarcha.' },
-          { tipo: 'Pasiva', nombre: 'Resonancia de Runa de Escarcha', meta: '1 golpe', descripcion: '+6% daño de Frío aliado y -3% daño recibido por Piedra/Guardián Rúnico.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Bastón',
-        rol: 'Atacante',
-        elemento: 'Viento',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Proyección Dimensional', meta: '10 golpes · Daño 149% · Medidor +14 · Magia +5', descripcion: 'Ataque básico con bastón.' },
-          { tipo: 'Habilidad normal', nombre: 'Ola Dimensional', meta: 'CD 21.4 s · 1 golpe · Coste 170 T·149 M', descripcion: 'Zona 7.5 s; si 2 se superponen activa Desgarro Dimensional 10 s.' },
-          { tipo: 'Ataque especial', nombre: 'Mejora Dimensional', meta: 'CD 25.8 s · 1 golpe · Coste 167 T·72 M', descripcion: 'Zona 15 s con +20% Prob. Crít. y +40% Daño Crítico.' },
-          { tipo: 'Definitiva', nombre: 'Dominación Dimensional', meta: 'CD 10 s · 1 golpe · Cargas 3', descripcion: 'Despertar Dimensional 12 s potenciando Ataques normales.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Brecha Dimensional', meta: '1 golpe · Daño 139% · Coste 225 M', descripcion: 'Ataque de relevo con bastón.' },
-          { tipo: 'Pasiva', nombre: 'Resonancia de Runa Dimensional', meta: '1 golpe · Daño 25%', descripcion: '+25% daño de Viento por 20 s al activar zonas (máx. 75%).' },
-        ],
+        passive: {
+          name: "Mark of the Vengeful Spirit",
+          hits: "1",
+          desc: "Each time the hero hits an enemy affected by Dark Veil, an additional 1 stack(s) of Dark Veil are inflicted for 15 SEC. (Max: 10 time(s)) When attacking enemies affected by Dark Veil, Crit Damage increases by 5% and Fire Attack increases by 4% for every 1 stack(s). ※ Dark Veil: Decreases Block Rate by 1% and increases Fire Damage by 5% against attacks from Melascula.",
+        },
       },
     ],
   },
   {
-    id: 'daisy',
-    nombre: 'Daisy',
-    imagen: 'Daysi.webp',
-    rol: 'Atacante / Soporte',
-    elemento: 'Tierra / Trueno / Viento',
-    arma: 'Espada y escudo / Grimorio / Varita',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Toque Artesanal', descripcion: 'Desbloquea planos de fabricación exclusivos en mesas de trabajo y amplía la cola de fabricación consecutiva.' },
-    historia: 'Un hada transportada desde un pasado distante. Se dice que creó un artefacto misterioso mientras investigaba con exploradores de diversas razas. Se cruza con Tristan y el grupo en Britannia.',
-    maestrias: [
+    id: "meliodas",
+    name: "Meliodas",
+    rarity: "SSR",
+    element: "Dark",
+    role: "Attacker",
+    subtitle: "The owner of the mobile tavern <Boar Hat> and the leader of <The Seven Deadly Sins>.",
+    weapons: ["Longsword Mastery", "Axe Mastery", "Dual Swords Mastery"],
+    baseStats: { hp: 2000, atk: 250, def: 200, spd: 500, accuracy: 80, block: 50, crit: 10 },
+    adventurePassive: {
+      name: "Captain's Acumen",
+      desc: "Allows double jumps and wall runs.",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Espada y escudo',
-        rol: 'Atacante',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Técnica Secreta de Hada: Golpes Salvajes', meta: '4 golpes · Daño 156% · Medidor +22 · Magia +6', descripcion: '156% ATQ; con [Daisy y Domby] 198% y reduce CD del Ataque especial.' },
-          { tipo: 'Habilidad normal', nombre: '¡Ayúdame, Domby!', meta: 'CD 15 s · 1 golpe · Daño 253% · Coste 118 T·103 M', descripcion: 'Activa o consume [Daisy y Domby] por 253% ATQ.' },
-          { tipo: 'Ataque especial', nombre: '¡Bloquéalo, Domby!', meta: 'CD 12 s · 1 golpe · Daño 90% · Coste 103 T·44 M', descripcion: '-90% daño recibido y Carga de Energía 20 s.' },
-          { tipo: 'Definitiva', nombre: '¡Vete!', meta: 'CD 10 s · 1 golpe · Daño 319% · Cargas 2', descripcion: 'Hada de la Tierra 20 s y 5 acumulaciones de Carga de Energía.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Aquí Viene Daisy', meta: '1 golpe · Daño 160% · Coste 225 M', descripcion: 'Ataque de relevo con espada y escudo.' },
-          { tipo: 'Pasiva', nombre: 'Mi Amigo Domby', meta: '1 golpe · Daño 50%', descripcion: '+50% eficiencia de carga mágica.' },
+        weapon: "Longsword Mastery",
+        role: "Attacker",
+        element: "Dark",
+        skills: [
+          { type: "Normal Attack", name: "Dark Slash", hits: "8", damage: "160%", gauge: "+11", magic: "+4", desc: "" },
+          { type: "Normal Skill", name: "Chain Attack", cd: "27 s", hits: "6", damage: "286%", cost: "197 T · 173 M", desc: "Inflicts damage equal to 286% of Attack. Each hit on an enemy with Darkness Burst activated decreases the cooldown by 2 SEC for every 1 Haste stack(s)." },
+          { type: "Special Attack", name: "Abyssal Dash", cd: "17 s", hits: "2", damage: "93%", cost: "133 T · 57 M", desc: "Gains Haste for 7 SEC. Deals damage equal to 93% of Attack. Resets the cooldown when attacking an enemy with Darkness Burst activated. ※ Haste: Increases Speed Master damage by 25% and Darkness Attack by 15%. (Max: 2 times)" },
+          { type: "Ultimate Attack", name: "Blazing Cross", cd: "10 s", hits: "3", damage: "449%", stacks: "3", desc: "Inflicts damage equal to 449% of Attack. Attacking enemies with Darkness Burst activated increases damage by 100%. The final strike removes the target's Darkness Burst. Using a Combined Attack with the hero's Ultimate Move as the base inflicts Opening on the enemy for 20 SEC. ※ Opening: Increases Speed Master damage taken by 50%." },
+          { type: "Tag Skill", name: "Dark Force", hits: "1", damage: "133%", cost: "225 M", desc: "" },
         ],
+        passive: {
+          name: "Speed Master",
+          hits: "1",
+          desc: "Decreases Darkness Burst duration by 2 SEC and inflicts additional damage equal to 200% of Attack when landing the Normal Skill on an enemy with Darkness Burst activated.",
+        },
       },
       {
-        arma: 'Maestría de Grimorio',
-        rol: 'Soporte',
-        elemento: 'Trueno',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Bomba Frutal', meta: '4 golpes · Daño 75% · Medidor +53 · Magia +10', descripcion: 'Ataque básico con grimorio de trueno.' },
-          { tipo: 'Habilidad normal', nombre: 'Invocar Farola Eléctrica', meta: 'CD 12 s · 1 golpe · Coste 417 T·181 M', descripcion: 'Invoca Farola Eléctrica 20 s.' },
-          { tipo: 'Ataque especial', nombre: '¡Despertar Eléctrico!', meta: 'CD 8.4 s · 1 golpe · Coste 256 T·54 M', descripcion: '+15% Daño Crítico aliado 40 s.' },
-          { tipo: 'Definitiva', nombre: '¡Aluvión Frutal!', meta: 'CD 10 s · 2 golpes · Daño 178% · Cargas 2', descripcion: '178% ATQ y -50% DEF crítica 10 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Aquí Viene Daisy', meta: '1 golpe · Daño 54% · Coste 350 M', descripcion: 'Ataque de relevo con grimorio.' },
-          { tipo: 'Pasiva', nombre: 'Carga Estática', meta: '1 golpe', descripcion: 'Aplica Electroimán 40 s (-20% Resistencia Crítica).' },
+        weapon: "Axe Mastery",
+        role: "Attacker",
+        element: "Dark",
+        skills: [
+          { type: "Normal Attack", name: "Dark Axe", hits: "5", damage: "164%", gauge: "+21", magic: "+7", desc: "" },
+          { type: "Normal Skill", name: "Circle Slash", cd: "22 s", hits: "2", damage: "184%", cost: "205 T · 180 M", desc: "Teleports behind an enemy affected by Demon Energy within 24m and inflicts damage equal to 184% of Attack. Attacking an enemy affected by Demon Energy resets the hero's Normal Skill cooldown and removes the enemy's Demon Energy." },
+          { type: "Special Attack", name: "Abyssal Power Smash", hits: "2", damage: "140%", cost: "152 T · 65 M", desc: "Inflicts damage equal to 140% / 302% of Attack based on the charge level. Each Darkness projectile inflicts Demon Energy for 10 SEC. ※ Demon Energy: Inflicts damage equal to 120% of Attack when the effect is removed." },
+          { type: "Ultimate Attack", name: "Demon's Fighting Spirit", cd: "10 s", hits: "1", damage: "407%", stacks: "3", desc: "Inflicts damage equal to 407% of Attack. Resets all skill cooldowns if the hero has 3 or more Infernal Release stacks." },
+          { type: "Tag Skill", name: "Power Arc", hits: "5", damage: "134%", cost: "225 M", desc: "Inflicts damage equal to 134% of Attack, then inflicts Demon Energy. ※ Demon Energy: Inflicts damage equal to 120% of Attack when the effect is removed." },
         ],
+        passive: {
+          name: "Strike Master",
+          hits: "1",
+          desc: "Inflicting Demon Energy on an enemy already affected by Demon Energy will immediately remove the existing Demon Energy effect. Gains Infernal Release for 10 SEC every time Demon Energy is removed from the enemy. (Max: 3 times) ※ Demon Energy: Inflicts damage equal to 120% of Attack when the effect is removed. ※ Infernal Release: Increases Darkness damage by 30%.",
+        },
       },
       {
-        arma: 'Maestría de Varita',
-        rol: 'Soporte',
-        elemento: 'Viento',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Orden del Hada', meta: '5 golpes · Daño 77% · Medidor +55 · Magia +11', descripcion: 'Ataque básico con varita.' },
-          { tipo: 'Habilidad normal', nombre: 'Bomba de Semillas', meta: 'CD 18.2 s · 4 golpes · Daño 106% · Coste 559 T·242 M', descripcion: 'Reduce Resistencia Crítica 6% por 40 s (máx. 4).' },
-          { tipo: 'Ataque especial', nombre: 'Fruta Destello', meta: '1 golpe', descripcion: '11% ATQ cada 0.8 s y +5% Prob. Crít. aliado.' },
-          { tipo: 'Definitiva', nombre: 'Incensario Excéntrico', meta: 'CD 10 s · 1 golpe · Cargas 3', descripcion: '-20% Resistencia a Viento y aplica Semilla de Viento.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Aquí Viene Daisy', meta: '1 golpe · Daño 59% · Coste 350 M', descripcion: 'Ataque de relevo con varita.' },
-          { tipo: 'Pasiva', nombre: 'Chica Excéntrica', meta: '1 golpe', descripcion: 'Críticos aliados aplican Semilla de Viento 20 s.' },
+        weapon: "Dual Swords Mastery",
+        role: "Attacker",
+        element: "Dark",
+        skills: [
+          { type: "Normal Attack", name: "Dark Dual Slash", hits: "13", damage: "162%", gauge: "+12", magic: "+4", desc: "Inflicts damage equal to 162% of Attack. If Demonic Power is active on the hero, each hit on the enemy decreases the Normal Skill cooldown by 1 SEC. 1st hit: 24% 2nd hit: 26% 3rd hit: 43% 4th hit: 69%" },
+          { type: "Normal Skill", name: "Burning Slash", cd: "32 s", hits: "6", damage: "267%", cost: "195 T · 171 M", desc: "Inflicts damage equal to 267% of Attack. Additionally inflicts damage equal to 200% of Attack on nearby enemies with the final strike, and restores HP by 90% of Attack if Demonic Power is active." },
+          { type: "Special Attack", name: "Dark Rapid Slash", cd: "20 s", hits: "3", damage: "160%", cost: "94 T · 40 M", desc: "Inflicts damage equal to 160% of Attack. Increases the duration of Darkness Burst by 3 SEC with each hit if Demonic Power is active." },
+          { type: "Ultimate Attack", name: "X Slash - Flurry", cd: "10 s", hits: "10", damage: "411%", stacks: "3", desc: "Inflicts damage equal to 411% of Attack. Each hit on an enemy affected by Hellfire removes 1 Hellfire stack(s) and increases the damage by 15%. The final strike results in a Critical Hit if at least 1 Hellfire stack(s) are removed. Using a Combined Attack with the hero's Ultimate Move as the base consumes all Magic Points, each increasing Combined Attack damage by 30% for 10 SEC." },
+          { type: "Tag Skill", name: "X Slash", hits: "2", damage: "132%", cost: "225 M", desc: "" },
         ],
-      },
-    ],
-  },
-  {
-    id: 'derieri',
-    nombre: 'Derieri',
-    imagen: 'Derieri.webp',
-    rol: 'Soporte / Atacante',
-    elemento: 'Fuego / Oscuridad',
-    arma: 'Espadón / Hacha / Guanteletes',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Estómago de Hierro', descripcion: 'Posee una capacidad digestiva inigualable. Se vuelve inmune al efecto Lleno.' },
-    historia: 'Un demonio de The Ten Commandments con el Mandamiento de Pureza y el poder "Combo Star". A menudo habla en frases cortas y entrecortadas.',
-    maestrias: [
-      {
-        arma: 'Maestría de Espadón',
-        rol: 'Soporte',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Pelea de Espadas', meta: '9 golpes · Daño 65% · Medidor +43 · Magia +8', descripcion: 'Ataque básico con espadón.' },
-          { tipo: 'Habilidad normal', nombre: 'Golpe Desgarrador', meta: 'CD 27 s · 4 golpes · Daño 114% · Coste 658 T·285 M', descripcion: 'Sube ATQ de Fuego aliado y hace 114% ATQ + 13% PS restantes.' },
-          { tipo: 'Ataque especial', nombre: 'Corte Cruzado', meta: 'CD 16 s · 4 golpes · Daño 66% · Coste 340 T·72 M', descripcion: '66% ATQ + 7% PS restantes y -20% DEF de Fuego 40 s.' },
-          { tipo: 'Definitiva', nombre: 'Terremoto Infernal', meta: 'CD 10 s · 2 golpes · Cargas 2', descripcion: '203% ATQ inicial + daño continuo por 10 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Garra Ascendente', meta: '3 golpes · Daño 56% · Coste 350 M', descripcion: 'Ataque de relevo con espadón.' },
-          { tipo: 'Pasiva', nombre: 'Marca Ardiente', meta: '1 golpe · Daño 60%', descripcion: '+60% Daño Crítico de Definitiva y Combinado para Fuego.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Hacha',
-        rol: 'Soporte',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Asalto Nocturno', meta: '9 golpes · Daño 69% · Medidor +42 · Magia +7', descripcion: 'Ataque básico con hacha.' },
-          { tipo: 'Habilidad normal', nombre: 'Cruz Ascendente', meta: 'CD 21 s · 2 golpes · Daño 206% · Coste 526 T·228 M', descripcion: '206% ATQ y aplica Flor Nocturna 20 s.' },
-          { tipo: 'Ataque especial', nombre: 'Lanzamiento de Hacha', meta: 'CD 10 s · 1 golpe · Daño 142% · Coste 227 T·48 M', descripcion: '+50% daño de Habilidad normal para Oscuridad 15 s.' },
-          { tipo: 'Definitiva', nombre: 'Tajo del Ocaso', meta: 'CD 10 s · 2 golpes · Daño 313% · Cargas 2', descripcion: '+60% Daño Crítico contra Estallido de Oscuridad.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Estocada Abismal', meta: '2 golpes · Daño 56% · Coste 350 M', descripcion: 'Ataque de relevo con hacha.' },
-          { tipo: 'Pasiva', nombre: 'Carga Oscura', meta: '1 golpe', descripcion: 'Reduce Resistencia a Oscuridad 3% por golpe (máx. 10).' },
-        ],
-      },
-      {
-        arma: 'Maestría de Guanteletes',
-        rol: 'Atacante',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Embestida de Golpes', meta: '5 golpes · Daño 139% · Medidor +14 · Magia +5', descripcion: 'Ataque básico con guanteletes.' },
-          { tipo: 'Habilidad normal', nombre: 'Patada Persecutora', meta: 'CD 25 s · 2 golpes · Daño 501% · Coste 92 T·83 M', descripcion: '501% ATQ y aplica Duelo 15 s.' },
-          { tipo: 'Ataque especial', nombre: 'Embestida Salvaje', meta: 'CD 17 s · 4 golpes · Daño 574% · Coste 23 T·7 M', descripcion: 'Inmune a Reacciones; 574% ATQ total.' },
-          { tipo: 'Definitiva', nombre: '"Combo Star"', meta: 'CD 10 s · 34 golpes · Daño 1150% · Cargas 2', descripcion: '1150% ATQ y aturde 3 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Impacto en Caída', meta: '1 golpe · Daño 120% · Coste 225 M', descripcion: 'Ataque de relevo con guanteletes.' },
-          { tipo: 'Pasiva', nombre: 'Amplificador de Combo', meta: '1 golpe', descripcion: 'Otorga Combo de Golpes 5 s (máx. 50).' },
-        ],
+        passive: {
+          name: "Spirit Master",
+          hits: "1",
+          desc: "Gains Demonic Power for 20 SEC when landing attacks on an enemy with Darkness Burst activated 5 time(s) while Demonic Power is not active. ※ Demonic Power: Inflicts damage equal to 20% of Attack every 0.5 SEC in an area around the hero. Inflicts Hellfire for 10 SEC. Increases damage dealt with Demonic Power by 100% when the target has max stacks of Hellfire. ※ Hellfire: Decreases Crit Resistance by 3% against attacks from the caster. Additionally decreases Crit Defense by 50% at max stacks. (Max: 10 times)",
+        },
       },
     ],
   },
   {
-    id: 'diane',
-    nombre: 'Diane',
-    imagen: 'Diane.webp',
-    rol: 'Atacante / Ruptor / Guardián',
-    elemento: 'Tierra',
-    arma: 'Hacha / Guanteletes / Nunchakus',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Invocar Roca', descripcion: 'Reúne el poder de la tierra para invocar rocas desde el suelo.' },
-    historia: 'Miembro de The Seven Deadly Sins con la marca de la Envidia. En el pasado fue falsamente acusada de traición y se ocultó en el Bosque de los Sueños Blancos.',
-    maestrias: [
+    id: "merlin",
+    name: "Merlin",
+    rarity: "SSR",
+    element: "Ice",
+    role: "Attacker",
+    subtitle: "A member of <The Seven Deadly Sins> bearing the mark of Gluttony.",
+    weapons: ["Grimoire Mastery", "Staff Mastery", "Wand Mastery"],
+    baseStats: { hp: 2000, atk: 250, def: 200, spd: 500, accuracy: 80, block: 50, crit: 10 },
+    adventurePassive: {
+      name: "Elemental Harmony",
+      desc: "Fires a projectile infused with the power of 5 elements. The projectile can be manually controlled toward its target. Elements: Fire, Wind, Lightning, Earth, Cold",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Hacha',
-        rol: 'Atacante',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Hendedor de Tierra', meta: '4 golpes · Daño 109% · Medidor +23 · Magia +7', descripcion: 'Ataque básico con hacha.' },
-          { tipo: 'Habilidad normal', nombre: 'Tajo Cargado', meta: 'CD 20 s · 1 golpe · Daño 205% · Coste 191 T·167 M', descripcion: '205% ATQ; +50% Daño Crítico con Estallido de Tierra.' },
-          { tipo: 'Ataque especial', nombre: 'Impacto Sísmico', meta: '1 golpe · Daño 100%', descripcion: '100% / 307% ATQ según carga.' },
-          { tipo: 'Definitiva', nombre: 'Ráfaga Rocosa', meta: 'CD 10 s · 2 golpes · Daño 371% · Cargas 3', descripcion: '371% ATQ y aplica Rompedor 10 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Derribo', meta: '2 golpes · Daño 143% · Coste 225 M', descripcion: 'Crítico contra enemigos Petrificados.' },
-          { tipo: 'Pasiva', nombre: 'Chica Gigante', meta: '1 golpe · Daño 25%', descripcion: '+25% daño contra Estallido de Tierra.' },
+        weapon: "Grimoire Mastery",
+        role: "Attacker",
+        element: "Ice",
+        skills: [
+          { type: "Normal Attack", name: "Spatial Freeze", hits: "6", damage: "150%", gauge: "+14", magic: "+5", desc: "" },
+          { type: "Normal Skill", name: "Frost Seed", cd: "25 s", hits: "1", cost: "195 T · 171 M", desc: "Inflicts damage equal to 22% of Attack every 0.5 SEC to enemies in range for 5 SEC, also applying Frost Marks for 10 SEC. Attacking an enemy with max Frost Marks increases the hero's Cold Attack by 10% of Attack for 20 SEC. ※ Frost Mark: Restores the caster's Tag Gauge by 150 when hit (Cooldown: 3 SEC). When hit with a Tag Skill while this effect is at its max, it inflicts additional damage equal to 300% of Merlin's Attack. Frost Mark is removed upon inflicting additional damage 3 time(s)." },
+          { type: "Special Attack", name: "Cold Intellect", cd: "8 s", hits: "1", cost: "60 T · 26 M", desc: "Inflicts damage equal to 50% of Attack. Replaces the Normal Attack with Special Attack: Glacial Pierce for 6 SEC. Glacial Pierce inflicts damage equal to 6% of Attack, up to 312%, while the stance is maintained. Attacking the same enemy 15 time(s) Freezes them for 6 SEC. Attacking the enemy 8 time(s) inflicts 1 additional Frost Mark(s) for 10 SEC. (Max: 4 times) ※ Freeze: Incapacitated. When hit with a skill, additional damage equal to 80% of damage taken is inflicted and Freeze is removed." },
+          { type: "Ultimate Attack", name: "Iceberg Descent", cd: "10 s", hits: "2", damage: "394%", stacks: "2", desc: "Increases the hero's Crit Damage by 50% for 15 SEC, then inflicts damage equal to 394% of Attack. When using a Combined Attack with the hero's Ultimate Move as the base, each hit of an element other than Physical inflicts additional damage equal to 10% of Attack, increases the hero's Crit Damage by 50% for 15 SEC, and restores 1 Tag Point(s)." },
+          { type: "Tag Skill", name: "Frost Sweep", hits: "1", damage: "150%", cost: "225 M", desc: "Inflicts damage equal to 150% of Attack. Every 1 Frost Mark(s) on the enemy increases the damage by 30%." },
         ],
+        passive: {
+          name: "Infinite Frost",
+          hits: "1",
+          damage: "40%",
+          desc: "When all allied heroes land Normal Attacks 1 time(s) on an enemy without a Frost Mark, the enemy is inflicted with Frost Mark for 10 SEC. (Max 4 times) When a Frost Mark is applied to an enemy who doesn't have one, the hero's Cold Attack increases by 40% for 15 SEC, and damage increases by 50% when attacking an enemy with Frost Mark.",
+        },
       },
       {
-        arma: 'Maestría de Guanteletes',
-        rol: 'Ruptor',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Puño de Tierra', meta: '6 golpes · Daño 103% · Medidor +21 · Magia +6', descripcion: '103% ATQ; con Metal Pesado +20 Medidor por golpe.' },
-          { tipo: 'Habilidad normal', nombre: 'Embestida Marcial', meta: 'CD 15 s · 1 golpe · Daño 181% · Coste 133 T·105 M', descripcion: '181% ATQ y +30% DEF 30 s.' },
-          { tipo: 'Ataque especial', nombre: 'Patada Combinada', meta: 'CD 5 s · 4 golpes · Daño 145% · Coste 30 T·10 M', descripcion: '145% ATQ; con Metal Pesado +30 Medidor por golpe.' },
-          { tipo: 'Definitiva', nombre: 'Caída Metálica', meta: 'CD 10 s · 1 golpe · Daño 278% · Cargas 3', descripcion: 'Metal Pesado 15 s y 278% ATQ.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Derrumbe', meta: '1 golpe · Daño 88% · Coste 175 M', descripcion: 'Provoca 3 s.' },
-          { tipo: 'Pasiva', nombre: 'Arte Secreto de los Gigantes', meta: '1 golpe · Daño 10%', descripcion: '+10% DEF como daño extra por golpe.' },
+        weapon: "Staff Mastery",
+        role: "Buster",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Ignition Calculation", hits: "4", damage: "96%", gauge: "+12", magic: "+4", desc: "" },
+          { type: "Normal Skill", name: "Seeking Crimson", cd: "16.5 s", hits: "1", cost: "117 T · 92 M", desc: "Creates a zone which tracks enemies for 12 SEC to inflict damage equal to 5% of Attack every 0.3 SEC. Each hit of the attack decreases Fire Resistance by 1% for 30 SEC (Max: 30 times) and increases the Burst Gauge by 1 + 0.1% of Attack (Max: 20)." },
+          { type: "Special Attack", name: "Illusory Heat", cd: "9.4 s", hits: "2", cost: "59 T · 23 M", desc: "Creates a Decoy at the hero's location for 5 SEC to Taunt enemies in range for 5 SEC and decrease the enemy's Fire Burst Resistance by 20% for 30 SEC every 1 SEC. When the Decoy expires, it explodes to inflict damage equal to 100% of Attack." },
+          { type: "Ultimate Attack", name: "Celestial Collapse", cd: "10 s", hits: "2", damage: "196%", stacks: "3", desc: "The first hit inflicts damage equal to 196% of Attack. Enemies in range take damage equal to 8% of Attack every 1 SEC for 10 SEC. Against enemies with Fire Burst activated, this attack increases their Fire Weakness Damage by 10% for the duration of the Fire Burst. Using a Combined Attack with the hero's Ultimate Move as the base restores the Magic Gauge by 100 every 1 SEC for 10 SEC, each hit of an element other than Physical inflicting additional damage equal to 10% of Attack." },
+          { type: "Tag Skill", name: "Infinite Deployment", hits: "7", damage: "86%", cost: "175 M", desc: "" },
         ],
+        passive: {
+          name: "Core Ignition",
+          hits: "1",
+          desc: "When the hero activates a Fire Burst, the Special Attack and Normal Skill are replaced with the Ultimate Move which does not consume any Magic Points for 10 SEC. (Cooldown: 10 SEC) The Ultimate Move can only be used once, does not trigger Combined Attacks, and inflicts 100% increased damage against enemies with Fire Burst activated.",
+        },
       },
       {
-        arma: 'Maestría de Nunchakus',
-        rol: 'Guardián',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Golpe de Tierra', meta: '11 golpes · Daño 87% · Medidor +38 · Magia +16', descripcion: 'Ataque básico con nunchakus.' },
-          { tipo: 'Habilidad normal', nombre: 'Arenas del Desierto', meta: 'CD 30 s · 1 golpe · Coste 565 T·666 M', descripcion: '-40% velocidad de movimiento y Petrifica 6 s tras 5 golpes.' },
-          { tipo: 'Ataque especial', nombre: 'Disparo de Tierra', meta: 'CD 20 s · 1 golpe · Daño 96% · Coste 325 T·188 M', descripcion: '96% ATQ; -30% ATQ enemigo con Corazón de la Tierra.' },
-          { tipo: 'Definitiva', nombre: 'Alzamiento Terrestre', meta: 'CD 10 s · 1 golpe · Daño 219% · Cargas 2', descripcion: '219% ATQ y -20% Resistencia a Tierra.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Arte Aplastante', meta: '4 golpes · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con nunchakus.' },
-          { tipo: 'Pasiva', nombre: 'Aliento de los Gigantes', meta: '1 golpe', descripcion: 'Otorga Corazón de la Tierra 20 s tras 20 golpes.' },
+        weapon: "Wand Mastery",
+        role: "Attacker",
+        element: "Thunder",
+        skills: [
+          { type: "Normal Attack", name: "Electrostream", hits: "8", damage: "154%", gauge: "+14", magic: "+5", desc: "Inflicts damage equal to 154% of Attack. Each hit on an enemy with Lightning Burst activated decreases the Normal Skill cooldown by 1 SEC. 1st hit: 23% 2nd hit: 25% 3rd hit: 39% 4th hit: 67%" },
+          { type: "Normal Skill", name: "Judgment of Thunder", cd: "19.9 s", hits: "1", damage: "159%", cost: "160 T · 140 M", desc: "Inflicts damage equal to 159% of Attack. Using this attack 2 time(s) within 7 SEC converts the hero's Normal Skill to Normal Skill: Divine Judgment for 5 SEC. This is removed upon using it once. Divine Judgment inflicts damage equal to 329% of Attack, with the final strike decreasing the cooldown by 5 SEC." },
+          { type: "Special Attack", name: "Electromagnetic Field", cd: "16.5 s", hits: "1", cost: "111 T · 48 M", desc: "Grants Immunity to Reactions while casting the skill, inflicting damage equal to 16% of Attack to enemies in range every 0.5 SEC for 5 SEC. Each hit of the attack decreases the hero's Normal Skill cooldown by 1 SEC and increases the Normal Skill damage by 10% for 20 SEC. (Max: 5 times)" },
+          { type: "Ultimate Attack", name: "Plasma Dome: Overload", cd: "10 s", hits: "2", damage: "406%", stacks: "2", desc: "Inflicts damage equal to 406% of Attack. Using a Combined Attack with the hero's Ultimate Move as the base increases All Elemental Attack of the hero by 20% of Attack (Max: 5000) for 10 SEC, and each hit of an element other than Physical inflicts additional damage equal to 10% of Attack." },
+          { type: "Tag Skill", name: "Lightning Ray", hits: "1", damage: "124%", cost: "225 M", desc: "" },
         ],
-      },
-    ],
-  },
-  {
-    id: 'drake',
-    nombre: 'Drake',
-    imagen: 'Drake.webp',
-    rol: 'Atacante / Soporte / Ruptor',
-    elemento: 'Rayo',
-    arma: 'Espadón / Bastón / Espada larga',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Detección de Tesoros', descripcion: 'Resalta los cofres del tesoro cercanos detectando la tenue energía que permanece en ellos.' },
-    historia: 'Rey de los Dracos devoto de su pueblo, decidido a resucitar al Dragón Anciano y guiar a los Dracos hacia una nueva era.',
-    maestrias: [
-      {
-        arma: 'Maestría de Espadón',
-        rol: 'Atacante',
-        elemento: 'Rayo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Hoja Relámpago', meta: '7 golpes · Daño 181% · Medidor +18 · Magia +6', descripcion: 'Ataque básico con espadón de rayo.' },
-          { tipo: 'Habilidad normal', nombre: 'Corriente Relámpago', meta: 'CD 18 s · 3 golpes · Daño 276% · Coste 176 T·154 M', descripcion: '276% ATQ y obtiene Magia del Rey 20 s.' },
-          { tipo: 'Ataque especial', nombre: 'Tajo Perforante', meta: 'CD 7.5 s · 2 golpes · Daño 177% · Coste 76 T·33 M', descripcion: '177% ATQ y reduce CD de Habilidad normal.' },
-          { tipo: 'Definitiva', nombre: 'Ira del Dragón de Rayo', meta: 'CD 10 s · 3 golpes · Daño 461% · Cargas 2', descripcion: '461% ATQ con escalado por Magia del Rey.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Golpe del Dragón de Rayo', meta: '1 golpe · Daño 129% · Coste 225 M', descripcion: 'Obtiene Rey de los Dracos contra Estallido de Rayo.' },
-          { tipo: 'Pasiva', nombre: 'Rey de los Dragones', meta: '1 golpe', descripcion: '+10% reducción de enfriamiento por Habilidad normal (máx. 3).' },
-        ],
-      },
-      {
-        arma: 'Maestría de Bastón',
-        rol: 'Soporte',
-        elemento: 'Rayo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Vara de Rayo', meta: '9 golpes · Daño 84% · Medidor +27 · Magia +6', descripcion: 'Ataque básico con bastón de rayo.' },
-          { tipo: 'Habilidad normal', nombre: 'Lanza de Rayo', meta: 'CD 13.2 s · 1 golpe · Daño 114% · Coste 445 T·192 M', descripcion: '114% ATQ y aplica Descarga 10 s.' },
-          { tipo: 'Ataque especial', nombre: 'Tempestad de Rayo', meta: 'CD 8.5 s · 4 golpes · Daño 61% · Coste 258 T·55 M', descripcion: '61% ATQ; aplica Corriente Eléctrica y Parálisis.' },
-          { tipo: 'Definitiva', nombre: 'Sobrecarga de Rayo', meta: 'CD 10 s · 18 golpes · Daño 191% · Cargas 3', descripcion: '191% ATQ; crítico asegurado si está Paralizado.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Golpe de Bastón de Rayo', meta: '3 golpes · Daño 62% · Coste 350 M', descripcion: 'Aplica Descarga 10 s al final.' },
-          { tipo: 'Pasiva', nombre: 'Autoridad Real', meta: '1 golpe', descripcion: 'Aplica Corriente Eléctrica 40 s (máx. 5).' },
-        ],
-      },
-      {
-        arma: 'Maestría de Espada larga',
-        rol: 'Ruptor',
-        elemento: 'Rayo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo Relámpago', meta: '4 golpes · Daño 101% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con espada larga de rayo.' },
-          { tipo: 'Habilidad normal', nombre: 'Pulso', meta: 'CD 20.9 s · 1 golpe · Coste 169 T·134 M', descripcion: 'Otorga Pulso a aliados 20 s.' },
-          { tipo: 'Ataque especial', nombre: 'Tajo de Rayo', meta: 'CD 10.4 s · 5 golpes · Daño 105% · Coste 80 T·31 M', descripcion: '105% ATQ y +20 Medidor de Estallido con Pulso.' },
-          { tipo: 'Definitiva', nombre: 'Hoja Fantasma', meta: 'CD 10 s · 1 golpe · Daño 239% · Cargas 3', descripcion: '239% ATQ y -30% Resistencia a Estallido de Rayo 30 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Tajo de Trueno', meta: '1 golpe · Daño 88% · Coste 175 M', descripcion: 'Ataque de relevo con espada larga.' },
-          { tipo: 'Pasiva', nombre: 'El Rey en Armas', meta: '1 golpe · Daño 30%', descripcion: '+30% eficiencia de Estallido de Rayo con Pulso activo.' },
-        ],
+        passive: {
+          name: "Circuit Break",
+          hits: "1",
+          desc: "Using a Combined Attack with the hero's Ultimate Move as the base grants Overload for 25 SEC. While Overload is active, Normal Skill: Judgment of Thunder inflicts Vulnerable on the enemy for 10 SEC. ※ Overload: Increases Lightning damage by 50%. ※ Vulnerable: Increases Defense Shatter from caster's attack by 30%.",
+        },
       },
     ],
   },
   {
-    id: 'dredrin',
-    nombre: 'Dredrin',
-    imagen: 'Dredrin.webp',
-    rol: 'Guardián / Soporte',
-    elemento: 'Tierra / Físico / Sagrado',
-    arma: 'Espada y escudo / Hacha / Estoque',
-    rareza: 'SR',
-    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
-    pasivaAventura: { nombre: 'Jardín de Vitalidad', descripcion: 'Restaura y aumenta temporalmente el Aguante tuyo y de los miembros de tu grupo.' },
-    historia: 'Caballero Sagrado aprendiz del Reino de Liones que obtuvo el título con apenas trece años. Es un alma gentil con profundo afecto por las flores.',
-    maestrias: [
+    id: "seranox",
+    name: "Seranox",
+    rarity: "SSR",
+    element: "Fire",
+    role: "Buster",
+    subtitle: "An Apostle of the <Abyss> who follows Sarasik, controlling senses through illusions.",
+    weapons: ["Grimoire Mastery", "Rapier Mastery", "Nunchaku Mastery"],
+    baseStats: { hp: 2000, atk: 250, def: 200, spd: 500, accuracy: 80, block: 50, crit: 10 },
+    adventurePassive: {
+      name: "Flutters of Dreams",
+      desc: "The power of <Butterfly of Dreams> dulls the senses of the pet you're riding, reducing stamina cost by 20% while gliding, flying, swimming, or diving on the pet. (Effect applies when in team formation.)",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Espada y escudo',
-        rol: 'Guardián',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo de Guardia', meta: '7 golpes · Daño 115% · Medidor +33 · Magia +15', descripcion: 'Ataque básico con espada y escudo.' },
-          { tipo: 'Habilidad normal', nombre: 'Aplastamiento de Escudo', meta: 'CD 16.2 s · 1 golpe · Daño 70% · Coste 325 T·383 M', descripcion: '70% ATQ + 30% DEF adicional.' },
-          { tipo: 'Ataque especial', nombre: 'Campo de Escudo', meta: '1 golpe · Daño 50%', descripcion: 'Barrera 50% DEF e inmunidad a Reacciones.' },
-          { tipo: 'Definitiva', nombre: 'Jardín Puro', meta: 'CD 10 s · 1 golpe · Cargas 2', descripcion: '+20% DEF aliada y +100% DEF como PS máx. 20 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Aterrizaje de Espada', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con espada y escudo.' },
-          { tipo: 'Pasiva', nombre: 'Determinación Férrea', meta: '1 golpe · Daño 30%', descripcion: 'Barreras 18% PS máx. al caer a 30% PS o menos.' },
+        weapon: "Grimoire Mastery",
+        role: "Buster",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Flame Butterfly Fan", hits: "6", damage: "103%", gauge: "+12", magic: "+4", desc: "" },
+          { type: "Normal Skill", name: "Butterfly Shadow", cd: "18 s", hits: "3", damage: "153%", cost: "490 T · 90 M", desc: "" },
+          { type: "Special Attack", name: "Fiery Butterfly Flurry", cd: "9 s", hits: "7", cost: "210 T · 23 M", desc: "" },
+          { type: "Ultimate Attack", name: "Butterfly Dream", cd: "9 s", hits: "7", cost: "210 T · 23 M", desc: "" },
+          { type: "Tag Skill", name: "Butterfly Rush", hits: "3", damage: "82%", cost: "175 M", desc: "" },
         ],
+        passive: { name: "Butterfly of Dreams", hits: "1", desc: "" },
       },
       {
-        arma: 'Maestría de Hacha',
-        rol: 'Soporte',
-        elemento: 'Físico',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo de Cuerpo Entero', meta: '7 golpes · Daño 83% · Medidor +47 · Magia +10', descripcion: 'Ataque básico con hacha.' },
-          { tipo: 'Habilidad normal', nombre: 'Grito de Batalla', meta: 'CD 17.3 s · 1 golpe · Daño 121% · Coste 538 T·233 M', descripcion: '121% ATQ y +300 Medidor de Relevo contra CC.' },
-          { tipo: 'Ataque especial', nombre: 'Impacto de Poder', meta: '1 golpe · Daño 71%', descripcion: '71% / 119% ATQ; Aturde 5 s a carga máxima.' },
-          { tipo: 'Definitiva', nombre: 'Grito de Gigante', meta: 'CD 10 s · 2 golpes · Daño 186% · Cargas 2', descripcion: '186% ATQ; +30% daño contra CC.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Uppercut de Hacha', meta: '1 golpe · Daño 63% · Coste 350 M', descripcion: 'Ataque de relevo con hacha.' },
-          { tipo: 'Pasiva', nombre: 'Sentido de Batalla', meta: '1 golpe', descripcion: '-10% DEF enemiga 30 s contra CC.' },
+        weapon: "Rapier Mastery",
+        role: "Supporter",
+        element: "Ice",
+        skills: [
+          { type: "Normal Attack", name: "Phantom Thrust", hits: "6", damage: "74%", gauge: "+43", magic: "+8", desc: "" },
+          { type: "Normal Skill", name: "Glacial Maestra", cd: "22 s", hits: "7", cost: "561 T · 243 M", desc: "" },
+          { type: "Special Attack", name: "Pirouette Frost", cd: "10 s", hits: "1", damage: "259%", stacks: "2", desc: "" },
+          { type: "Ultimate Attack", name: "Frost Requiem", cd: "10 s", hits: "1", damage: "259%", stacks: "2", desc: "" },
+          { type: "Tag Skill", name: "Frost Barrage", hits: "1", damage: "62%", cost: "350 M", desc: "" },
         ],
+        passive: { name: "Frost Muse", hits: "1", desc: "" },
       },
       {
-        arma: 'Maestría de Estoque',
-        rol: 'Soporte',
-        elemento: 'Sagrado',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Bayoneta Divina', meta: '7 golpes · Daño 61% · Medidor +18 · Magia +4', descripcion: 'Ataque básico con estoque.' },
-          { tipo: 'Habilidad normal', nombre: 'Voluntad Divina', meta: 'CD 17.6 s · 1 golpe · Daño 136% · Coste 545 T·236 M', descripcion: '136% ATQ y +50 Medidor Mágico por golpe.' },
+        weapon: "Nunchaku Mastery",
+        role: "Supporter",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Blazing Lash", hits: "13", damage: "73%", gauge: "+43", magic: "+8", desc: "" },
+          { type: "Normal Skill", name: "Burn Spin", cd: "22 s", hits: "8", damage: "301%", cost: "135 T · 73 M", desc: "" },
+          { type: "Special Attack", name: "Scorching Coil", cd: "10 s", hits: "9", damage: "197%", stacks: "2", desc: "" },
+          { type: "Ultimate Attack", name: "Inferno Finale", cd: "10 s", hits: "9", damage: "197%", stacks: "2", desc: "" },
+          { type: "Tag Skill", name: "Ember Flare", hits: "4", damage: "64%", cost: "350 M", desc: "" },
         ],
-      },
-    ],
-  },
-  { id: 'elaine', nombre: 'Elaine', imagen: 'Elaine.webp', rol: 'Daño (DPS) / Ruptor', elemento: 'Viento / Tierra', arma: 'Varita / Grimorio', rareza: 'SSR', historia: 'Hermana menor del Rey Hada King y guardiana de la Fuente de la Juventud, ligada profundamente a la vida de Ban.' },
-  { id: 'elizabeth', nombre: 'Elizabeth', imagen: 'Elizabeth.webp', rol: 'Ruptor / Soporte', elemento: 'Tierra / Luz / Viento', arma: 'Varita / Grimorio / Bastón', rareza: 'SSR', historia: 'Princesa de Liones y reencarnación de una antigua diosa, atrapada en una maldición eterna junto a su amado Meliodas.' },
-  { id: 'escanor', nombre: 'Escanor', imagen: 'Escanor.webp', rol: 'Daño (DPS) / Soporte', elemento: 'Fuego', arma: 'Hacha / Escudo', rareza: 'SSR', historia: 'El León del Orgullo, cuyo poder se dispara bajo la luz del sol hasta convertirse en el guerrero más imponente.' },
-  { id: 'estia', nombre: 'Estia', imagen: 'Estia.webp', rol: 'Soporte / Ruptor', elemento: 'Luz / Hielo', arma: 'Varita / Grimorio / Estoque', rareza: 'SSR', historia: 'Heroína de Seven Deadly Sins: Origin dedicada a sostener al equipo mediante magia de luz, hielo y ruptura elemental.' },
-  { id: 'gowther', nombre: 'Gowther', imagen: 'Gowther.webp', rol: 'Soporte / Ruptor', elemento: 'Físico / Trueno', arma: 'Grimorio / Varita', rareza: 'SSR', historia: 'La Cabra de la Lujuria, un muñeco mágico capaz de alterar los recuerdos y la mente en su búsqueda por comprender las emociones.' },
-  { id: 'guila', nombre: 'Guila', imagen: 'Guila.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Fuego', arma: 'Lanza / Estoque / Escudo', rareza: 'SSR', historia: 'Caballero Sacro de Liones especializada en ataques explosivos de fuego, dispuesta a todo por proteger a su hermano menor.' },
-  { id: 'jericho', nombre: 'Jericho', imagen: 'Jericho.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Hielo', arma: 'Espadas dobles / Estoque / Lanza', rareza: 'SSR', historia: 'Aprendiz de Caballero Sacro que domina técnicas de hielo y combate veloz para demostrar su valía.' },
-  { id: 'khala', nombre: 'Khala', imagen: 'Khala.webp', rol: 'Soporte / Ruptor', elemento: 'Tierra / Viento', arma: 'Guanteletes / Espadas dobles', rareza: 'SSR', historia: 'Personaje de Seven Deadly Sins: Origin enfocado en apoyar al grupo combinando agilidad de viento y fuerza de tierra.' },
-  {
-    id: 'king',
-    nombre: 'King',
-    imagen: 'King.webp',
-    rol: 'Soporte / Ruptor / Daño (DPS)',
-    elemento: 'Tierra / Luz / Físico',
-    arma: 'Varita / Bastón / Grimorio',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Vuelo', descripcion: 'Vuela a gran velocidad hacia una ubicación específica.' },
-    historia: 'El Oso de la Pereza y Rey de las Hadas, protector del Bosque del Rey Hada junto a su inseparable tesoro sagrado. Tras perder todo lo que le era querido durante los 700 años que pasó lejos del bosque, abandonó el nombre Harlequin y ahora vive como King.',
-    maestrias: [
-      {
-        arma: 'Maestría de Bastón',
-        rol: 'Atacante',
-        elemento: 'Sagrado',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Bastón Perforante', meta: '4 golpes · Daño 140% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con bastón sagrado.' },
-          { tipo: 'Habilidad normal', nombre: 'Enjambre Sagrado', meta: 'CD 12 s · 2 golpes · Daño 245% · Coste 133 T·116 M', descripcion: 'Cargas de Floración (máx. 15) y Plena Floración 20 s (+25% ATK y +10% Ruptura de DEF).' },
-          { tipo: 'Ataque especial', nombre: 'Bastón de Tempestad', meta: 'CD 7.5 s · 1 golpe · Coste 76 T·33 M', descripcion: '+1 carga de Floración 20 s, luego 166% ATK.' },
-          { tipo: 'Definitiva', nombre: 'Resplandor Brillante', meta: 'CD 10 s · 2 golpes · Daño 433% · Cargas 3', descripcion: '+2% daño por Floración; con Plena Floración, +50% daño y +50% Prob. Crít.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Persecución de Abejas', meta: '5 golpes · Daño 114% · Coste 225 M', descripcion: '+15% Prob. Crít. 20 s.' },
-          { tipo: 'Pasiva', nombre: 'Rey Hada', meta: '1 golpe', descripcion: '+1 Floración al crítico o Estallido.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Grimorio',
-        rol: 'Guardián',
-        elemento: 'Físico',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Puño Guardián', meta: '4 golpes · Daño 72% DEF · Medidor +38 · Magia +17', descripcion: 'Aplica Marca del Bosque 40 s (máx. 10).' },
-          { tipo: 'Habilidad normal', nombre: 'Protector del Bosque', meta: 'CD 16 s · 1 golpe · Daño 151% · Coste 285 T·335 M', descripcion: '+3 cargas de Marca del Bosque.' },
-          { tipo: 'Ataque especial', nombre: 'Escudo Guardián', meta: '1 golpe · Daño 65%', descripcion: 'Inmune a Reacciones, -65% daño recibido y cura al cierre.' },
-          { tipo: 'Definitiva', nombre: 'Protección del Bosque', meta: 'CD 10 s · 1 golpe · Cargas 4', descripcion: 'Barrera y curación periódica para aliados.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Arco Superior', meta: '1 golpe · Daño 70% · Coste 650 M', descripcion: 'Ataque de relevo con grimorio.' },
-          { tipo: 'Pasiva', nombre: 'Protección del Árbol Sagrado', meta: '1 golpe · Daño 30%', descripcion: '-20% daño recibido aliado con PS bajos.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Varita',
-        rol: 'Soporte',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Disparo de Tierra', meta: '6 golpes · Daño 52% · Medidor +59 · Magia +13', descripcion: 'Ataque básico con varita de tierra.' },
-          { tipo: 'Habilidad normal', nombre: 'Poder de Hada', meta: 'CD 20 s · 1 golpe · Daño 130% · Coste 600 T·260 M', descripcion: '+20% daño de Tierra aliado 40 s.' },
-          { tipo: 'Ataque especial', nombre: 'Postura Curativa', meta: '1 golpe', descripcion: 'Restaura Magia y sube DEF aliada.' },
-          { tipo: 'Definitiva', nombre: 'Tajo Afilado', meta: 'CD 15 s · 1 golpe · Daño 167% · Cargas 1', descripcion: 'Restaura Medidor de Magia.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Impacto de Tierra', meta: '1 golpe · Daño 62% · Coste 350 M', descripcion: 'Restaura 200 de Medidor de Magia.' },
-          { tipo: 'Pasiva', nombre: 'Protección de Hada', meta: '1 golpe', descripcion: '+5% ATK y DEF de aliados de Tierra por Magia.' },
-        ],
+        passive: { name: "Firebrand", hits: "1", desc: "" },
       },
     ],
   },
   {
-    id: 'lancelot',
-    nombre: 'Lancelot',
-    imagen: 'Lancelot.webp',
-    rol: 'Daño (DPS) / Soporte / Ruptor',
-    elemento: 'Físico / Tierra / Luz',
-    arma: 'Espada larga / Guanteletes / Bastón',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Forma de Zorro', descripcion: 'Se transforma en zorro; probabilidad de Impulso de Suerte del 30% en capturas (+50% Tasa de Captura).' },
-    historia: 'Hijo de Ban y Elaine, un joven prodigio con un talento de combate extraordinario que viaja por Britannia. Gracias a su sangre de hada puede leer mentes y cambiar de forma.',
-    maestrias: [
+    id: "slater",
+    name: "Slater",
+    rarity: "SR",
+    element: "Fire",
+    role: "Attacker",
+    subtitle: "Former captain of the <Roars of Dawn>, loyal to the former king Bartra.",
+    weapons: ["Greatsword Mastery", "Axe Mastery", "Nunchaku Mastery"],
+    baseStats: { hp: 1200, atk: 200, def: 160, spd: 500, accuracy: 50, block: 30, crit: 5 },
+    adventurePassive: {
+      name: "Erase Presence",
+      desc: "Resets normal enemies' aggro and prevents further aggro while using Stamina.",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Bastón',
-        rol: 'Atacante',
-        elemento: 'Sagrado',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Lanza Encadenada', meta: '10 golpes · Daño 160% · Medidor +5 · Magia +2', descripcion: 'Ataque básico con bastón.' },
-          { tipo: 'Habilidad normal', nombre: 'Lanza Sagrada', meta: 'CD 17.8 s · 1 golpe · Daño 140% · Coste 75 T·67 M', descripcion: 'Convierte la Habilidad normal en Lanza de Estallido (325% ATK).' },
-          { tipo: 'Ataque especial', nombre: 'Embestida de Luz', meta: 'CD 10.6 s · 1 golpe · Daño 73% · Coste 20 T·14 M', descripcion: 'Con 2 usos habilita Embestida Divina (251% ATK).' },
-          { tipo: 'Definitiva', nombre: 'Camino Brillante', meta: 'CD 10 s · 2 golpes · Daño 353% · Cargas 2', descripcion: 'Reinicia enfriamientos al usar Ataque Combinado base.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Caída de Luz', meta: '2 golpes · Daño 138% · Coste 225 M', descripcion: 'Ataque de relevo con bastón.' },
-          { tipo: 'Pasiva', nombre: 'Perspicacia', meta: '1 golpe · Daño 450%', descripcion: 'Habilita Luz Veloz tras ambas Definitivas.' },
+        weapon: "Greatsword Mastery",
+        role: "Attacker",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Giant Sword", hits: "7", damage: "143%", gauge: "+20", magic: "+7", desc: "" },
+          { type: "Normal Skill", name: "Power Drop", cd: "12 s", hits: "5", damage: "278%", cost: "133 T · 116 M", desc: "Inflicts damage equal to 278% of Attack. Increases damage dealt to Stunned enemies by 20%." },
+          { type: "Special Attack", name: "Finishing Strike", cd: "7.5 s", hits: "3", damage: "186%", cost: "152 T · 66 M", desc: "Inflicts damage equal to 186% of Attack." },
+          { type: "Ultimate Attack", name: "Power Smite", cd: "10 s", hits: "2", damage: "416%", stacks: "3", desc: "Inflicts damage equal to 416% of Attack. If the enemy has Fire Burst activated, they are Stunned for 5 SEC." },
+          { type: "Tag Skill", name: "Strike", hits: "1", damage: "118%", cost: "225 M", desc: "" },
         ],
+        passive: {
+          name: "Burning Flame",
+          hits: "1",
+          damage: "15%",
+          desc: "Attacking an enemy with Fire Burst activated increases damage by 15% and enhances the Special Attack for 10 SEC to deal damage equal to 242% of Attack.",
+        },
       },
       {
-        arma: 'Maestría de Espada larga',
-        rol: 'Atacante',
-        elemento: 'Físico',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Destello Encadenado', meta: '7 golpes · Daño 165% · Medidor +1 · Magia +1', descripcion: 'Habilita Réplica al encadenar.' },
-          { tipo: 'Habilidad normal', nombre: 'Tajo Celestial', meta: 'Sin resolver en captura', descripcion: 'Habilidad normal de espada larga.' },
-          { tipo: 'Ataque especial', nombre: 'Postura Iai', meta: 'CD 8 s · 1 golpe · Daño 85% · Coste 28 T·22 M', descripcion: 'Inmune a Reacciones; carga perfecta activa Colmillo Cayente.' },
-          { tipo: 'Definitiva', nombre: 'Destello Instantáneo', meta: 'CD 10 s · 5 golpes · Daño 435% · Cargas 2', descripcion: 'Otorga Ojo de la Mente.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Hoja de Tormenta', meta: '1 golpe · Daño 133% · Coste 225 M', descripcion: 'Ataque de relevo con espada larga.' },
-          { tipo: 'Pasiva', nombre: 'Ojo de la Mente', meta: '1 golpe', descripcion: 'Potencia ataques tras Postura Iai perfecta.' },
+        weapon: "Axe Mastery",
+        role: "Supporter",
+        element: "Physical",
+        skills: [
+          { type: "Normal Attack", name: "Axe Swing", hits: "5", damage: "51%", gauge: "+30", magic: "+6", desc: "" },
+          { type: "Normal Skill", name: "Axe Charge", cd: "12 s", hits: "2", damage: "121%", cost: "417 T · 181 M", desc: "Inflicts damage equal to 121% of Attack, and grants the hero Enhanced Bleed for 20 SEC. ※ Enhanced Bleed: Increases Bleed damage the hero inflicts by 20%." },
+          { type: "Special Attack", name: "Charged Strike", hits: "1", damage: "64%", desc: "Inflicts damage equal to 64% / 110% of Attack based on the charge level. Inflicts Bleed for 20 SEC. A fully charged attack decreases the enemy's Crit Resistance by 20% for 30 SEC. ※ Bleed: Inflicts Wind damage equal to 10% of damage dealt every 1 SEC. Decreases Healing Efficiency by 20%. Additionally decreases Healing Efficiency by 6% when landing a Critical Hit. (Max: 10 times)" },
+          { type: "Ultimate Attack", name: "Bloody Arc", cd: "10 s", hits: "5", damage: "190%", stacks: "3", desc: "Inflicts damage equal to 190% of Attack. The final strike results in a Critical Hit and inflicts Deep Wound for 15 SEC if the enemy is Bleeding. ※ Deep Wound: Increases damage taken by 25%." },
+          { type: "Tag Skill", name: "Axe Slash", hits: "3", damage: "63%", cost: "350 M", desc: "" },
         ],
+        passive: {
+          name: "Bloodstain",
+          hits: "1",
+          damage: "30%",
+          desc: "When an allied hero attacks a Bleeding enemy, their Crit Damage increases by 30%.",
+        },
       },
       {
-        arma: 'Maestría de Guanteletes',
-        rol: 'Soporte',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Disparo Escalonado', meta: '8 golpes · Daño 75% · Medidor +14 · Magia +3', descripcion: 'Ataque básico con guanteletes.' },
-          { tipo: 'Habilidad normal', nombre: 'Lluvia de Flechas', meta: '1 golpe', descripcion: '-24% DEF de Tierra 40 s.' },
-          { tipo: 'Ataque especial', nombre: 'Disparo Ancla', meta: 'CD 20 s · 1 golpe · Daño 72% · Coste 416 T·88 M', descripcion: 'Aplica Ancla 20 s.' },
-          { tipo: 'Definitiva', nombre: 'Gran Grieta', meta: 'CD 10 s · 1 golpe · Daño 250% · Cargas 2', descripcion: 'Crítico asegurado contra objetivos con Ancla.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Flecha de Estallido', meta: '1 golpe · Daño 59% · Coste 350 M', descripcion: 'Ataque de relevo con guanteletes.' },
-          { tipo: 'Pasiva', nombre: 'Lectura del Corazón', meta: '1 golpe', descripcion: 'Restaura Medidor de Relevo y sube Daño Crít. de Tierra.' },
+        weapon: "Nunchaku Mastery",
+        role: "Buster",
+        element: "Physical",
+        skills: [
+          { type: "Normal Attack", name: "Triple Swing", hits: "4", damage: "102%", gauge: "+21", magic: "+7", desc: "" },
+          { type: "Normal Skill", name: "Chain Thrust", cd: "16.2 s", hits: "4", damage: "171%", cost: "140 T · 111 M", desc: "Inflicts damage equal to 171% of Attack. Additionally increases Burst Gauge by 30 each time a Stunned enemy is hit." },
+          { type: "Special Attack", name: "Chain Stab", cd: "10.5 s", hits: "1", damage: "93%", cost: "81 T · 31 M", desc: "Inflicts damage equal to 93% of Attack. Stuns for 5 SEC." },
+          { type: "Ultimate Attack", name: "Iron Fury", cd: "10 s", hits: "1", stacks: "3", desc: "Increases all allied heroes' Tag Skill damage by 40% for 30 SEC, then inflicts damage equal to 252% of Attack." },
+          { type: "Tag Skill", name: "Blade Wave", hits: "1", damage: "86%", cost: "175 M", desc: "Inflicts damage equal to 86% of Attack. Additionally increases Burst Gauge by 100 when attacking Stunned enemies." },
         ],
-      },
-    ],
-  },
-  {
-    id: 'mannie',
-    nombre: 'Mannie',
-    imagen: 'Mannie.webp',
-    rol: 'Daño (DPS) / Soporte / Ruptor',
-    elemento: 'Hielo / Luz',
-    arma: 'Espada larga / Bastón / Espadas dobles',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Resonancia Estelar', descripcion: 'Resalta Fragmentos Estelares cercanos al resonar con ellos.' },
-    historia: 'Sacerdotisa de la tribu Draco y hermana de Drake; su porte transmite virtud y tras su sacrificio jura proteger y guiar a su pueblo.',
-    maestrias: [
-      {
-        arma: 'Maestría de Bastón',
-        rol: 'Soporte',
-        elemento: 'Sagrado',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Luz de Sacerdotisa', meta: '5 golpes · Daño 83% · Medidor +55 · Magia +12', descripcion: 'Ataque básico con bastón.' },
-          { tipo: 'Habilidad normal', nombre: 'Juicio Sagrado', meta: 'CD 21 s · 1 golpe · Daño 168% · Coste 623 T·270 M', descripcion: 'Aplica Castigo 15 s.' },
-          { tipo: 'Ataque especial', nombre: 'Bendición de Sacerdotisa', meta: 'CD 15 s · 1 golpe · Coste 390 T·90 M', descripcion: '+30% Daño Crít. y +25% eficiencia de carga de Magia.' },
-          { tipo: 'Definitiva', nombre: 'Explosión Destello', meta: 'CD 10 s · 2 golpes · Daño 93% · Cargas 3', descripcion: 'Reinicia enfriamientos de Habilidad normal aliados.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Luz Sagrada', meta: '1 golpe · Daño 87% · Coste 350 M', descripcion: 'Ataque de relevo con bastón.' },
-          { tipo: 'Pasiva', nombre: 'Sacerdotisa Dragón', meta: '1 golpe · Daño 30%', descripcion: '+30% daño de Definitiva aliada vs Castigo.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Espadas dobles',
-        rol: 'Soporte',
-        elemento: 'Hielo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Hojas Voladoras', meta: '11 golpes · Daño 71% · Medidor +27 · Magia +6', descripcion: 'Aplica Congelación por Mordedura 20 s.' },
-          { tipo: 'Habilidad normal', nombre: 'Destrucción de Alma Helada', meta: 'CD 26.9 s · 5 golpes · Daño 113% · Coste 758 T·328 M', descripcion: '+10% daño por carga de Congelación por Mordedura.' },
-          { tipo: 'Ataque especial', nombre: 'Embestida de Espiga Helada', meta: 'CD 13.6 s · 2 golpes · Daño 73% · Coste 355 T·75 M', descripcion: '-15% Resistencia al Frío 40 s.' },
-          { tipo: 'Definitiva', nombre: 'Campo Nevado del Vacío', meta: 'CD 10 s · 2 golpes · Daño 225% · Cargas 3', descripcion: '+15% ATK de Frío aliado 40 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Nieve Blanca', meta: '1 golpe · Daño 61% · Coste 350 M', descripcion: 'Ataque de relevo con espadas dobles.' },
-          { tipo: 'Pasiva', nombre: 'Sacerdotisa de la Escarcha', meta: '1 golpe · Daño 35%', descripcion: '+35% daño de Frío aliado al máximo de cargas.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Espada larga',
-        rol: 'Atacante',
-        elemento: 'Hielo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Danza de Espada', meta: '5 golpes · Daño 126%', descripcion: 'Ataque básico con espada larga.' },
-          { tipo: 'Habilidad normal', nombre: 'Liberación de Escarcha', meta: 'CD 31 s · 1 golpe · Daño 120% · Coste 264 T·230 M', descripcion: 'Escarcha 20 s.' },
-          { tipo: 'Ataque especial', nombre: 'Torbellino de Hoja Helada', meta: 'CD 10 s · 1 golpe · Daño 33% · Cargas 3', descripcion: '+10 golpes si está Cristalizado.' },
-          { tipo: 'Definitiva', nombre: 'Barrera de Sacerdotisa', meta: 'CD 10 s · 1 golpe · Daño 33% · Cargas 3', descripcion: '+40% daño de Frío propio.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Hoja Helada', meta: '2 golpes · Daño 104% · Coste 225 M', descripcion: 'Ataque de relevo con espada larga.' },
-          { tipo: 'Pasiva', nombre: 'Sacerdotisa de la Espada', meta: '1 golpe · Daño 18%', descripcion: '+18% Prob. Crít. y +45% Daño Crít. vs Estallido Frío.' },
-        ],
+        passive: {
+          name: "Roaring Mask",
+          hits: "1",
+          desc: "Restores 2 Tag Point(s) when the hero activates a Burst.",
+        },
       },
     ],
   },
   {
-    id: 'melascula',
-    nombre: 'Melascula',
-    imagen: 'Melascula.webp',
-    rol: 'Daño (DPS) / Soporte',
-    elemento: 'Fuego / Oscuridad',
-    arma: 'Lanza / Estoque / Espada y escudo',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Capullo de Vida', descripcion: 'Carga Energía Vital al morir monstruos dañados (máx. 5) y cura 10% PS máx. por carga.' },
-    historia: 'Integrante de los Diez Mandamientos asociada al mandamiento de la Fe, conocida por su magia oscura y su vínculo con las almas.',
-    maestrias: [
+    id: "tioreh",
+    name: "Tioreh",
+    rarity: "SR",
+    element: "Fire",
+    role: "Supporter",
+    subtitle: "The seventh child of King, the Fairy King, and Diane, the Giant Queen.",
+    weapons: ["Grimoire Mastery", "Wand Mastery", "Staff Mastery"],
+    baseStats: { hp: 1200, atk: 200, def: 160, spd: 500, accuracy: 50, block: 30, crit: 5 },
+    adventurePassive: {
+      name: "Vines of the Sacred Tree",
+      desc: "Summons sacred vines to quickly move a set distance.",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Espada y escudo',
-        rol: 'Guardián',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Aguja de Víbora', meta: '17 golpes · Daño 68% DEF · Medidor +15 · Magia +8', descripcion: '-5% Resistencia a Oscuridad 40 s (máx. 5).' },
-          { tipo: 'Habilidad normal', nombre: 'Cazador Víbora', meta: 'CD 22.5 s · 1 golpe · Coste 381 T·449 M', descripcion: 'Invoca serpiente y aplica Veneno 30 s.' },
-          { tipo: 'Ataque especial', nombre: 'Sifón de Almas', meta: 'CD 25 s · 2 golpes · Daño 70% DEF · Coste 348 T·201 M', descripcion: 'Barreras 120% DEF 15 s y cura 230% DEF.' },
-          { tipo: 'Definitiva', nombre: 'Veneno Mortal', meta: 'CD 30 s · 1 golpe · Daño 10% DEF hasta 290% · Cargas 3', descripcion: 'Barreras periódicas para aliados.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Lluvia de Veneno', meta: '8 golpes · Daño 59% · Coste 650 M', descripcion: 'Ataque de relevo con espada y escudo.' },
-          { tipo: 'Pasiva', nombre: 'Abrazo de Víbora', meta: '1 golpe · Daño 8%', descripcion: '+8% DEF en ATK de Oscuridad con barrera.' },
+        weapon: "Grimoire Mastery",
+        role: "Supporter",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Fire Bolt", hits: "10", damage: "62%", gauge: "+57", magic: "+12", desc: "Inflicts damage equal to 62% of Attack. 1st hit: 10% 2nd hit: 11% 3rd hit: 16% 4th hit: 25% Enhanced Normal Attacks inflict damage equal to 95% of Attack. 1st hit: 14% 2nd hit: 15% 3rd hit: 24% 4th hit: 42%" },
+          { type: "Normal Skill", name: "Fire Ejection", cd: "20.8 s", hits: "10", damage: "350%", cost: "618 T · 268 M", desc: "Inflicts damage equal to 350% of Attack while the stance is maintained. Decreases the enemy's Fire Resistance by 15% for 40 SEC. Using the skill again removes the stance and inflicts damage equal to 86% of Attack. Increases damage dealt by 10% every 5 hits on an enemy affected by Combustion. (Max: 15 times)" },
+          { type: "Special Attack", name: "Lion Beam", cd: "15 s", hits: "1", cost: "381 T · 81 M", desc: "Enhances Normal Attacks for 10 SEC, inflicting damage equal to 233% of Attack. 1st hit: 34% 2nd hit: 37% 3rd hit: 61% 4th hit: 101% Inflicts Combustion for 20 SEC with each hit. ※ Combustion: Decreases Attack by 20%." },
+          { type: "Ultimate Attack", name: "Dragon Breath", cd: "10 s", hits: "2", damage: "180%", stacks: "2", desc: "Inflicts damage equal to 180% of Attack. Increases damage dealt to enemies affected by Combustion by 20%." },
+          { type: "Tag Skill", name: "Fire Strike", hits: "1", damage: "65%", cost: "350 M", desc: "" },
         ],
+        passive: {
+          name: "Blessing of the Spirits: Dragon",
+          hits: "1",
+          damage: "8%",
+          desc: "When an allied hero attacks an enemy with reduced Fire Resistance, their Crit Chance increases by 8%.",
+        },
       },
       {
-        arma: 'Maestría de Estoque',
-        rol: 'Soporte',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Llamado de la Muerte', meta: '7 golpes · Daño 72% · Medidor +22 · Magia +4', descripcion: 'Otorga Devorador de Almas 20 s.' },
-          { tipo: 'Ataque especial', nombre: 'Oleada de Almas', meta: 'CD 10 s · 1 golpe · Daño 321% · Cargas 3', descripcion: 'Aplica Desgarro de Almas 100 s.' },
-          { tipo: 'Definitiva', nombre: 'Floración Negra', meta: 'CD 19.3 s · 1 golpe · Daño 74% · Coste 402 T·85 M', descripcion: '+40 Daño Crít. con Devorador de Almas.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Mano de Oscuridad', meta: '1 golpe · Daño 63% · Coste 350 M', descripcion: 'Ataque de relevo con estoque.' },
-          { tipo: 'Pasiva', nombre: 'Sed de Almas', meta: '1 golpe · Daño 30%', descripcion: '-30% consumo de Magia y +120% daño de Definitiva.' },
+        weapon: "Wand Mastery",
+        role: "Warden",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Fairy Flame", hits: "5", damage: "110%", gauge: "+33", magic: "+15", desc: "" },
+          { type: "Normal Skill", name: "Healing Fox", cd: "28 s", hits: "1", cost: "565 T · 666 M", desc: "Restores HP of allies in range by 0.35% of Max HP + 14% of Attack every 0.7 SEC for 10 SEC." },
+          { type: "Special Attack", name: "Bear Embrace", hits: "1", desc: "For every 1 SEC the hero maintains the stance, all allied heroes' Defense increases by 5% for 40 SEC. (Max: 3 times)" },
+          { type: "Ultimate Attack", name: "Burning Lion", cd: "10 s", hits: "1", damage: "227%", stacks: "2", desc: "Inflicts damage equal to 227% of Attack. Applies Burn for 20 SEC. (Max 5 times) ※ Burn: Inflicts Fire damage equal to 3% of Attack every 1 SEC. Decreases Defense by 0.15% every time Burn damage occurs. (Max: 100 times)" },
+          { type: "Tag Skill", name: "Fire Mist", hits: "1", damage: "72%", cost: "650 M", desc: "" },
         ],
+        passive: {
+          name: "Blessing of the Spirits: Fox",
+          hits: "1",
+          damage: "30%",
+          desc: "Using the Tag Skill restores HP by 15% if the remaining HP is 30% or lower. (Cooldown: 60 SEC)",
+        },
       },
       {
-        arma: 'Maestría de Lanza',
-        rol: 'Atacante',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Luz del Fuego Kármico', meta: '6 golpes · Daño 159% · Medidor +7 · Magia +3', descripcion: '10 golpes sin Velo Oscuro reinician CD de Habilidad normal.' },
-          { tipo: 'Habilidad normal', nombre: 'Alcance Demoníaco', meta: 'CD 20 s · 1 golpe · Daño 249% · Coste 160 T·140 M', descripcion: 'Aplica Velo Oscuro 15 s (máx. 10).' },
-          { tipo: 'Ataque especial', nombre: 'Brecha de la Puerta Infernal', meta: 'CD 15 s · 1 golpe · Daño 68%–340% · Coste 55 T·24 M', descripcion: '+500 ATK de Fuego vs Estallido de Fuego.' },
-          { tipo: 'Definitiva', nombre: 'Anillo de Reposo', meta: 'CD 10 s · 1 golpe · Daño 45%–540% · Cargas 2', descripcion: 'Muda 10 s y reinicia CD de Ataque especial.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Agarre Infernal', meta: '1 golpe · Daño 135% · Coste 225 M', descripcion: 'Ataque de relevo con lanza.' },
-          { tipo: 'Pasiva', nombre: 'Marca del Espíritu Vengativo', meta: '1 golpe', descripcion: '+5% Daño Crít. y +4% ATK de Fuego por carga.' },
+        weapon: "Staff Mastery",
+        role: "Supporter",
+        element: "Earth",
+        skills: [
+          { type: "Normal Attack", name: "Shooting Star", hits: "6", damage: "74%", gauge: "+54", magic: "+12", desc: "" },
+          { type: "Normal Skill", name: "Summon: Sheep", cd: "25 s", hits: "1", damage: "138%", cost: "646 T · 279 M", desc: "Inflicts damage equal to 138% of Attack. Creates 5 Wool in the surrounding area. Increases the Burst Gauge of enemies who step on Wool by 100. Deals damage equal to 20% of Defense." },
+          { type: "Special Attack", name: "Celestial Bloom", cd: "10.2 s", hits: "1", cost: "290 T · 62 M", desc: "For 5 SEC every 1 SEC, increases Earth damage of allies in range by 3% for 40 SEC. (Max: 5 times)" },
+          { type: "Ultimate Attack", name: "Bear Landing", cd: "10 s", hits: "1", damage: "161%", stacks: "2", desc: "Inflicts damage equal to 161% of Attack. Attacking an enemy with Earth Burst activated inflicts additional damage equal to 80% of Defense." },
+          { type: "Tag Skill", name: "Earth Circle", hits: "1", damage: "62%", cost: "350 M", desc: "" },
         ],
-      },
-    ],
-  },
-  {
-    id: 'meliodas',
-    nombre: 'Meliodas',
-    imagen: 'Meliodas.webp',
-    rol: 'Daño (DPS) / Ruptor',
-    elemento: 'Oscuridad',
-    arma: 'Espada larga / Hacha / Espadas dobles',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Astucia del Capitán', descripcion: 'Permite dobles saltos y carreras por paredes.' },
-    historia: 'Príncipe de los demonios e hijo del Rey Demonio, dueño de Boar Hat y líder de los 7 pecados capitales, quien busca liberar de una maldición a su amada Elizabeth.',
-    maestrias: [
-      {
-        arma: 'Maestría de Espada larga',
-        rol: 'Atacante',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo Oscuro', meta: '8 golpes · Daño 160% · Medidor +11 · Magia +4', descripcion: 'Ataque básico con espada larga.' },
-          { tipo: 'Habilidad normal', nombre: 'Ataque Encadenado', meta: 'CD 27 s · 6 golpes · Daño 286% · Coste 197 T·173 M', descripcion: 'Reduce CD vs Estallido de Oscuridad.' },
-          { tipo: 'Ataque especial', nombre: 'Embestida Abisal', meta: 'CD 17 s · 2 golpes · Daño 93% · Coste 133 T·57 M', descripcion: 'Otorga Prisa 7 s.' },
-          { tipo: 'Definitiva', nombre: 'Cruz Ardiente', meta: 'CD 10 s · 3 golpes · Daño 449% · Cargas 3', descripcion: '+100% daño vs Estallido de Oscuridad.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Fuerza Oscura', meta: '1 golpe · Daño 133% · Coste 225 M', descripcion: 'Ataque de relevo con espada larga.' },
-          { tipo: 'Pasiva', nombre: 'Maestro de Velocidad', meta: '1 golpe · Daño 200%', descripcion: 'Daño adicional al impactar Habilidad normal.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Hacha',
-        rol: 'Atacante',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Hacha Oscura', meta: '5 golpes · Daño 164% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con hacha.' },
-          { tipo: 'Habilidad normal', nombre: 'Tajo Circular', meta: 'CD 22 s · 2 golpes · Daño 184% · Coste 205 T·180 M', descripcion: 'Se teletransporta detrás de objetivos con Energía Demoníaca.' },
-          { tipo: 'Ataque especial', nombre: 'Golpe Poderoso Abisal', meta: '2 golpes · Daño 140% / 302% · Coste 152 T·65 M', descripcion: 'Aplica Energía Demoníaca 10 s.' },
-          { tipo: 'Definitiva', nombre: 'Espíritu de Lucha Demoníaco', meta: 'CD 10 s · 1 golpe · Daño 407% · Cargas 3', descripcion: 'Reinicia enfriamientos con 3+ cargas de Liberación Infernal.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Arco de Poder', meta: '5 golpes · Daño 134% · Coste 225 M', descripcion: 'Aplica Energía Demoníaca.' },
-          { tipo: 'Pasiva', nombre: 'Maestro de Golpes', meta: '1 golpe', descripcion: 'Otorga Liberación Infernal (máx. 3).' },
-        ],
-      },
-      {
-        arma: 'Maestría de Espadas dobles',
-        rol: 'Atacante',
-        elemento: 'Oscuridad',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo Dual Oscuro', meta: '13 golpes · Daño 162% · Medidor +12 · Magia +4', descripcion: 'Reduce CD con Poder Demoníaco activo.' },
-          { tipo: 'Habilidad normal', nombre: 'Tajo Ardiente', meta: 'CD 32 s · 6 golpes · Daño 267% · Coste 195 T·171 M', descripcion: 'Daño adicional y cura con Poder Demoníaco.' },
-          { tipo: 'Ataque especial', nombre: 'Tajo Rápido Oscuro', meta: 'CD 20 s · 3 golpes · Daño 160% · Coste 94 T·40 M', descripcion: 'Extiende Estallido de Oscuridad.' },
-          { tipo: 'Definitiva', nombre: 'Tajo en X - Ráfaga', meta: 'CD 10 s · 10 golpes · Daño 411% · Cargas 3', descripcion: 'Consume Fuego Infernal para escalar daño.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Tajo en X', meta: '2 golpes · Daño 132% · Coste 225 M', descripcion: 'Ataque de relevo con espadas dobles.' },
-          { tipo: 'Pasiva', nombre: 'Maestro de Espíritus', meta: '1 golpe', descripcion: 'Otorga Poder Demoníaco 20 s.' },
-        ],
+        passive: {
+          name: "Blessing of the Spirits: Bear",
+          hits: "1",
+          desc: "Increases all allied heroes' Defense by 25% for 40 SEC when an allied hero activates Earth Burst.",
+        },
       },
     ],
   },
   {
-    id: 'merlin',
-    nombre: 'Merlin',
-    imagen: 'Merlin.webp',
-    rol: 'Daño (DPS) / Ruptor',
-    elemento: 'Hielo / Trueno / Fuego',
-    arma: 'Grimorio / Varita / Bastón',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Armonía Elemental', descripcion: 'Proyectil controlable con 5 elementos: Fuego, Viento, Rayo, Tierra y Frío.' },
-    historia: 'El Jabalí de la Gula, la maga más grande de Britannia, famosa por su dominio arcano y su insaciable sed de conocimiento.',
-    maestrias: [
+    id: "tristan",
+    name: "Tristan",
+    rarity: "SR",
+    element: "Fire",
+    role: "Buster",
+    subtitle: "The son of Meliodas and Elizabeth, and the prince of the Kingdom of Liones.",
+    weapons: ["Dual Swords Mastery", "Greatsword Mastery", "Longsword Mastery"],
+    baseStats: { hp: 1200, atk: 200, def: 160, spd: 500, accuracy: 50, block: 30, crit: 5 },
+    adventurePassive: {
+      name: "Control Locus Stone",
+      desc: "Controls Locus Stones, which are filled with mystical power.",
+    },
+    masteries: [
       {
-        arma: 'Maestría de Grimorio',
-        rol: 'Atacante',
-        elemento: 'Hielo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Congelación Espacial', meta: '6 golpes · Daño 150% · Medidor +14 · Magia +5', descripcion: 'Ataque básico con grimorio.' },
-          { tipo: 'Habilidad normal', nombre: 'Semilla de Escarcha', meta: 'CD 25 s · 1 golpe · Coste 195 T·171 M', descripcion: 'Zona 5 s y Marcas de Escarcha 10 s.' },
-          { tipo: 'Ataque especial', nombre: 'Intelecto Frío', meta: 'CD 8 s · 1 golpe · Daño 50% · Coste 60 T·26 M', descripcion: 'Reemplaza Ataque normal por Perforación Glacial 6 s.' },
-          { tipo: 'Definitiva', nombre: 'Descenso de Iceberg', meta: 'CD 10 s · 2 golpes · Daño 394% · Cargas 2', descripcion: '+50% Daño Crít. 15 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Barrido de Escarcha', meta: '1 golpe · Daño 150% · Coste 225 M', descripcion: '+30% daño por Marca de Escarcha.' },
-          { tipo: 'Pasiva', nombre: 'Escarcha Infinita', meta: '1 golpe · Daño 40%', descripcion: '+40% ATK de Frío al aplicar Marca.' },
+        weapon: "Dual Swords Mastery",
+        role: "Buster",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Dual Flame Slash", hits: "9", damage: "111%", gauge: "+10", magic: "+3", desc: "" },
+          { type: "Normal Skill", name: "Vertical Slice", cd: "16.2 s", hits: "3", damage: "200%", cost: "140 T · 111 M", desc: "Inflicts damage equal to 200% of Attack. Additionally increases the Burst Gauge by 200 if the enemy's Fire Resistance is decreased." },
+          { type: "Special Attack", name: "Dual Inferno Slash", cd: "7.8 s", hits: "1", damage: "91%", cost: "67 T · 26 M", desc: "Inflicts damage equal to 91% of Attack. Decreases the enemy's Fire Resistance by 10% for 30 SEC." },
+          { type: "Ultimate Attack", name: "Rain of Fire", cd: "10 s", hits: "2", damage: "241%", stacks: "2", desc: "Increases the hero's Fire Burst Efficiency by 30% for 20 SEC, then inflicts damage equal to 241% of Attack." },
+          { type: "Tag Skill", name: "Burning Blow", hits: "2", damage: "87%", cost: "175 M", desc: "" },
         ],
+        passive: {
+          name: "Vigorous Spirit",
+          hits: "1",
+          desc: "Increases all allied heroes' Fire damage by 5% for 30 SEC when an allied hero activates a Fire Burst. (Max: 5 times)",
+        },
       },
       {
-        arma: 'Maestría de Bastón',
-        rol: 'Ruptor',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Cálculo de Ignición', meta: '4 golpes · Daño 96% · Medidor +12 · Magia +4', descripcion: 'Ataque básico con bastón de fuego.' },
-          { tipo: 'Habilidad normal', nombre: 'Carmesí Buscador', meta: 'CD 16.5 s · 1 golpe · Coste 117 T·92 M', descripcion: 'Zona rastreadora 12 s.' },
-          { tipo: 'Ataque especial', nombre: 'Calor Ilusorio', meta: 'CD 9.4 s · 2 golpes · Coste 59 T·23 M', descripcion: 'Señuelo 5 s que provoca y reduce Resistencia a Estallido de Fuego.' },
-          { tipo: 'Definitiva', nombre: 'Colapso Celestial', meta: 'CD 10 s · 2 golpes · Daño 196% · Cargas 3', descripcion: '196% ATK + daño en área 10 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Despliegue Infinito', meta: '7 golpes · Daño 86% · Coste 175 M', descripcion: 'Ataque de relevo con bastón.' },
-          { tipo: 'Pasiva', nombre: 'Ignición Central', meta: '1 golpe', descripcion: 'Potencia habilidades al activar Estallido de Fuego.' },
+        weapon: "Greatsword Mastery",
+        role: "Attacker",
+        element: "Fire",
+        skills: [
+          { type: "Normal Attack", name: "Flame Sword", hits: "5", damage: "162%", gauge: "+22", magic: "+7", desc: "" },
+          { type: "Normal Skill", name: "Punisher", cd: "12 s", hits: "1", damage: "275%", cost: "133 T · 116 M", desc: "Inflicts damage equal to 275% of Attack, then removes Ember from self." },
+          { type: "Special Attack", name: "Infinite Fire Slash", hits: "1", damage: "8%", desc: "Inflicts damage equal to 8% of Attack on nearby enemies while the stance is maintained. Inflicts damage equal to 81% of Attack with the final strike. 50% chance to gain 1 Ember stack(s) for 10 SEC with each hit. (Max: 10 times) ※ Ember: Increases Normal Skill damage by 2% and Ultimate Move damage by 3%." },
+          { type: "Ultimate Attack", name: "Severing Cut", cd: "10 s", hits: "5", damage: "405%", stacks: "3", desc: "Inflicts damage equal to 405% / 435% / 467% of Attack based on the charge level, then removes Ember from self." },
+          { type: "Tag Skill", name: "Surprise Attack", hits: "1", damage: "137%", cost: "225 M", desc: "" },
         ],
+        passive: {
+          name: "Sense of Justice",
+          hits: "1",
+          desc: "Each time the Special Attack hits, the hero's Crit Chance increases by 1% for 10 SEC. (Max: 20 times)",
+        },
       },
       {
-        arma: 'Maestría de Varita',
-        rol: 'Atacante',
-        elemento: 'Rayo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Electrocausar / Electrocauce', meta: '8 golpes · Daño 154% · Medidor +14 · Magia +5', descripcion: 'Reduce CD de Habilidad normal vs Estallido de Rayo.' },
-          { tipo: 'Habilidad normal', nombre: 'Juicio del Trueno', meta: 'CD 19.9 s · 1 golpe · Daño 159% · Coste 160 T·140 M', descripcion: '2 usos habilitan Juicio Divino 5 s.' },
-          { tipo: 'Ataque especial', nombre: 'Campo Electromagnético', meta: 'CD 16.5 s · 1 golpe · Coste 111 T·48 M', descripcion: 'Inmune a Reacciones; 16% ATK cada 0.5 s.' },
-          { tipo: 'Definitiva', nombre: 'Domo de Plasma: Sobrecarga', meta: 'CD 10 s · 2 golpes · Daño 406% · Cargas 2', descripcion: '+20% ATK Elemental en Ataque Combinado base.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Rayo Eléctrico', meta: '1 golpe · Daño 124% · Coste 225 M', descripcion: 'Ataque de relevo con varita.' },
-          { tipo: 'Pasiva', nombre: 'Cortocircuito', meta: '1 golpe', descripcion: 'Otorga Sobrecarga 25 s.' },
+        weapon: "Longsword Mastery",
+        role: "Buster",
+        element: "Wind",
+        skills: [
+          { type: "Normal Attack", name: "Wind Sword", hits: "5", damage: "106%", gauge: "+21", magic: "+7", desc: "" },
+          { type: "Normal Skill", name: "Wind Thrust", cd: "17.9 s", hits: "2", damage: "173%", cost: "151 T · 119 M", desc: "Inflicts damage equal to 173% of Attack. Additionally increases the Burst Gauge by 200 if the enemy is Bleeding." },
+          { type: "Special Attack", name: "Storm Sword", cd: "9.3 s", hits: "1", damage: "103%", cost: "75 T · 29 M", desc: "Inflicts damage equal to 103% of Attack, then inflicts Bleed for 20 SEC. ※ Bleed: Inflicts Wind damage equal to 10% of damage dealt every 1 SEC. Decreases Healing Efficiency by 20%. Additionally decreases Healing Efficiency by 6% when landing a Critical Hit. (Max: 10 times)" },
+          { type: "Ultimate Attack", name: "Blade Storm", cd: "10 s", hits: "9", damage: "263%", stacks: "2", desc: "Increases the hero's Wind Burst Efficiency by 30% for 20 SEC, then inflicts damage equal to 263% of Attack." },
+          { type: "Tag Skill", name: "Wind Strike", hits: "1", damage: "88%", cost: "175 M", desc: "" },
         ],
-      },
-    ],
-  },
-  {
-    id: 'seranox',
-    nombre: 'Seranox',
-    imagen: 'Seranox.webp',
-    rol: 'Soporte / Ruptor',
-    elemento: 'Fuego / Hielo',
-    arma: 'Grimorio / Nunchakus / Estoque',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Aleteo de Sueños', descripcion: 'Reduce un 20% el coste de aguante al planear, volar, nadar o bucear con mascota.' },
-    historia: 'Especialista original de Seven Deadly Sins: Origin que potencia equipos de fuego y controla el flujo de los estallidos; apóstol del Abismo que sigue a Sarasik.',
-    maestrias: [
-      {
-        arma: 'Maestría de Grimorio',
-        rol: 'Ruptor',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Abanico de Mariposa Llameante', meta: '6 golpes · Daño 103% · Medidor +12 · Magia +4', descripcion: 'Ataque básico con grimorio.' },
-          { tipo: 'Habilidad normal', nombre: 'Sombra de Mariposa', meta: 'CD 18 s · 3 golpes · Daño 153% · Coste 490 T·90 M', descripcion: 'Habilidad normal con grimorio.' },
-          { tipo: 'Ataque especial', nombre: 'Ráfaga de Mariposa Ígnea', meta: 'CD 9 s · 7 golpes · Coste 210 T·23 M', descripcion: 'Ataque especial con grimorio.' },
-          { tipo: 'Definitiva', nombre: 'Sueño de Mariposa', meta: 'CD 9 s · 7 golpes · Coste 210 T·23 M', descripcion: 'Definitiva con grimorio.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Embestida de Mariposa', meta: '3 golpes · Daño 82% · Coste 175 M', descripcion: 'Ataque de relevo con grimorio.' },
-          { tipo: 'Pasiva', nombre: 'Mariposa de los Sueños', meta: '1 golpe', descripcion: 'Pasiva de maestría.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Estoque',
-        rol: 'Soporte',
-        elemento: 'Hielo',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Estocada Fantasma', meta: '6 golpes · Daño 74% · Medidor +43 · Magia +8', descripcion: 'Ataque básico con estoque.' },
-          { tipo: 'Habilidad normal', nombre: 'Maestra Glacial', meta: 'CD 22 s · 7 golpes · Coste 561 T·243 M', descripcion: 'Habilidad normal con estoque.' },
-          { tipo: 'Ataque especial', nombre: 'Piruetas de Escarcha', meta: 'CD 10 s · 1 golpe · Daño 259% · Cargas 2', descripcion: 'Ataque especial con estoque.' },
-          { tipo: 'Definitiva', nombre: 'Réquiem de Escarcha', meta: 'CD 10 s · 1 golpe · Daño 259% · Cargas 2', descripcion: 'Definitiva con estoque.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Aluvión de Escarcha', meta: '1 golpe · Daño 62% · Coste 350 M', descripcion: 'Ataque de relevo con estoque.' },
-          { tipo: 'Pasiva', nombre: 'Musa de Escarcha', meta: '1 golpe', descripcion: 'Pasiva de maestría.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Nunchakus',
-        rol: 'Soporte',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Latigazo Ardiente', meta: '13 golpes · Daño 73% · Medidor +43 · Magia +8', descripcion: 'Ataque básico con nunchakus.' },
-          { tipo: 'Habilidad normal', nombre: 'Giro abrasador', meta: 'CD 22 s · 8 golpes · Daño 301% · Coste 135 T·73 M', descripcion: 'Habilidad normal con nunchakus.' },
-          { tipo: 'Ataque especial', nombre: 'Espiral Abrasadora', meta: 'CD 10 s · 9 golpes · Daño 197% · Cargas 2', descripcion: 'Ataque especial con nunchakus.' },
-          { tipo: 'Definitiva', nombre: 'Final Infernal', meta: 'CD 10 s · 9 golpes · Daño 197% · Cargas 2', descripcion: 'Definitiva con nunchakus.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Llamarada de Ascuas', meta: '4 golpes · Daño 64% · Coste 350 M', descripcion: 'Ataque de relevo con nunchakus.' },
-          { tipo: 'Pasiva', nombre: 'Tizón', meta: '1 golpe', descripcion: 'Pasiva de maestría.' },
-        ],
+        passive: {
+          name: "Heightened Spirit",
+          hits: "1",
+          desc: "When the hero activates Wind Burst, all allied heroes' Wind damage increases by 15% for 30 SEC.",
+        },
       },
     ],
   },
-  {
-    id: 'slater',
-    nombre: 'Slater',
-    imagen: 'Slater.webp',
-    rol: 'Atacante / Soporte / Ruptor',
-    elemento: 'Fuego / Físico',
-    arma: 'Gran espada / Hacha / Nunchaku',
-    rareza: 'SR',
-    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
-    pasivaAventura: { nombre: 'Borrar Presencia', descripcion: 'Reinicia el aggro de los enemigos normales y evita que vuelvan a detectar mientras se usa Aguante.' },
-    historia: 'Antiguo capitán de <Rugidos Amanecer del>, una orden de caballeros que sirvió directamente bajo el rey. Mantiene una lealtad inquebrantable hacia el antiguo rey, Bartra.',
-    maestrias: [
-      {
-        arma: 'Maestría de Gran espada',
-        rol: 'Atacante',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Espada Gigante', meta: '7 golpes · Daño 143% · Medidor +20 · Magia +7', descripcion: 'Ataque básico con gran espada.' },
-          { tipo: 'Habilidad normal', nombre: 'Caída de Poder', meta: 'CD 12 s · 5 golpes · Daño 278% · Coste 133 T·116 M', descripcion: 'Aumenta en un 20% el daño infligido a enemigos Aturdidos.' },
-          { tipo: 'Ataque especial', nombre: 'Golpe Final', meta: 'CD 7.5 s · 3 golpes · Daño 186% · Coste 152 T·66 M', descripcion: 'Ataque especial con gran espada.' },
-          { tipo: 'Definitiva', nombre: 'Aplastamiento de Poder', meta: 'CD 10 s · 2 golpes · Daño 416% · Cargas 3', descripcion: 'Si el enemigo tiene Estallido de Fuego activado, queda Aturdido por 5 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Golpe', meta: '1 golpe · Daño 118% · Coste 225 M', descripcion: 'Ataque de relevo con gran espada.' },
-          { tipo: 'Pasiva', nombre: 'Llama Ardiente', meta: '1 golpe · Daño 15%', descripcion: 'Aumenta el daño vs Estallido de Fuego y potencia Ataque especial.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Hacha',
-        rol: 'Soporte',
-        elemento: 'Físico',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo de Hacha', meta: '5 golpes · Daño 51% · Medidor +30 · Magia +6', descripcion: 'Ataque básico con hacha.' },
-          { tipo: 'Habilidad normal', nombre: 'Carga de Hacha', meta: 'CD 12 s · 2 golpes · Daño 121% · Coste 417 T·181 M', descripcion: 'Otorga Sangrado Mejorado por 20 s.' },
-          { tipo: 'Ataque especial', nombre: 'Golpe Cargado', meta: '1 golpe · Daño 64% (64% / 110%)', descripcion: 'Aplica Sangrado por 20 s.' },
-          { tipo: 'Definitiva', nombre: 'Arco Sangriento', meta: 'CD 10 s · 5 golpes · Daño 190% · Cargas 3', descripcion: 'Aplica Herida Profunda si el objetivo está Sangrando.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Corte de Hacha', meta: '3 golpes · Daño 63% · Coste 350 M', descripcion: 'Ataque de relevo con hacha.' },
-          { tipo: 'Pasiva', nombre: 'Mancha de Sangre', meta: '1 golpe · Daño 30%', descripcion: '+30% Daño Crít. aliado vs objetivos Sangrando.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Nunchaku',
-        rol: 'Ruptor',
-        elemento: 'Físico',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Golpe Triple', meta: '4 golpes · Daño 102% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con nunchaku.' },
-          { tipo: 'Habilidad normal', nombre: 'Estocada Encadenada', meta: 'CD 16.2 s · 4 golpes · Daño 171% · Coste 140 T·111 M', descripcion: '+30 Medidor de Estallido vs Aturdidos.' },
-          { tipo: 'Ataque especial', nombre: 'Puñalada Encadenada', meta: 'CD 10.5 s · 1 golpe · Daño 93% · Coste 81 T·31 M', descripcion: 'Aturde por 5 s.' },
-          { tipo: 'Definitiva', nombre: 'Furia de Hierro', meta: 'CD 10 s · 1 golpe · Daño 252% · Cargas 3', descripcion: '+40% daño de Habilidad de relevo aliada 30 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Ola de Cuchillas', meta: '1 golpe · Daño 86% · Coste 175 M', descripcion: '+100 Medidor de Estallido vs Aturdidos.' },
-          { tipo: 'Pasiva', nombre: 'Máscara Rugiente', meta: 'Sin coste', descripcion: 'Restaura 2 Puntos de Relevo al activar un Estallido.' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'tioreh',
-    nombre: 'Tioreh',
-    imagen: 'Tioreh.webp',
-    rol: 'Soporte / Guardián',
-    elemento: 'Fuego / Tierra',
-    arma: 'Grimorio / Varita / Bastón',
-    rareza: 'SR',
-    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
-    pasivaAventura: { nombre: 'Lianas del Árbol Sagrado', descripcion: 'Invoca lianas sagradas para moverse rápidamente una distancia determinada.' },
-    historia: 'Séptimo hijo de King, el Rey Hada, y Diane, la Reina Gigante. Dejó el Bosque del Rey Hada para viajar al Reino de Liones.',
-    maestrias: [
-      {
-        arma: 'Maestría de Grimorio',
-        rol: 'Soporte',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Descarga Ígnea', meta: '10 golpes · Daño 62% · Medidor +57 · Magia +12', descripcion: 'Ataque básico con grimorio.' },
-          { tipo: 'Habilidad normal', nombre: 'Eyección de Fuego', meta: 'CD 20.8 s · 10 golpes · Daño 350% · Coste 618 T·268 M', descripcion: 'Reduce -15% Resistencia al Fuego por 40 s.' },
-          { tipo: 'Ataque especial', nombre: 'Rayo de León', meta: 'CD 15 s · 1 golpe · Coste 381 T·81 M', descripcion: 'Potencia Ataques normales y aplica Combustión 20 s.' },
-          { tipo: 'Definitiva', nombre: 'Aliento de Dragón', meta: 'CD 10 s · 2 golpes · Daño 180% · Cargas 2', descripcion: '+20% daño contra enemigos con Combustión.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Golpe de Fuego', meta: '1 golpe · Daño 65% · Coste 350 M', descripcion: 'Ataque de relevo con grimorio.' },
-          { tipo: 'Pasiva', nombre: 'Bendición de los Espíritus: Dragón', meta: '1 golpe · Daño 8%', descripcion: '+8% Prob. Crít. aliada vs Resistencia al Fuego reducida.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Varita',
-        rol: 'Guardián',
-        elemento: 'Fuego',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Llama Feérica', meta: '5 golpes · Daño 110% · Medidor +33 · Magia +15', descripcion: 'Ataque básico con varita.' },
-          { tipo: 'Habilidad normal', nombre: 'Zorro Curativo', meta: 'CD 28 s · 1 golpe · Coste 565 T·666 M', descripcion: 'Restaura PS y ATK a aliados en rango.' },
-          { tipo: 'Ataque especial', nombre: 'Abrazo de Oso', meta: '1 golpe', descripcion: 'Aumenta DEF aliada por 40 s (máx. 3).' },
-          { tipo: 'Definitiva', nombre: 'León Ardiente', meta: 'CD 10 s · 1 golpe · Daño 227% · Cargas 2', descripcion: 'Aplica Quemadura por 20 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Niebla de Fuego', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con varita.' },
-          { tipo: 'Pasiva', nombre: 'Bendición de los Espíritus: Zorro', meta: '1 golpe · Daño 30%', descripcion: 'Restaura 15% PS al usar relevo con PS <=30%.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Bastón',
-        rol: 'Soporte',
-        elemento: 'Tierra',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Estrella Fugaz', meta: '6 golpes · Daño 74% · Medidor +54 · Magia +12', descripcion: 'Ataque básico con bastón.' },
-          { tipo: 'Habilidad normal', nombre: 'Invocación: Oveja', meta: 'CD 25 s · 1 golpe · Daño 138% · Coste 646 T·279 M', descripcion: 'Crea 5 Lanas y sube Medidor de Estallido.' },
-          { tipo: 'Ataque especial', nombre: 'Floración Celestial', meta: 'CD 10.2 s · 1 golpe · Coste 290 T·62 M', descripcion: 'Aumenta daño de Tierra aliado por 40 s.' },
-          { tipo: 'Definitiva', nombre: 'Aterrizaje de Oso', meta: 'CD 10 s · 1 golpe · Daño 161% · Cargas 2', descripcion: '80% DEF adicional vs Estallido de Tierra.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Círculo de Tierra', meta: '1 golpe · Daño 62% · Coste 350 M', descripcion: 'Ataque de relevo con bastón.' },
-          { tipo: 'Pasiva', nombre: 'Bendición de los Espíritus: Oso', meta: '1 golpe', descripcion: '+25% DEF aliada por 40 s al activar Estallido de Tierra.' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'tristan',
-    nombre: 'Tristan',
-    imagen: 'Tristan.webp',
-    rol: 'Atacante',
-    elemento: 'Sagrado',
-    arma: 'Espada larga / Mandoble / Espadas duales',
-    rareza: 'SR',
-    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
-    pasivaAventura: { nombre: 'Salto Celeste', descripcion: 'Añade un salto en el aire adicional.' },
-    historia: 'Hijo de Meliodas y Elizabeth, con sangre de diosa y demonio; intenta ser un caballero equilibrado.',
-    maestrias: [
-      {
-        arma: 'Maestría de Espada larga',
-        rol: 'Atacante',
-        elemento: 'Sagrado',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Tajo Sagrado', meta: '6 golpes · Daño 142%', descripcion: 'Ataque básico con espada larga.' },
-          { tipo: 'Habilidad normal', nombre: 'Luz Divina', meta: 'CD 16 s · 220%', descripcion: 'Habilidad normal de atributo Sagrado.' },
-          { tipo: 'Ataque especial', nombre: 'Estocada de Luz', meta: 'CD 10 s · 150%', descripcion: 'Ataque especial con espada larga.' },
-          { tipo: 'Definitiva', nombre: 'Juicio de Tristan', meta: 'CD 12 s · 340%', descripcion: 'Definitiva con espada larga.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Relevo Solar', meta: '120%', descripcion: 'Ataque de relevo con espada larga.' },
-          { tipo: 'Pasiva', nombre: 'Herencia Dual', meta: '1 golpe', descripcion: 'Pasiva de maestría.' },
-        ],
-      },
-    ],
-  },
-]
+];
 
-const niveles = [
-  { id: 'S', nombre: 'NIVEL S', color: '#C9A45D' },
-  { id: 'A', nombre: 'NIVEL A', color: '#9C75C9' },
-  { id: 'B', nombre: 'NIVEL B', color: '#7165A8' },
-  { id: 'C', nombre: 'NIVEL C', color: '#536C91' },
-  { id: 'D', nombre: 'NIVEL D', color: '#72516F' },
-]
+const ELEMENT_COLORS = {
+  Holy: "#f4d06f",
+  Dark: "#b57bff",
+  Fire: "#ff6b4a",
+  Ice: "#67d5ff",
+  Thunder: "#ffe066",
+  Earth: "#89c45c",
+  Wind: "#6ef3c5",
+  Physical: "#d5cfc2",
+};
 
-const tituloInicial = 'Mi lista de niveles de Seven Deadly Sins: Origin'
+export default function App() {
+  const [search, setSearch] = useState("");
+  const [rarityFilter, setRarityFilter] = useState("ALL");
+  const [elementFilter, setElementFilter] = useState("ALL");
+  const [roleFilter, setRoleFilter] = useState("ALL");
+  const [weaponFilter, setWeaponFilter] = useState("ALL");
+  const [selectedId, setSelectedId] = useState(HEROES[0].id);
+  const [masteryIndex, setMasteryIndex] = useState(0);
+  const [compareIds, setCompareIds] = useState(["meliodas", "merlin"]);
+  const [viewMode, setViewMode] = useState("detail"); // "detail" | "compare"
 
-function App() {
-  const [personajeActivo, setPersonajeActivo] = useState(0)
-  const [maestriaActiva, setMaestriaActiva] = useState(0)
+  const allWeapons = useMemo(() => {
+    const set = new Set();
+    HEROES.forEach((h) => h.weapons.forEach((w) => set.add(w)));
+    return ["ALL", ...Array.from(set).sort()];
+  }, []);
 
-  function seleccionarPersonaje(indice) {
-    setPersonajeActivo((indice + personajes.length) % personajes.length)
-    setMaestriaActiva(0)
-  }
+  const filteredHeroes = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return HEROES.filter((hero) => {
+      if (rarityFilter !== "ALL" && hero.rarity !== rarityFilter) return false;
+      if (elementFilter !== "ALL" && hero.element !== elementFilter) return false;
+      if (roleFilter !== "ALL" && hero.role !== roleFilter) return false;
+      if (weaponFilter !== "ALL" && !hero.weapons.includes(weaponFilter)) return false;
+      if (!q) return true;
+      const inName = hero.name.toLowerCase().includes(q);
+      const inWeapons = hero.weapons.some((w) => w.toLowerCase().includes(q));
+      const inSkills = hero.masteries.some(
+        (m) =>
+          m.passive.name.toLowerCase().includes(q) ||
+          m.skills.some((s) => s.name.toLowerCase().includes(q))
+      );
+      return inName || inWeapons || inSkills;
+    });
+  }, [search, rarityFilter, elementFilter, roleFilter, weaponFilter]);
 
-  function personajeAnterior() {
-    seleccionarPersonaje(personajeActivo - 1)
-  }
+  const selectedHero = useMemo(
+    () => HEROES.find((h) => h.id === selectedId) || HEROES[0],
+    [selectedId]
+  );
 
-  function personajeSiguiente() {
-    seleccionarPersonaje(personajeActivo + 1)
-  }
+  const activeMastery =
+    selectedHero.masteries[masteryIndex] || selectedHero.masteries[0];
 
-  const [titulo, setTitulo] = useState(
-    () => localStorage.getItem('mahu-titulo') || tituloInicial
-  )
-  const [busqueda, setBusqueda] = useState('')
-  const [ubicaciones, setUbicaciones] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('mahu-ubicaciones')) || {}
-    } catch {
-      return {}
-    }
-  })
-  const [historial, setHistorial] = useState([])
-  const [creandoImagen, setCreandoImagen] = useState(false)
-  const areaCapturaRef = useRef(null)
+  const comparedHeroes = useMemo(
+    () => HEROES.filter((h) => compareIds.includes(h.id)),
+    [compareIds]
+  );
 
-  const [nombreJugador, setNombreJugador] = useState(
-    () => localStorage.getItem('mahu-nombre-orden') || ''
-  )
-  const [busquedaPotencial, setBusquedaPotencial] = useState('')
-  const [potenciales, setPotenciales] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('mahu-potenciales')) || {}
-    } catch {
-      return {}
-    }
-  })
-  const [creandoImagenPotenciales, setCreandoImagenPotenciales] = useState(false)
-  const areaPotencialesRef = useRef(null)
-
-  useEffect(() => {
-    localStorage.setItem('mahu-ubicaciones', JSON.stringify(ubicaciones))
-  }, [ubicaciones])
-
-  useEffect(() => {
-    localStorage.setItem('mahu-titulo', titulo)
-  }, [titulo])
-
-  useEffect(() => {
-    localStorage.setItem('mahu-potenciales', JSON.stringify(potenciales))
-  }, [potenciales])
-
-  useEffect(() => {
-    localStorage.setItem('mahu-nombre-orden', nombreJugador)
-  }, [nombreJugador])
-
-  useEffect(() => {
-    function manejarTeclado(evento) {
-      if ((evento.ctrlKey || evento.metaKey) && evento.key.toLowerCase() === 'z') {
-        if (document.activeElement.tagName === 'INPUT') return
-        evento.preventDefault()
-        volverAtras()
-      }
-    }
-    window.addEventListener('keydown', manejarTeclado)
-    return () => window.removeEventListener('keydown', manejarTeclado)
-  }, [historial])
-
-  function guardarEnHistorial(estadoActual) {
-    setHistorial(anterior => [...anterior.slice(-19), estadoActual])
-  }
-
-  function volverAtras() {
-    setHistorial(anterior => {
-      if (anterior.length === 0) return anterior
-      const nuevoHistorial = [...anterior]
-      const estadoPrevio = nuevoHistorial.pop()
-      setUbicaciones(estadoPrevio)
-      return nuevoHistorial
-    })
-  }
-
-  function iniciarArrastre(evento, id) {
-    evento.dataTransfer.setData('personaje', id)
-    evento.dataTransfer.effectAllowed = 'move'
-  }
-
-  function soltarPersonaje(evento, nivel) {
-    evento.preventDefault()
-    const id = evento.dataTransfer.getData('personaje')
-    if (!id || ubicaciones[id] === nivel) return
-    guardarEnHistorial(ubicaciones)
-    setUbicaciones(anterior => ({
-      ...anterior,
-      [id]: nivel,
-    }))
-  }
-
-  function devolverPersonaje(id) {
-    guardarEnHistorial(ubicaciones)
-    setUbicaciones(anterior => {
-      const nuevas = { ...anterior }
-      delete nuevas[id]
-      return nuevas
-    })
-  }
-
-  function reiniciar() {
-    guardarEnHistorial(ubicaciones)
-    setUbicaciones({})
-    setTitulo(tituloInicial)
-  }
-
-  async function crearImagen() {
-    if (!areaCapturaRef.current) return
-    setCreandoImagen(true)
-    try {
-      const canvas = await html2canvas(areaCapturaRef.current, {
-        backgroundColor: '#1b1327',
-        scale: 2,
-        useCORS: true,
-      })
-      const enlace = document.createElement('a')
-      const nombreArchivo = titulo.trim().replace(/\s+/g, '_') || 'mahu-lista'
-      enlace.download = `${nombreArchivo}.png`
-      enlace.href = canvas.toDataURL('image/png')
-      enlace.click()
-    } catch (error) {
-      console.error('Error al crear la imagen:', error)
-      alert('No se pudo generar la imagen. Revisa la consola.')
-    } finally {
-      setCreandoImagen(false)
-    }
-  }
-
-  function cambiarPotencial(id, valorCrudo) {
-    const soloDigitos = valorCrudo.replace(/\D/g, '')
-    if (soloDigitos === '') {
-      setPotenciales(anterior => {
-        const copia = { ...anterior }
-        delete copia[id]
-        return copia
-      })
-      return
-    }
-    const numero = Math.min(10, Math.max(0, Number(soloDigitos)))
-    setPotenciales(anterior => ({
-      ...anterior,
-      [id]: String(numero),
-    }))
-  }
-
-  function vaciarPlantillaPotenciales() {
-    setPotenciales({})
-  }
-
-  async function crearImagenPotenciales() {
-    if (!areaPotencialesRef.current) return
-    setCreandoImagenPotenciales(true)
-    try {
-      const canvas = await html2canvas(areaPotencialesRef.current, {
-        backgroundColor: '#181026',
-        scale: 2,
-        useCORS: true,
-      })
-      const enlace = document.createElement('a')
-      const base = nombreJugador.trim().replace(/\s+/g, '_') || 'orden'
-      enlace.download = `potenciales_MAHU_${base}.png`
-      enlace.href = canvas.toDataURL('image/png')
-      enlace.click()
-    } catch (error) {
-      console.error('Error al crear la imagen de potenciales:', error)
-      alert('No se pudo generar la imagen de potenciales.')
-    } finally {
-      setCreandoImagenPotenciales(false)
-    }
-  }
-
-  const disponibles = personajes.filter(
-    personaje =>
-      !ubicaciones[personaje.id] &&
-      personaje.nombre.toLowerCase().includes(busqueda.toLowerCase())
-  )
-
-  const personajesPotenciales = personajes.filter(
-    personaje =>
-      personaje.rareza !== 'SR' &&
-      personaje.nombre.toLowerCase().includes(busquedaPotencial.toLowerCase())
-  )
-
-  function tarjeta(personaje, colocado = false) {
-    return (
-      <div
-        key={personaje.id}
-        className={colocado ? 'personaje-colocado' : 'gallery-character'}
-        draggable
-        onDragStart={evento => iniciarArrastre(evento, personaje.id)}
-        onDoubleClick={() => {
-          if (colocado) devolverPersonaje(personaje.id)
-        }}
-        title={
-          colocado
-            ? 'Arrastra para cambiar de nivel o haz doble clic para devolverlo'
-            : 'Arrastra este personaje hacia la clasificación'
-        }
-      >
-        <img
-          src={`/personajes/${personaje.imagen}`}
-          alt={personaje.nombre}
-          className="retrato-personaje"
-          draggable="false"
-        />
-        <strong>{personaje.nombre}</strong>
-      </div>
-    )
-  }
-
-  const personajeActual = personajes[personajeActivo]
-  const maestriasActuales = personajeActual.maestrias || []
-  const maestriaSeleccionada = maestriasActuales[maestriaActiva] || maestriasActuales[0]
+  const toggleCompare = (id) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((item) => item !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  };
 
   return (
-    <div className="mahu">
-      <header className="navbar">
-        <a className="logo" href="#inicio">
-          MAHU<span>.</span>
-        </a>
-        <nav>
-          <a href="#inicio">Inicio</a>
-          <a href="#personajes">Personajes</a>
-          <a href="#tierlist">Creador de listas</a>
-          <a href="#potenciales">Potenciales</a>
-        </nav>
-        <a className="navbar-logo-link" href="#inicio" title="MAHU">
-          <img
-            src="/channels4_profile.jpg"
-            alt="Logo MAHU"
-            className="navbar-profile-logo"
-          />
-        </a>
+    <div className="app-shell">
+      <header className="topbar">
+        <div>
+          <p className="eyebrow">7DS: Origin · Codex</p>
+          <h1>Base de Héroes y Maestrías</h1>
+        </div>
+        <div className="view-switch">
+          <button
+            className={viewMode === "detail" ? "active" : ""}
+            onClick={() => setViewMode("detail")}
+          >
+            Detalle ({HEROES.length})
+          </button>
+          <button
+            className={viewMode === "compare" ? "active" : ""}
+            onClick={() => setViewMode("compare")}
+          >
+            Comparar ({compareIds.length}/3)
+          </button>
+        </div>
       </header>
 
-      <main>
-        <section className="hero" id="inicio">
-          <div className="hero-content">
-            <span className="eyebrow">✦ SEVEN DEADLY SINS: ORIGIN</span>
-            <h1>
-              TU MUNDO.
-              <br />
-              TU <span>CLASIFICACIÓN.</span>
-            </h1>
-            <p>
-              Descubre, organiza y clasifica a tus personajes favoritos. Crea tu
-              propia historia en MAHU.
-            </p>
-            <div className="hero-actions">
-              <a href="#tierlist" className="primary-button">
-                Crear mi lista ↗
-              </a>
-              <a href="#potenciales" className="secondary-button">
-                Potenciales de la Orden
-              </a>
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="youtube-button"
+      <section className="filters-bar">
+        <input
+          type="text"
+          placeholder="Buscar héroe, arma, habilidad o pasiva..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <select value={rarityFilter} onChange={(e) => setRarityFilter(e.target.value)}>
+          <option value="ALL">Rareza: Todas</option>
+          <option value="SSR">SSR</option>
+          <option value="SR">SR</option>
+        </select>
+        <select value={elementFilter} onChange={(e) => setElementFilter(e.target.value)}>
+          <option value="ALL">Elemento: Todos</option>
+          {Object.keys(ELEMENT_COLORS).map((el) => (
+            <option key={el} value={el}>
+              {el}
+            </option>
+          ))}
+        </select>
+        <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
+          <option value="ALL">Rol: Todos</option>
+          <option value="Attacker">Attacker</option>
+          <option value="Buster">Buster</option>
+          <option value="Supporter">Supporter</option>
+          <option value="Warden">Warden</option>
+        </select>
+        <select value={weaponFilter} onChange={(e) => setWeaponFilter(e.target.value)}>
+          {allWeapons.map((w) => (
+            <option key={w} value={w}>
+              {w === "ALL" ? "Arma: Todas" : w}
+            </option>
+          ))}
+        </select>
+      </section>
+
+      <div className="layout-grid">
+        <aside className="roster-list">
+          {filteredHeroes.map((hero) => {
+            const isSelected = hero.id === selectedHero.id && viewMode === "detail";
+            const isCompared = compareIds.includes(hero.id);
+            return (
+              <div
+                key={hero.id}
+                className={`roster-card ${isSelected ? "selected" : ""}`}
+                onClick={() => {
+                  setSelectedId(hero.id);
+                  setMasteryIndex(0);
+                  setViewMode("detail");
+                }}
               >
-                <span className="youtube-icon" aria-hidden="true">▶</span>
-                Canal de MAHU
-              </a>
-            </div>
-            <div className="hero-footer">
-              <span>✧ TU CREADOR DE LISTAS</span>
-              <span>COLECCIÓN MAHU</span>
-            </div>
-          </div>
-          <div className="hero-art">
-            <div className="art-circle"></div>
-            <div className="art-symbol">M</div>
-            <div className="art-caption">
-              <span>COLECCIÓN MAHU</span>
-              <strong>LAS LEYENDAS NUNCA DESAPARECEN</strong>
-            </div>
-          </div>
-        </section>
-
-        {/* ENCICLOPEDIA EN 3 COLUMNAS EQUILIBRADAS */}
-        <section className="encyclopedia-section" id="personajes">
-          <div className="encyclopedia-heading">
-            <span>✦ ARCHIVO DE LEYENDAS ✦</span>
-            <h2>Enciclopedia de personajes</h2>
-            <p>
-              Retrato a la izquierda · Estadísticas e historia al centro · Maestrías a la derecha.
-            </p>
-          </div>
-
-          <div className="encyclopedia-triptych">
-            {/* 1. IZQUIERDA: IMAGEN EN GRANDE */}
-            <div className="cinematic-stage">
-              <div className="cinematic-glow"></div>
-
-              <div className="cinematic-counter">
-                <span>ARCHIVO MAHU</span>
-                <strong>
-                  {String(personajeActivo + 1).padStart(2, '0')}
-                  <small> / {String(personajes.length).padStart(2, '0')}</small>
-                </strong>
-              </div>
-
-              <button
-                className="cinematic-arrow cinematic-prev"
-                onClick={personajeAnterior}
-                aria-label="Personaje anterior"
-              >
-                ‹
-              </button>
-
-              <div className="cinematic-character">
-                <img
-                  key={personajeActual.id}
-                  src={`/personajes/${personajeActual.imagen}`}
-                  alt={personajeActual.nombre}
-                />
-              </div>
-
-              <button
-                className="cinematic-arrow cinematic-next"
-                onClick={personajeSiguiente}
-                aria-label="Personaje siguiente"
-              >
-                ›
-              </button>
-
-              <div className="cinematic-info">
-                <span>✧ PERSONAJE DESTACADO · {personajeActual.rareza} ✧</span>
-                <h3>{personajeActual.nombre}</h3>
-              </div>
-
-              <div className="cinematic-decoration">
-                <span>✦</span>
-                <span>✧</span>
-              </div>
-            </div>
-
-            {/* 2. CENTRO: FICHA, ESTADÍSTICAS, PASIVA E HISTORIA */}
-            <div className="cinematic-details-card">
-              <div className="details-header">
-                <span>✦ FICHA DEL PERSONAJE · {personajeActual.rareza}</span>
-                <h3>{personajeActual.nombre}</h3>
-              </div>
-
-              <div className="details-grid">
-                <div className="detail-item">
-                  <small>RAREZA</small>
-                  <strong>{personajeActual.rareza}</strong>
+                <div className="roster-card-top">
+                  <strong>{hero.name}</strong>
+                  <span className={`rarity-pill ${hero.rarity.toLowerCase()}`}>
+                    {hero.rarity}
+                  </span>
                 </div>
-                <div className="detail-item">
-                  <small>ROL</small>
-                  <strong>{personajeActual.rol}</strong>
+                <div className="roster-meta">
+                  <span
+                    className="dot"
+                    style={{ background: ELEMENT_COLORS[hero.element] || "#ccc" }}
+                  />
+                  <span>{hero.element}</span>
+                  <span>·</span>
+                  <span>{hero.role}</span>
                 </div>
-                <div className="detail-item">
-                  <small>ELEMENTO</small>
-                  <strong>{personajeActual.elemento}</strong>
-                </div>
-                <div className="detail-item">
-                  <small>ARMA</small>
-                  <strong>{personajeActual.arma}</strong>
-                </div>
-              </div>
-
-              {personajeActual.stats && (
-                <div className="stats-strip">
-                  {[
-                    ['PS', personajeActual.stats.hp],
-                    ['ATQ', personajeActual.stats.atk],
-                    ['DEF', personajeActual.stats.def],
-                    ['VEL', personajeActual.stats.spd],
-                    ['PREC', personajeActual.stats.accuracy],
-                    ['BLOQ', personajeActual.stats.block],
-                    ['CRÍT %', personajeActual.stats.crit],
-                  ].map(([etiqueta, valor]) => (
-                    <div className="stat-chip" key={etiqueta}>
-                      <small>{etiqueta}</small>
-                      <strong>{valor}</strong>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {personajeActual.pasivaAventura && (
-                <div className="adventure-box">
-                  <small>PASIVA DE AVENTURA · {personajeActual.pasivaAventura.nombre}</small>
-                  <p>{personajeActual.pasivaAventura.descripcion}</p>
-                </div>
-              )}
-
-              <div className="details-lore">
-                <small>HISTORIA Y RESEÑA</small>
-                <p>{personajeActual.historia}</p>
-              </div>
-            </div>
-
-            {/* 3. DERECHA: MAESTRÍAS Y HABILIDADES */}
-            <aside className="masteries-panel">
-              <div className="details-header">
-                <span>✦ ARSENAL &amp; HABILIDADES</span>
-                <h3>Maestrías</h3>
-              </div>
-
-              {maestriasActuales.length > 0 && maestriaSeleccionada ? (
-                <div className="masteries-block">
-                  <div className="masteries-tabs">
-                    {maestriasActuales.map((m, idx) => (
-                      <button
-                        key={m.arma}
-                        type="button"
-                        className={`mastery-tab ${idx === maestriaActiva ? 'is-active' : ''}`}
-                        onClick={() => setMaestriaActiva(idx)}
-                      >
-                        <strong>{m.arma}</strong>
-                        <span>{m.rol} · {m.elemento}</span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="skills-list">
-                    {maestriaSeleccionada.habilidades.map(skill => (
-                      <div
-                        key={`${maestriaSeleccionada.arma}-${skill.tipo}-${skill.nombre}`}
-                        className="skill-card"
-                      >
-                        <div className="skill-head">
-                          <div>
-                            <span className="skill-type">{skill.tipo}</span>
-                            <h4>{skill.nombre}</h4>
-                          </div>
-                          {skill.meta && <span className="skill-meta">{skill.meta}</span>}
-                        </div>
-                        <p>{skill.descripcion}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <p className="empty-masteries">
-                  Maestrías pendientes de registrar para este personaje.
-                </p>
-              )}
-            </aside>
-          </div>
-        </section>
-
-        <section className="tier-section" id="tierlist">
-          <div className="section-heading">
-            <span>✦ CREADOR MAHU</span>
-            <h2>Construye tu propia leyenda.</h2>
-            <p>Organiza a tus personajes y crea tu clasificación.</p>
-          </div>
-
-          <div className="tier-editor">
-            <div className="editor-top">
-              <div className="editor-title-group">
-                <span className="editor-label">TU NOMBRE / TÍTULO DE LA LISTA</span>
-                <input
-                  className="title-input"
-                  value={titulo}
-                  onChange={evento => setTitulo(evento.target.value)}
-                  maxLength={65}
-                  placeholder="Escribe tu nombre o título..."
-                />
-              </div>
-              <div className="editor-buttons">
                 <button
-                  className="action-button"
-                  onClick={volverAtras}
-                  disabled={historial.length === 0}
-                  title="Deshacer último movimiento (Ctrl + Z)"
+                  type="button"
+                  className={`compare-btn ${isCompared ? "on" : ""}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleCompare(hero.id);
+                  }}
                 >
-                  Atrás
-                </button>
-                <button className="reset-button" onClick={reiniciar}>
-                  Reiniciar lista
-                </button>
-                <button
-                  className="create-image-button"
-                  onClick={crearImagen}
-                  disabled={creandoImagen}
-                >
-                  {creandoImagen ? 'Creando...' : 'Crear imagen'}
+                  {isCompared ? "En comparador" : "+ Comparar"}
                 </button>
               </div>
-            </div>
+            );
+          })}
+        </aside>
 
-            <div className="export-area" ref={areaCapturaRef}>
-              <div className="export-header">
-                <div className="export-title-info">
-                  <span className="editor-label">MAHU • SEVEN DEADLY SINS: ORIGIN</span>
-                  <h3>{titulo || 'Mi lista de niveles'}</h3>
+        <main className="content-panel">
+          {viewMode === "detail" ? (
+            <article className="hero-detail">
+              <div className="hero-header">
+                <div>
+                  <div className="badges">
+                    <span className={`rarity-pill ${selectedHero.rarity.toLowerCase()}`}>
+                      {selectedHero.rarity}
+                    </span>
+                    <span className="badge">{selectedHero.element}</span>
+                    <span className="badge">{selectedHero.role}</span>
+                  </div>
+                  <h2>{selectedHero.name}</h2>
+                  <p className="subtitle">{selectedHero.subtitle}</p>
                 </div>
-                <img
-                  src="/channels4_profile.jpg"
-                  alt="Logo MAHU"
-                  className="export-logo"
-                />
               </div>
 
-              <div className="tier-board">
-                {niveles.map(nivel => (
-                  <div
-                    className="tier-row"
-                    key={nivel.id}
-                    onDragOver={evento => evento.preventDefault()}
-                    onDrop={evento => soltarPersonaje(evento, nivel.id)}
-                  >
-                    <div
-                      className="tier-label"
-                      style={{ background: nivel.color }}
-                    >
-                      {nivel.nombre}
-                    </div>
-                    <div className="tier-slots">
-                      {personajes
-                        .filter(p => ubicaciones[p.id] === nivel.id)
-                        .map(p => tarjeta(p, true))}
-                      <span className="drop-hint">
-                        Arrastra los personajes hasta aquí
-                      </span>
-                    </div>
+              <div className="stats-grid">
+                {Object.entries(selectedHero.baseStats).map(([key, val]) => (
+                  <div className="stat-box" key={key}>
+                    <span>{key.toUpperCase()}</span>
+                    <strong>{val}</strong>
                   </div>
                 ))}
               </div>
-            </div>
 
-            <aside className="gallery">
-              <div className="gallery-heading">
-                <span className="editor-label">COLECCIÓN DE PERSONAJES</span>
-                <h3>Personajes disponibles</h3>
-                <span className="character-count">
-                  {disponibles.length} disponibles de {personajes.length}
-                </span>
-              </div>
-              <input
-                className="search-input"
-                value={busqueda}
-                onChange={evento => setBusqueda(evento.target.value)}
-                placeholder="Buscar personaje..."
-              />
-              <div className="character-gallery">
-                {disponibles.map(p => tarjeta(p))}
-                {disponibles.length === 0 && (
-                  <p className="empty-message">No hay personajes disponibles.</p>
-                )}
-              </div>
-              <p className="gallery-note">
-                Arrastra cada personaje al nivel deseado. Haz doble clic en uno
-                clasificado para devolverlo.
-              </p>
-            </aside>
-          </div>
-        </section>
-
-        <section className="potenciales-section" id="potenciales">
-          <div className="section-heading">
-            <span>✦ REGISTRO DE LA ORDEN</span>
-            <h2>Potenciales de tu cuenta.</h2>
-            <p>
-              Escribe solo el número (0 a 10) y la P se añade sola. Deja vacío
-              lo que no tengas.
-            </p>
-          </div>
-
-          <div className="potenciales-panel">
-            <div className="potenciales-toolbar">
-              <div className="potenciales-inputs">
-                <input
-                  className="potenciales-name-input"
-                  value={nombreJugador}
-                  onChange={e => setNombreJugador(e.target.value)}
-                  maxLength={35}
-                  placeholder="Tu nombre o nick en la Orden..."
-                />
-                <input
-                  className="search-input potenciales-search"
-                  value={busquedaPotencial}
-                  onChange={e => setBusquedaPotencial(e.target.value)}
-                  placeholder="Buscar personaje..."
-                />
+              <div className="adventure-box">
+                <h3>Pasiva de Aventura · {selectedHero.adventurePassive.name}</h3>
+                <p>{selectedHero.adventurePassive.desc}</p>
               </div>
 
-              <div className="potenciales-actions">
-                <button
-                  className="reset-button"
-                  onClick={vaciarPlantillaPotenciales}
-                >
-                  Vaciar plantilla
-                </button>
-                <button
-                  className="create-image-button"
-                  onClick={crearImagenPotenciales}
-                  disabled={creandoImagenPotenciales}
-                >
-                  {creandoImagenPotenciales ? 'Creando...' : 'Crear imagen'}
-                </button>
-              </div>
-            </div>
-
-            <div className="potenciales-export" ref={areaPotencialesRef}>
-              <div className="export-header">
-                <div className="export-title-info">
-                  <span className="editor-label">
-                    MAHU • SEVEN DEADLY SINS: ORIGIN
-                  </span>
-                  <h3>
-                    {nombreJugador.trim()
-                      ? `POTENCIALES — ${nombreJugador.trim()}`
-                      : 'POTENCIALES DE LA ORDEN'}
-                  </h3>
-                </div>
-                <img
-                  src="/channels4_profile.jpg"
-                  alt="Logo MAHU"
-                  className="export-logo"
-                />
+              <div className="mastery-tabs">
+                {selectedHero.masteries.map((m, idx) => (
+                  <button
+                    key={m.weapon}
+                    className={idx === masteryIndex ? "active" : ""}
+                    onClick={() => setMasteryIndex(idx)}
+                  >
+                    <strong>{m.weapon}</strong>
+                    <small>
+                      {m.role} · {m.element}
+                    </small>
+                  </button>
+                ))}
               </div>
 
-              <div className="potenciales-grid">
-                {personajesPotenciales.map(personaje => {
-                  const valor = potenciales[personaje.id] ?? ''
-                  const tienePotencial = valor !== ''
-                  return (
-                    <div
-                      key={personaje.id}
-                      className={`potencial-card ${
-                        tienePotencial ? 'potencial-activo' : ''
-                      }`}
-                    >
-                      <img
-                        src={`/personajes/${personaje.imagen}`}
-                        alt={personaje.nombre}
-                        className="potencial-avatar"
-                      />
-                      <div className="potencial-meta">
-                        <strong>{personaje.nombre}</strong>
-                        <label className="potencial-input-box">
-                          <span className="potencial-prefix">P</span>
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            maxLength={2}
-                            value={valor}
-                            onChange={e =>
-                              cambiarPotencial(personaje.id, e.target.value)
-                            }
-                            placeholder="-"
-                            aria-label={`Potencial de ${personaje.nombre}`}
-                          />
-                        </label>
-                      </div>
+              <div className="skills-stack">
+                {activeMastery.skills.map((skill) => (
+                  <div className="skill-card" key={`${activeMastery.weapon}-${skill.name}`}>
+                    <div className="skill-head">
+                      <span className="skill-type">{skill.type}</span>
+                      <h4>{skill.name}</h4>
                     </div>
-                  )
-                })}
+                    <div className="chips">
+                      {skill.cd && <span>CD {skill.cd}</span>}
+                      {skill.hits && <span>Hits {skill.hits}</span>}
+                      {skill.damage && <span>Dmg {skill.damage}</span>}
+                      {skill.gauge && <span>Gauge {skill.gauge}</span>}
+                      {skill.magic && <span>Magic {skill.magic}</span>}
+                      {skill.stacks && <span>Stacks {skill.stacks}</span>}
+                      {skill.cost && <span>Cost {skill.cost}</span>}
+                    </div>
+                    {skill.desc ? (
+                      <p className="skill-desc">{skill.desc}</p>
+                    ) : (
+                      <p className="skill-desc muted">
+                        Sin descripción en la captura de referencia.
+                      </p>
+                    )}
+                  </div>
+                ))}
+
+                <div className="skill-card passive-card">
+                  <div className="skill-head">
+                    <span className="skill-type">Passive</span>
+                    <h4>{activeMastery.passive.name}</h4>
+                  </div>
+                  <div className="chips">
+                    {activeMastery.passive.hits && (
+                      <span>Hits {activeMastery.passive.hits}</span>
+                    )}
+                    {activeMastery.passive.damage && (
+                      <span>Dmg {activeMastery.passive.damage}</span>
+                    )}
+                  </div>
+                  {activeMastery.passive.desc ? (
+                    <p className="skill-desc">{activeMastery.passive.desc}</p>
+                  ) : (
+                    <p className="skill-desc muted">
+                      Sin descripción en la captura de referencia.
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="coming-soon">
-          <span>✦ LA EXPERIENCIA MAHU</span>
-          <h2>
-            Tu clasificación.
-            <br />
-            <span>Tus reglas.</span>
-          </h2>
-          <p>Una nueva forma de compartir tu pasión por el anime.</p>
-        </section>
-      </main>
-
-      <footer>
-        <a className="logo" href="#inicio">
-          MAHU<span>.</span>
-        </a>
-        <p>Creado con pasión para la comunidad.</p>
-        <span>© 2026 MAHU</span>
-      </footer>
+            </article>
+          ) : (
+            <section className="compare-grid">
+              {comparedHeroes.map((hero) => (
+                <div className="compare-col" key={hero.id}>
+                  <h3>{hero.name}</h3>
+                  <p className="muted">
+                    {hero.rarity} · {hero.element} · {hero.role}
+                  </p>
+                  <div className="compare-weapons">
+                    {hero.masteries.map((m) => (
+                      <div className="mini-mastery" key={m.weapon}>
+                        <strong>{m.weapon}</strong>
+                        <span>
+                          {m.role} · {m.element}
+                        </span>
+                        <small>Pasiva: {m.passive.name}</small>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="adventure-box compact">
+                    <strong>{hero.adventurePassive.name}</strong>
+                    <p>{hero.adventurePassive.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </section>
+          )}
+        </main>
+      </div>
     </div>
-  )
+  );
 }
-
-export default App
