@@ -1,5 +1,18 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
+
+const STORAGE_KEY = "sds_origin_codex_heroes_v1";
+
+const ELEMENT_COLORS = {
+  Holy: "#f4d06f",
+  Dark: "#b57bff",
+  Fire: "#ff6b4a",
+  Ice: "#67d5ff",
+  Thunder: "#ffe066",
+  Earth: "#89c45c",
+  Wind: "#6ef3c5",
+  Physical: "#d5cfc2",
+};
 
 const HEROES = [
   {
@@ -149,10 +162,7 @@ const HEROES = [
     subtitle: "The owner of the mobile tavern <Boar Hat> and the leader of <The Seven Deadly Sins>.",
     weapons: ["Longsword Mastery", "Axe Mastery", "Dual Swords Mastery"],
     baseStats: { hp: 2000, atk: 250, def: 200, spd: 500, accuracy: 80, block: 50, crit: 10 },
-    adventurePassive: {
-      name: "Captain's Acumen",
-      desc: "Allows double jumps and wall runs.",
-    },
+    adventurePassive: { name: "Captain's Acumen", desc: "Allows double jumps and wall runs." },
     masteries: [
       {
         weapon: "Longsword Mastery",
@@ -339,10 +349,7 @@ const HEROES = [
     subtitle: "Former captain of the <Roars of Dawn>, loyal to the former king Bartra.",
     weapons: ["Greatsword Mastery", "Axe Mastery", "Nunchaku Mastery"],
     baseStats: { hp: 1200, atk: 200, def: 160, spd: 500, accuracy: 50, block: 30, crit: 5 },
-    adventurePassive: {
-      name: "Erase Presence",
-      desc: "Resets normal enemies' aggro and prevents further aggro while using Stamina.",
-    },
+    adventurePassive: { name: "Erase Presence", desc: "Resets normal enemies' aggro and prevents further aggro while using Stamina." },
     masteries: [
       {
         weapon: "Greatsword Mastery",
@@ -373,12 +380,7 @@ const HEROES = [
           { type: "Ultimate Attack", name: "Bloody Arc", cd: "10 s", hits: "5", damage: "190%", stacks: "3", desc: "Inflicts damage equal to 190% of Attack. The final strike results in a Critical Hit and inflicts Deep Wound for 15 SEC if the enemy is Bleeding. ※ Deep Wound: Increases damage taken by 25%." },
           { type: "Tag Skill", name: "Axe Slash", hits: "3", damage: "63%", cost: "350 M", desc: "" },
         ],
-        passive: {
-          name: "Bloodstain",
-          hits: "1",
-          damage: "30%",
-          desc: "When an allied hero attacks a Bleeding enemy, their Crit Damage increases by 30%.",
-        },
+        passive: { name: "Bloodstain", hits: "1", damage: "30%", desc: "When an allied hero attacks a Bleeding enemy, their Crit Damage increases by 30%." },
       },
       {
         weapon: "Nunchaku Mastery",
@@ -391,11 +393,7 @@ const HEROES = [
           { type: "Ultimate Attack", name: "Iron Fury", cd: "10 s", hits: "1", stacks: "3", desc: "Increases all allied heroes' Tag Skill damage by 40% for 30 SEC, then inflicts damage equal to 252% of Attack." },
           { type: "Tag Skill", name: "Blade Wave", hits: "1", damage: "86%", cost: "175 M", desc: "Inflicts damage equal to 86% of Attack. Additionally increases Burst Gauge by 100 when attacking Stunned enemies." },
         ],
-        passive: {
-          name: "Roaring Mask",
-          hits: "1",
-          desc: "Restores 2 Tag Point(s) when the hero activates a Burst.",
-        },
+        passive: { name: "Roaring Mask", hits: "1", desc: "Restores 2 Tag Point(s) when the hero activates a Burst." },
       },
     ],
   },
@@ -408,10 +406,7 @@ const HEROES = [
     subtitle: "The seventh child of King, the Fairy King, and Diane, the Giant Queen.",
     weapons: ["Grimoire Mastery", "Wand Mastery", "Staff Mastery"],
     baseStats: { hp: 1200, atk: 200, def: 160, spd: 500, accuracy: 50, block: 30, crit: 5 },
-    adventurePassive: {
-      name: "Vines of the Sacred Tree",
-      desc: "Summons sacred vines to quickly move a set distance.",
-    },
+    adventurePassive: { name: "Vines of the Sacred Tree", desc: "Summons sacred vines to quickly move a set distance." },
     masteries: [
       {
         weapon: "Grimoire Mastery",
@@ -477,10 +472,7 @@ const HEROES = [
     subtitle: "The son of Meliodas and Elizabeth, and the prince of the Kingdom of Liones.",
     weapons: ["Dual Swords Mastery", "Greatsword Mastery", "Longsword Mastery"],
     baseStats: { hp: 1200, atk: 200, def: 160, spd: 500, accuracy: 50, block: 30, crit: 5 },
-    adventurePassive: {
-      name: "Control Locus Stone",
-      desc: "Controls Locus Stones, which are filled with mystical power.",
-    },
+    adventurePassive: { name: "Control Locus Stone", desc: "Controls Locus Stones, which are filled with mystical power." },
     masteries: [
       {
         weapon: "Dual Swords Mastery",
@@ -537,18 +529,35 @@ const HEROES = [
   },
 ];
 
-const ELEMENT_COLORS = {
-  Holy: "#f4d06f",
-  Dark: "#b57bff",
-  Fire: "#ff6b4a",
-  Ice: "#67d5ff",
-  Thunder: "#ffe066",
-  Earth: "#89c45c",
-  Wind: "#6ef3c5",
-  Physical: "#d5cfc2",
-};
+function mergeHeroes(baseList = [], patchList = []) {
+  const map = new Map();
+  for (const h of baseList) {
+    if (h?.id) map.set(h.id, h);
+  }
+  for (const h of patchList) {
+    if (h?.id) map.set(h.id, { ...(map.get(h.id) || {}), ...h });
+  }
+  return Array.from(map.values());
+}
 
 export default function App() {
+  const [heroes, setHeroes] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return mergeHeroes(saved, HEROES);
+    } catch {
+      return HEROES;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(heroes));
+    } catch {
+      // Ignorar errores de almacenamiento
+    }
+  }, [heroes]);
+
   const [search, setSearch] = useState("");
   const [rarityFilter, setRarityFilter] = useState("ALL");
   const [elementFilter, setElementFilter] = useState("ALL");
@@ -557,44 +566,44 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(HEROES[0].id);
   const [masteryIndex, setMasteryIndex] = useState(0);
   const [compareIds, setCompareIds] = useState(["meliodas", "merlin"]);
-  const [viewMode, setViewMode] = useState("detail"); // "detail" | "compare"
+  const [viewMode, setViewMode] = useState("detail");
 
   const allWeapons = useMemo(() => {
     const set = new Set();
-    HEROES.forEach((h) => h.weapons.forEach((w) => set.add(w)));
+    heroes.forEach((h) => (h.weapons || []).forEach((w) => set.add(w)));
     return ["ALL", ...Array.from(set).sort()];
-  }, []);
+  }, [heroes]);
 
   const filteredHeroes = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return HEROES.filter((hero) => {
+    return heroes.filter((hero) => {
       if (rarityFilter !== "ALL" && hero.rarity !== rarityFilter) return false;
       if (elementFilter !== "ALL" && hero.element !== elementFilter) return false;
       if (roleFilter !== "ALL" && hero.role !== roleFilter) return false;
-      if (weaponFilter !== "ALL" && !hero.weapons.includes(weaponFilter)) return false;
+      if (weaponFilter !== "ALL" && !(hero.weapons || []).includes(weaponFilter)) return false;
       if (!q) return true;
       const inName = hero.name.toLowerCase().includes(q);
-      const inWeapons = hero.weapons.some((w) => w.toLowerCase().includes(q));
-      const inSkills = hero.masteries.some(
+      const inWeapons = (hero.weapons || []).some((w) => w.toLowerCase().includes(q));
+      const inSkills = (hero.masteries || []).some(
         (m) =>
-          m.passive.name.toLowerCase().includes(q) ||
-          m.skills.some((s) => s.name.toLowerCase().includes(q))
+          m.passive?.name?.toLowerCase().includes(q) ||
+          (m.skills || []).some((s) => s.name.toLowerCase().includes(q))
       );
       return inName || inWeapons || inSkills;
     });
-  }, [search, rarityFilter, elementFilter, roleFilter, weaponFilter]);
+  }, [heroes, search, rarityFilter, elementFilter, roleFilter, weaponFilter]);
 
   const selectedHero = useMemo(
-    () => HEROES.find((h) => h.id === selectedId) || HEROES[0],
-    [selectedId]
+    () => heroes.find((h) => h.id === selectedId) || heroes[0],
+    [heroes, selectedId]
   );
 
   const activeMastery =
-    selectedHero.masteries[masteryIndex] || selectedHero.masteries[0];
+    selectedHero?.masteries?.[masteryIndex] || selectedHero?.masteries?.[0];
 
   const comparedHeroes = useMemo(
-    () => HEROES.filter((h) => compareIds.includes(h.id)),
-    [compareIds]
+    () => heroes.filter((h) => compareIds.includes(h.id)),
+    [heroes, compareIds]
   );
 
   const toggleCompare = (id) => {
@@ -604,6 +613,31 @@ export default function App() {
       return [...prev, id];
     });
   };
+
+  const handleExportJson = () => {
+    const blob = new Blob([JSON.stringify(heroes, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "7ds-origin-heroes-merged.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportJson = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const incoming = Array.isArray(parsed) ? parsed : parsed?.heroes || [];
+      setHeroes((prev) => mergeHeroes(prev, incoming));
+    } catch {
+      // JSON inválido
+    }
+    e.target.value = "";
+  };
+
+  if (!selectedHero) return null;
 
   return (
     <div className="app-shell">
@@ -617,7 +651,7 @@ export default function App() {
             className={viewMode === "detail" ? "active" : ""}
             onClick={() => setViewMode("detail")}
           >
-            Detalle ({HEROES.length})
+            Detalle ({heroes.length})
           </button>
           <button
             className={viewMode === "compare" ? "active" : ""}
@@ -625,6 +659,13 @@ export default function App() {
           >
             Comparar ({compareIds.length}/3)
           </button>
+          <button type="button" onClick={handleExportJson}>
+            Exportar JSON
+          </button>
+          <label className="import-btn">
+            Fusionar JSON
+            <input type="file" accept="application/json" onChange={handleImportJson} hidden />
+          </label>
         </div>
       </header>
 
@@ -681,7 +722,7 @@ export default function App() {
               >
                 <div className="roster-card-top">
                   <strong>{hero.name}</strong>
-                  <span className={`rarity-pill ${hero.rarity.toLowerCase()}`}>
+                  <span className={`rarity-pill ${(hero.rarity || "").toLowerCase()}`}>
                     {hero.rarity}
                   </span>
                 </div>
@@ -715,7 +756,7 @@ export default function App() {
               <div className="hero-header">
                 <div>
                   <div className="badges">
-                    <span className={`rarity-pill ${selectedHero.rarity.toLowerCase()}`}>
+                    <span className={`rarity-pill ${(selectedHero.rarity || "").toLowerCase()}`}>
                       {selectedHero.rarity}
                     </span>
                     <span className="badge">{selectedHero.element}</span>
@@ -726,22 +767,26 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="stats-grid">
-                {Object.entries(selectedHero.baseStats).map(([key, val]) => (
-                  <div className="stat-box" key={key}>
-                    <span>{key.toUpperCase()}</span>
-                    <strong>{val}</strong>
-                  </div>
-                ))}
-              </div>
+              {selectedHero.baseStats && (
+                <div className="stats-grid">
+                  {Object.entries(selectedHero.baseStats).map(([key, val]) => (
+                    <div className="stat-box" key={key}>
+                      <span>{key.toUpperCase()}</span>
+                      <strong>{val}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
 
-              <div className="adventure-box">
-                <h3>Pasiva de Aventura · {selectedHero.adventurePassive.name}</h3>
-                <p>{selectedHero.adventurePassive.desc}</p>
-              </div>
+              {selectedHero.adventurePassive && (
+                <div className="adventure-box">
+                  <h3>Pasiva de Aventura · {selectedHero.adventurePassive.name}</h3>
+                  <p>{selectedHero.adventurePassive.desc}</p>
+                </div>
+              )}
 
               <div className="mastery-tabs">
-                {selectedHero.masteries.map((m, idx) => (
+                {(selectedHero.masteries || []).map((m, idx) => (
                   <button
                     key={m.weapon}
                     className={idx === masteryIndex ? "active" : ""}
@@ -755,54 +800,50 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="skills-stack">
-                {activeMastery.skills.map((skill) => (
-                  <div className="skill-card" key={`${activeMastery.weapon}-${skill.name}`}>
-                    <div className="skill-head">
-                      <span className="skill-type">{skill.type}</span>
-                      <h4>{skill.name}</h4>
+              {activeMastery && (
+                <div className="skills-stack">
+                  {(activeMastery.skills || []).map((skill) => (
+                    <div className="skill-card" key={`${activeMastery.weapon}-${skill.name}`}>
+                      <div className="skill-head">
+                        <span className="skill-type">{skill.type}</span>
+                        <h4>{skill.name}</h4>
+                      </div>
+                      <div className="chips">
+                        {skill.cd && <span>CD {skill.cd}</span>}
+                        {skill.hits && <span>Hits {skill.hits}</span>}
+                        {skill.damage && <span>Dmg {skill.damage}</span>}
+                        {skill.gauge && <span>Gauge {skill.gauge}</span>}
+                        {skill.magic && <span>Magic {skill.magic}</span>}
+                        {skill.stacks && <span>Stacks {skill.stacks}</span>}
+                        {skill.cost && <span>Cost {skill.cost}</span>}
+                      </div>
+                      {skill.desc ? (
+                        <p className="skill-desc">{skill.desc}</p>
+                      ) : (
+                        <p className="skill-desc muted">Sin descripción en la captura de referencia.</p>
+                      )}
                     </div>
-                    <div className="chips">
-                      {skill.cd && <span>CD {skill.cd}</span>}
-                      {skill.hits && <span>Hits {skill.hits}</span>}
-                      {skill.damage && <span>Dmg {skill.damage}</span>}
-                      {skill.gauge && <span>Gauge {skill.gauge}</span>}
-                      {skill.magic && <span>Magic {skill.magic}</span>}
-                      {skill.stacks && <span>Stacks {skill.stacks}</span>}
-                      {skill.cost && <span>Cost {skill.cost}</span>}
-                    </div>
-                    {skill.desc ? (
-                      <p className="skill-desc">{skill.desc}</p>
-                    ) : (
-                      <p className="skill-desc muted">
-                        Sin descripción en la captura de referencia.
-                      </p>
-                    )}
-                  </div>
-                ))}
+                  ))}
 
-                <div className="skill-card passive-card">
-                  <div className="skill-head">
-                    <span className="skill-type">Passive</span>
-                    <h4>{activeMastery.passive.name}</h4>
-                  </div>
-                  <div className="chips">
-                    {activeMastery.passive.hits && (
-                      <span>Hits {activeMastery.passive.hits}</span>
-                    )}
-                    {activeMastery.passive.damage && (
-                      <span>Dmg {activeMastery.passive.damage}</span>
-                    )}
-                  </div>
-                  {activeMastery.passive.desc ? (
-                    <p className="skill-desc">{activeMastery.passive.desc}</p>
-                  ) : (
-                    <p className="skill-desc muted">
-                      Sin descripción en la captura de referencia.
-                    </p>
+                  {activeMastery.passive && (
+                    <div className="skill-card passive-card">
+                      <div className="skill-head">
+                        <span className="skill-type">Passive</span>
+                        <h4>{activeMastery.passive.name}</h4>
+                      </div>
+                      <div className="chips">
+                        {activeMastery.passive.hits && <span>Hits {activeMastery.passive.hits}</span>}
+                        {activeMastery.passive.damage && <span>Dmg {activeMastery.passive.damage}</span>}
+                      </div>
+                      {activeMastery.passive.desc ? (
+                        <p className="skill-desc">{activeMastery.passive.desc}</p>
+                      ) : (
+                        <p className="skill-desc muted">Sin descripción en la captura de referencia.</p>
+                      )}
+                    </div>
                   )}
                 </div>
-              </div>
+              )}
             </article>
           ) : (
             <section className="compare-grid">
@@ -813,20 +854,22 @@ export default function App() {
                     {hero.rarity} · {hero.element} · {hero.role}
                   </p>
                   <div className="compare-weapons">
-                    {hero.masteries.map((m) => (
+                    {(hero.masteries || []).map((m) => (
                       <div className="mini-mastery" key={m.weapon}>
                         <strong>{m.weapon}</strong>
                         <span>
                           {m.role} · {m.element}
                         </span>
-                        <small>Pasiva: {m.passive.name}</small>
+                        <small>Pasiva: {m.passive?.name}</small>
                       </div>
                     ))}
                   </div>
-                  <div className="adventure-box compact">
-                    <strong>{hero.adventurePassive.name}</strong>
-                    <p>{hero.adventurePassive.desc}</p>
-                  </div>
+                  {hero.adventurePassive && (
+                    <div className="adventure-box compact">
+                      <strong>{hero.adventurePassive.name}</strong>
+                      <p>{hero.adventurePassive.desc}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </section>
