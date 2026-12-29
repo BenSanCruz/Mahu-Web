@@ -222,13 +222,17 @@ function App() {
     }
   }
 
-  const disponibles = personajes.filter(
+  const personajesValidos = personajes.filter(
+    p => p && p.nombre && p.nombre.toLowerCase() !== 'bug'
+  )
+
+  const disponibles = personajesValidos.filter(
     personaje =>
       !ubicaciones[personaje.id] &&
       personaje.nombre.toLowerCase().includes(busqueda.toLowerCase())
   )
 
-  const personajesPotenciales = personajes.filter(
+  const personajesPotenciales = personajesValidos.filter(
     personaje =>
       personaje.rareza !== 'SR' &&
       personaje.nombre.toLowerCase().includes(busquedaPotencial.toLowerCase())
@@ -261,11 +265,11 @@ function App() {
     )
   }
 
-  const personajeActual = personajes[personajeActivo]
+  const personajeActual = personajesValidos[personajeActivo] || personajesValidos[0]
   const maestriasActuales = personajeActual?.maestrias || []
   const maestriaSeleccionada = maestriasActuales[maestriaActiva] || maestriasActuales[0]
   const personajeBuild =
-    personajes.find(p => p.id === buildPersonajeId) || personajes[0]
+    personajesValidos.find(p => p.id === buildPersonajeId) || personajesValidos[0]
   const maestriasBuild = personajeBuild?.maestrias || []
   const maestriaBuild = maestriasBuild[buildMaestriaIdx] || maestriasBuild[0]
   const claveNotaBuild = `${personajeBuild?.id || ''}:${buildMaestriaIdx}`
@@ -355,7 +359,7 @@ function App() {
                 <span>ARCHIVO MAHU</span>
                 <strong>
                   {String(personajeActivo + 1).padStart(2, '0')}
-                  <small> / {String(personajes.length).padStart(2, '0')}</small>
+                  <small> / {String(personajesValidos.length).padStart(2, '0')}</small>
                 </strong>
               </div>
 
@@ -511,7 +515,7 @@ function App() {
 
           <div className="builds-panel">
             <div className="builds-selector">
-              {personajes.map((p, idx) => (
+              {personajesValidos.map((p, idx) => (
                 <button
                   key={p.id}
                   type="button"
@@ -665,7 +669,7 @@ function App() {
                       {nivel.nombre}
                     </div>
                     <div className="tier-slots">
-                      {personajes
+                      {personajesValidos
                         .filter(p => ubicaciones[p.id] === nivel.id)
                         .map(p => tarjeta(p, true))}
                       <span className="drop-hint">
@@ -682,7 +686,7 @@ function App() {
                 <span className="editor-label">COLECCIÓN DE PERSONAJES</span>
                 <h3>Personajes disponibles</h3>
                 <span className="character-count">
-                  {disponibles.length} disponibles de {personajes.length}
+                  {disponibles.length} disponibles de {personajesValidos.length}
                 </span>
               </div>
               <input
@@ -839,4 +843,3 @@ function App() {
 }
 
 export default App
-
