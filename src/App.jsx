@@ -688,218 +688,8 @@ const personajes = [
       },
     ],
   },
-  {
-    id: 'gilthunder',
-    nombre: 'Gilthunder',
-    imagen: 'Gilthunder.webp',
-    rol: 'Ruptor / Guardián / Atacante',
-    elemento: 'Trueno',
-    arma: 'Espada larga / Espada y escudo / Lanza',
-    rareza: 'SR',
-    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
-    pasivaAventura: { nombre: 'Lightning Javelin', descripcion: 'Llena en gran medida el medidor de Trueno de un objeto según el nivel de carga.' },
-    historia: 'Caballero Sagrado de Liones, hijo del antiguo Gran Maestro Zaratras y portador de la magia "Thunderbolt". Junto con Howzer y Griamore forma parte del Trío de Alborotadores.',
-    maestrias: [
-      {
-        arma: 'Maestría de Espada larga (Longsword Mastery)',
-        rol: 'Ruptor',
-        elemento: 'Thunder',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Thunderstrike', meta: '7 golpes · Daño 108% · Medidor +10 · Magia +3', descripcion: 'Ataque básico con espada larga de Trueno.' },
-          { tipo: 'Habilidad normal', nombre: 'Lightning Sword', meta: 'CD 15.6 s · 5 golpes · Daño 176% · Coste 136 T·108 M', descripcion: '176% ATQ; reduce el enfriamiento del Ataque especial en 1 s por cada golpe a un enemigo Electrocutado.' },
-          { tipo: 'Ataque especial', nombre: 'Lightning Divide', meta: 'CD 10.4 s · 2 golpes · Daño 109% · Coste 80 T·31 M', descripcion: '109% ATQ; el primer golpe aumenta la duración de Electrocución en 3 s.' },
-          { tipo: 'Definitiva', nombre: 'Lightning Flash', meta: 'CD 10 s · 2 golpes · Daño 259% · Cargas 2', descripcion: '259% ATQ y reduce la Resistencia a Estallido de Rayo de los enemigos en rango en un 20% por 5 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Lightning Strike', meta: '1 golpe · Daño 86% · Coste 175 M', descripcion: '86% ATQ y aplica Electrocución por 10 s (a objetivos cercanos al golpear).' },
-          { tipo: 'Pasiva', nombre: "Lightning King's Strike", meta: '1 golpe', descripcion: '+20 Medidor de Estallido por golpe a Electrocutados; al activar Estallido de Rayo, -15% Resistencia a Rayo por 20 s.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Espada y escudo (Sword and Shield Mastery)',
-        rol: 'Guardián',
-        elemento: 'Thunder',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Lightning Barrier Strike', meta: '5 golpes · Daño 79% · Medidor +19 · Magia +8', descripcion: 'Ataque básico con espada y escudo de Trueno.' },
-          { tipo: 'Habilidad normal', nombre: 'Judgment', meta: 'CD 35 s · 1 golpe · Daño 170% · Coste 565 T·666 M', descripcion: '170% ATQ y Barreras del 10% PS máx. por 20 s; si el enemigo está Inmovilizado, Barreras de Rayo del 15% PS máx. (refleja 15% del daño).' },
-          { tipo: 'Ataque especial', nombre: 'Lightning Barrier', meta: '1 golpe · Daño 84%', descripcion: 'Inmune a Reacciones, -40% daño recibido y Provoca hasta 10 s; al recibir 5 golpes inflige 84% ATQ.' },
-          { tipo: 'Definitiva', nombre: 'Shackles of the Lightning King', meta: 'CD 10 s · 2 golpes · Daño 214% · Cargas 3', descripcion: '214% ATQ, Inmoviliza por 8 s y atrae al objetivo.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Blue Lightning', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con espada y escudo.' },
-          { tipo: 'Pasiva', nombre: 'Lightning Incarnate', meta: '1 golpe · Daño 10%', descripcion: '-10% daño recibido con Barrera activa; al retirarse Barrera de Rayo, -15% Resistencia a Rayo por 30 s.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Lanza (Lance Mastery)',
-        rol: 'Atacante',
-        elemento: 'Thunder',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Lightning Thrust', meta: '4 golpes · Daño 138% · Medidor +36 · Magia +12', descripcion: 'Ataque básico con lanza de Trueno (ver valores en captura).' },
-          { tipo: 'Habilidad normal', nombre: 'Charge Electricity', meta: 'CD 13.2 s · 3 golpes · Daño 208% · Coste 142 T·124 M', descripcion: '208% ATQ y aplica Electrocución por 10 s (también a objetivos cercanos al golpear).' },
-          { tipo: 'Ataque especial', nombre: 'Lightning Surge', meta: 'CD 7.5 s · 1 golpe · Daño 135% · Coste 76 T·33 M', descripcion: '135% ATQ; aplica Parálisis si está Electrocutado (-15% Resistencia a Rayo).' },
-          { tipo: 'Definitiva', nombre: 'Lightning Bolt', meta: 'CD 10 s · 1 golpe · Daño 343% · Cargas 3', descripcion: '343% ATQ; contra Estallido de Rayo reduce el CD del Ataque especial en un 50%.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Lightning Lance', meta: '1 golpe · Daño 96% · Coste 225 M', descripcion: 'Ataque de relevo con lanza.' },
-          { tipo: 'Pasiva', nombre: 'Burning Lightning', meta: '1 golpe · Daño 25%', descripcion: 'Atacar a un enemigo Paralizado aumenta el daño en un 25%.' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'gowther',
-    nombre: 'Gowther',
-    imagen: 'Gowther.webp',
-    rol: 'Soporte / Ruptor',
-    elemento: 'Físico / Trueno',
-    arma: 'Grimorio / Bastón / Varita',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Object Detection', descripcion: 'Marca en el mapa del mundo las ubicaciones de objetos especiales.' },
-    historia: 'La Cabra de la Lujuria, un muñeco mágico capaz de alterar los recuerdos y la mente en su búsqueda por comprender las emociones.',
-    maestrias: [
-      {
-        arma: 'Maestría de Grimorio (Grimoire Mastery)',
-        rol: 'Soporte',
-        elemento: 'Physical',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Invasion Edge', meta: '9 golpes · Daño 74% · Medidor +43 · Magia +8', descripcion: 'Ataque básico con grimorio Físico.' },
-          { tipo: 'Habilidad normal', nombre: 'Nightmare Link', meta: 'CD 27.7 s · 1 golpe · Daño 117% · Coste 674 T·291 M', descripcion: '117% ATQ y aplica Enlace por 30 s (-10% Prob. Bloqueo; daño adicional del 100% ATQ de Gowther al ser golpeado por aliados).' },
-          { tipo: 'Ataque especial', nombre: 'Memory Break', meta: 'CD 11.8 s · 1 golpe · Daño 67% · Coste 261 T·55 M', descripcion: '67% ATQ, atrae al enemigo y reduce su DEF en un 20% por 30 s.' },
-          { tipo: 'Definitiva', nombre: 'Blackout Field', meta: 'CD 60 s · 1 golpe · Daño 250% · Cargas 5', descripcion: '250% ATQ y aplica Apagón por 5 s (detiene acciones y +100% daño recibido; CD reaplicación 60 s).' },
-          { tipo: 'Habilidad de relevo', nombre: 'Darkness Boom', meta: '1 golpe · Daño 55% · Coste 350 M', descripcion: 'Ataque de relevo con grimorio.' },
-          { tipo: 'Pasiva', nombre: 'Alter Ego', meta: '1 golpe', descripcion: 'Cada golpe aliado a un enemigo con Enlace aplica Sincronía por 15 s (máx. 25: +1% ATQ).' },
-        ],
-      },
-      {
-        arma: 'Maestría de Bastón (Staff Mastery)',
-        rol: 'Soporte',
-        elemento: 'Thunder',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Mind Impulse', meta: '4 golpes · Daño 71% · Medidor +43 · Magia +8', descripcion: 'Ataque básico con bastón de Trueno.' },
-          { tipo: 'Habilidad normal', nombre: 'Circle Impact', meta: 'CD 19.9 s · 1 golpe · Daño 110% · Coste 502 T·217 M', descripcion: '110% ATQ y otorga Carga por 30 s (+35% eficiencia de duración de mejoras y +25% daño de Rayo).' },
-          { tipo: 'Ataque especial', nombre: 'Invasion Field', meta: 'CD 16.3 s · 1 golpe · Coste 346 T·73 M', descripcion: '3% ATQ cada 0.2 s por 6 s y -40% Resistencia a Rayo por 30 s.' },
-          { tipo: 'Definitiva', nombre: 'Prism Ray', meta: 'CD 10 s · 2 golpes · Daño 205% · Cargas 2', descripcion: '205% ATQ; Combinado basado en su Definitiva da +35% eficiencia de carga mágica a aliados de Rayo por 20 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Pain Slash', meta: '1 golpe · Daño 62% · Coste 350 M', descripcion: 'Ataque de relevo con bastón.' },
-          { tipo: 'Pasiva', nombre: 'Invasion Sense', meta: '1 golpe · Daño 0.3%', descripcion: '+0.3% Perforación del ATQ (máx. 80) y +30% eficiencia de duración de desventajas tras Combinado.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Varita (Wand Mastery)',
-        rol: 'Ruptor',
-        elemento: 'Thunder',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Brute Strike', meta: '5 golpes · Daño 97% · Medidor +12 · Magia +4', descripcion: 'Ataque básico con varita de Trueno.' },
-          { tipo: 'Habilidad normal', nombre: 'Arrow Barrage', meta: 'CD 28.1 s · 1 golpe · Daño 122% · Coste 186 T·148 M', descripcion: '122% ATQ, sube Medidor de Estallido y reduce DEF de Rayo en 6% de DEF por 30 s (máx. 4).' },
-          { tipo: 'Ataque especial', nombre: 'Savage Arrow', meta: '1 golpe · Daño 30%', descripcion: 'Inmune a Reacciones y -30% daño; 90%/350% ATQ (+100% Daño Crítico vs Estallido de Rayo; +25% Rompe Defensa con barrera).' },
-          { tipo: 'Definitiva', nombre: 'Eclipse Arrow', meta: 'CD 10 s · 1 golpe · Daño 275% · Cargas 2', descripcion: '275% ATQ (+40% ATQ adicional vs Estallido de Rayo, hasta 240%).' },
-          { tipo: 'Habilidad de relevo', nombre: 'Brute Drop', meta: '1 golpe · Daño 85% · Coste 175 M', descripcion: 'Ataque de relevo con varita.' },
-          { tipo: 'Pasiva', nombre: 'Trick Sense', meta: '1 golpe', descripcion: '+10% ATQ de Rayo por 30 s (máx. 3000) cuando un aliado activa Estallido de Rayo.' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'griamore',
-    nombre: 'Griamore',
-    imagen: 'Griamore.webp',
-    rol: 'Guardián / Atacante / Soporte',
-    elemento: 'Físico',
-    arma: 'Espada y escudo / Nunchakus / Guanteletes',
-    rareza: 'SR',
-    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
-    pasivaAventura: { nombre: 'Speed Star', descripcion: 'Se enrolla como una bola para moverse rápido, encadenando acciones como saltar y obteniendo inmunidad a ciertos efectos de estado.' },
-    historia: 'Caballero Sagrado de Liones, hijo del antiguo Gran Maestro Dreyfus y portador de la magia "Wall". Dispuesto a todo por la princesa Veronica; forma parte del Trío de Alborotadores.',
-    maestrias: [
-      {
-        arma: 'Maestría de Espada y escudo (Sword and Shield Mastery)',
-        rol: 'Guardián',
-        elemento: 'Physical',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Shield Strike', meta: '4 golpes · Daño 77% · Medidor +38 · Magia +17', descripcion: 'Ataque básico con espada y escudo.' },
-          { tipo: 'Habilidad normal', nombre: 'Drop Attack', meta: 'CD 14 s · 2 golpes · Daño 168% · Coste 285 T·335 M', descripcion: '168% ATQ + 45% DEF adicional.' },
-          { tipo: 'Ataque especial', nombre: 'Shield Impact', meta: '1 golpe · Daño 40%', descripcion: 'Inmune a Reacciones, -40% daño y +100 Medidor de Relevo al recibir golpes hasta 10 s (se retira tras 5 golpes).' },
-          { tipo: 'Definitiva', nombre: 'Wall Drop Strike', meta: 'CD 10 s · 1 golpe · Daño 221% · Cargas 3', descripcion: '221% ATQ y -5% Resistencia a Ruptura por 40 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Shell Drop', meta: '1 golpe · Daño 85% · Coste 650 M', descripcion: '85% ATQ y Barreras del 150% DEF para aliados por 20 s.' },
-          { tipo: 'Pasiva', nombre: 'Wall Master', meta: '1 golpe · Daño 15%', descripcion: 'Aliados con Barrera aumentan su DEF en un 15%.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Nunchakus (Nunchaku Mastery)',
-        rol: 'Atacante',
-        elemento: 'Physical',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Wall Smash', meta: '4 golpes · Daño 148% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con nunchakus.' },
-          { tipo: 'Habilidad normal', nombre: 'Wall Push', meta: 'CD 13.5 s · 1 golpe · Daño 284% · Coste 133 T·116 M', descripcion: '284% ATQ; reduce el CD del Ataque especial en un 75% si el héroe tiene Barrera.' },
-          { tipo: 'Ataque especial', nombre: 'Wall Sphere', meta: 'CD 15.1 s · 1 golpe · Daño 186% · Coste 122 T·52 M', descripcion: 'Consume Barrera (+15% ATQ por 20 s), inflige 186% ATQ y otorga Barrera del 50% ATQ por 5 s.' },
-          { tipo: 'Definitiva', nombre: 'Wall Crash', meta: 'CD 10 s · 1 golpe · Daño 425% · Cargas 3', descripcion: '425% ATQ; consume Barrera (+50% daño de Definitiva) y Aturde 8 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Wall Rising', meta: '1 golpe · Daño 113% · Coste 225 M', descripcion: 'Ataque de relevo con nunchakus.' },
-          { tipo: 'Pasiva', nombre: 'Physical Prowess', meta: '1 golpe', descripcion: 'Restaura 250 del Medidor de Relevo cuando el Ataque especial otorga Barrera.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Guanteletes (Gauntlet Mastery)',
-        rol: 'Soporte',
-        elemento: 'Physical',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Gravity Punch', meta: '4 golpes · Daño 61% · Medidor +54 · Magia +12', descripcion: 'Ataque básico con guanteletes.' },
-          { tipo: 'Habilidad normal', nombre: 'Shield Rush', meta: 'CD 17 s · 1 golpe · Daño 128% · Coste 532 T·230 M', descripcion: '128% ATQ; restaura 300 del Medidor de Relevo si el objetivo está Aturdido.' },
-          { tipo: 'Ataque especial', nombre: 'Power Punch', meta: 'CD 10.5 s · 1 golpe · Daño 83% · Coste 296 T·63 M', descripcion: '83% ATQ y Aturde por 5 s.' },
-          { tipo: 'Definitiva', nombre: 'Emission Shield', meta: 'CD 10 s · 1 golpe · Daño 179% · Cargas 3', descripcion: '179% ATQ; +30% daño contra enemigos Aturdidos.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Shield Fist', meta: '1 golpe · Daño 59% · Coste 350 M', descripcion: '59% ATQ y otorga Barreras a aliados (valores pendientes en captura).' },
-          { tipo: 'Pasiva', nombre: 'Muscle Memory', meta: '1 golpe', descripcion: 'Acertar la Habilidad normal en un enemigo Aturdido da +10% ATQ aliado por 40 s.' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'guila',
-    nombre: 'Guila',
-    imagen: 'Guila.webp',
-    rol: 'Atacante / Guardián / Ruptor',
-    elemento: 'Fuego',
-    arma: 'Lanza / Espada y escudo / Estoque',
-    rareza: 'SSR',
-    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
-    pasivaAventura: { nombre: 'Flame Charge', descripcion: 'Llena en gran medida el medidor de Fuego de un objeto según el nivel de carga.' },
-    historia: 'Vice Gran Maestra del Reino de Liones, nombrada a los 22 años por sus habilidades excepcionales. Dispuesta a todo por Zeal, su única familia.',
-    maestrias: [
-      {
-        arma: 'Maestría de Lanza (Lance Mastery)',
-        rol: 'Atacante',
-        elemento: 'Fire',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Flame Shot', meta: '6 golpes · Daño 159% · Medidor +21 · Magia +7', descripcion: '159% ATQ (1.er: 23%, 2.º: 25%, 3.º: 42%, 4.º: 69%); [Forma Demoníaca] 188% ATQ.' },
-          { tipo: 'Habilidad normal', nombre: 'Shot Bombs', meta: 'CD 15 s · 1 golpe · Daño 246% · Coste 155 T·135 M', descripcion: '246% ATQ + 2 Impulso; [Forma Demoníaca] 276% ATQ (+30% vs Estallido de Fuego).' },
-          { tipo: 'Ataque especial', nombre: 'Flame Cannon', meta: 'CD 7.5 s · 1 golpe · Daño 183% · Coste 76 T·33 M', descripcion: '183% ATQ + 2 Impulso; [Forma Demoníaca] 215% ATQ (-50% CD Habilidad normal en crítico).' },
-          { tipo: 'Definitiva', nombre: 'Demon Form', meta: 'CD 40 s · 1 golpe · Cargas 2', descripcion: 'Entra en Forma Demoníaca por 30 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Fire Drop', meta: '1 golpe · Daño 104% · Coste 225 M', descripcion: 'Ataque de relevo con lanza.' },
-          { tipo: 'Pasiva', nombre: 'Blazing Devil', meta: '1 golpe', descripcion: 'Gana Impulso por 30 s (máx. 10: +3% Prob. Crít. en Forma Demoníaca; al máximo reduce CD de Habilidad normal vs Estallido de Fuego).' },
-        ],
-      },
-      {
-        arma: 'Maestría de Espada y escudo (Sword and Shield Mastery)',
-        rol: 'Guardián',
-        elemento: 'Fire',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Flame Guard Slash', meta: '4 golpes · Daño 89% · Medidor +38 · Magia +17', descripcion: 'Ataque básico con espada y escudo de Fuego.' },
-          { tipo: 'Habilidad normal', nombre: 'Ground Ignition', meta: 'CD 32 s · 1 golpe · Daño 164% · Coste 565 T·666 M', descripcion: 'Barreras del 20% PS máx. por 20 s + 164% ATQ.' },
-          { tipo: 'Ataque especial', nombre: 'Flame Rampart', meta: '1 golpe · Daño 65%', descripcion: 'Inmune a Reacciones, -65% daño, Provoca, refleja 45% ATQ y al recibir 5 golpes inflige 65% ATQ.' },
-          { tipo: 'Definitiva', nombre: 'Radiant Explosion', meta: 'CD 10 s · 1 golpe · Cargas 3', descripcion: 'Por 10 s, +20% daño de Fuego recibido en rango y 8% ATQ cada 0.4 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Shield Drop', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con espada y escudo.' },
-          { tipo: 'Pasiva', nombre: 'Burning Protection', meta: '1 golpe · Daño 30%', descripcion: '+30% daño de Fuego aliado mientras la barrera propia esté activa.' },
-        ],
-      },
-      {
-        arma: 'Maestría de Estoque (Rapier Mastery)',
-        rol: 'Ruptor',
-        elemento: 'Fire',
-        habilidades: [
-          { tipo: 'Ataque normal', nombre: 'Blazing Stab', meta: '8 golpes · Daño 92% · Medidor +7 · Magia +2', descripcion: '92% ATQ; [Forma Demoníaca] 151% ATQ.' },
-          { tipo: 'Habilidad normal', nombre: 'Blazing Burst', meta: 'CD 15 s · 1 golpe · Daño 187% · Coste 133 T·105 M', descripcion: '187% ATQ + Quemadura 20 s (máx. 5); [Forma Demoníaca] 223% ATQ (+150% ATQ al máx. reducción DEF).' },
-          { tipo: 'Ataque especial', nombre: 'Blazing Thrust', meta: 'CD 11.9 s · 2 golpes · Daño 122% · Coste 88 T·34 M', descripcion: '122% ATQ (+150 Medidor de Estallido vs Quemados); [Forma Demoníaca] 160% ATQ (+5 s Quemadura con 3+).' },
-          { tipo: 'Definitiva', nombre: 'Demon Form', meta: 'CD 40 s · 1 golpe · Cargas 2', descripcion: 'Entra en Forma Demoníaca por 30 s.' },
-          { tipo: 'Habilidad de relevo', nombre: 'Blazing Slash', meta: '1 golpe · Daño 87% · Coste 175 M', descripcion: 'Ataque de relevo con estoque.' },
-          { tipo: 'Pasiva', nombre: 'Prominence', meta: '1 golpe · Daño 30%', descripcion: '+30 Medidor de Estallido vs Quemados, +2 Quemaduras al activar Estallido de Fuego (máx. 5) y escalado en Forma Demoníaca.' },
-        ],
-      },
-    ],
-  },
+  { id: 'gowther', nombre: 'Gowther', imagen: 'Gowther.webp', rol: 'Soporte / Ruptor', elemento: 'Físico / Trueno', arma: 'Grimorio / Varita', rareza: 'SSR', historia: 'La Cabra de la Lujuria, un muñeco mágico capaz de alterar los recuerdos y la mente en su búsqueda por comprender las emociones.' },
+  { id: 'guila', nombre: 'Guila', imagen: 'Guila.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Fuego', arma: 'Lanza / Estoque / Escudo', rareza: 'SSR', historia: 'Caballero Sacro de Liones especializada en ataques explosivos de fuego, dispuesta a todo por proteger a su hermano menor.' },
   { id: 'jericho', nombre: 'Jericho', imagen: 'Jericho.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Hielo', arma: 'Espadas dobles / Estoque / Lanza', rareza: 'SSR', historia: 'Aprendiz de Caballero Sacro que domina técnicas de hielo y combate veloz para demostrar su valía.' },
   { id: 'khala', nombre: 'Khala', imagen: 'Khala.webp', rol: 'Soporte / Ruptor', elemento: 'Tierra / Viento', arma: 'Guanteletes / Espadas dobles', rareza: 'SSR', historia: 'Personaje de Seven Deadly Sins: Origin enfocado en apoyar al grupo combinando agilidad de viento y fuerza de tierra.' },
   { id: 'king', nombre: 'King', imagen: 'King.webp', rol: 'Soporte / Ruptor / Daño (DPS)', elemento: 'Tierra / Luz / Físico', arma: 'Varita / Bastón / Grimorio', rareza: 'SSR', historia: 'El Oso de la Pereza y Rey de las Hadas, protector del Bosque del Rey Hada junto a su inseparable tesoro sagrado.' },
@@ -1214,6 +1004,7 @@ function App() {
           </div>
         </section>
 
+        {/* ENCICLOPEDIA EN 3 COLUMNAS EQUILIBRADAS */}
         <section className="encyclopedia-section" id="personajes">
           <div className="encyclopedia-heading">
             <span>✦ ARCHIVO DE LEYENDAS ✦</span>
@@ -1224,6 +1015,7 @@ function App() {
           </div>
 
           <div className="encyclopedia-triptych">
+            {/* 1. IZQUIERDA: IMAGEN EN GRANDE */}
             <div className="cinematic-stage">
               <div className="cinematic-glow"></div>
 
@@ -1270,6 +1062,7 @@ function App() {
               </div>
             </div>
 
+            {/* 2. CENTRO: FICHA, ESTADÍSTICAS, PASIVA E HISTORIA */}
             <div className="cinematic-details-card">
               <div className="details-header">
                 <span>✦ FICHA DEL PERSONAJE · {personajeActual.rareza}</span>
@@ -1327,6 +1120,7 @@ function App() {
               </div>
             </div>
 
+            {/* 3. DERECHA: MAESTRÍAS Y HABILIDADES */}
             <aside className="masteries-panel">
               <div className="details-header">
                 <span>✦ ARSENAL &amp; HABILIDADES</span>
