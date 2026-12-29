@@ -36,7 +36,16 @@ function guardarStorageSeguro(clave, valor) {
 function App() {
   const [personajeActivo, setPersonajeActivo] = useState(0)
   const [maestriaActiva, setMaestriaActiva] = useState(0)
+  const [buildPersonajeId, setBuildPersonajeId] = useState(personajes[0]?.id || '')
+  const [buildMaestriaIdx, setBuildMaestriaIdx] = useState(0)
+  const [notasBuilds, setNotasBuilds] = useState(() =>
+    leerStorageJSON('mahu-builds-notas', {})
+  )
 
+  useEffect(() => {
+    guardarStorageSeguro('mahu-builds-notas', notasBuilds)
+  }, [notasBuilds])
+  
   function seleccionarPersonaje(indice) {
     setPersonajeActivo((indice + personajes.length) % personajes.length)
     setMaestriaActiva(0)
