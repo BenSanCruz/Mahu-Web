@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import html2canvas from 'html2canvas'
 
+import './app.css'
+
 
 
 const YOUTUBE_URL = 'https://www.youtube.com/@MAHU'
