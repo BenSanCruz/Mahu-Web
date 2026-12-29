@@ -435,20 +435,6 @@ const personajes = [
   { id: 'seranox', nombre: 'Seranox', imagen: 'Seranox.webp', rol: 'Soporte / Ruptor', elemento: 'Fuego / Hielo', arma: 'Grimorio / Nunchakus / Estoque', rareza: 'SSR', historia: 'Especialista original de Seven Deadly Sins: Origin que potencia equipos de fuego y controla el flujo de los estallidos.' },
 ]
 
-// Roster momentáneo para Tier List: agrega aquí cualquier imagen extra que tengas en /personajes/
-const extrasTierList = [
-  { id: 'arthur', nombre: 'Arthur', imagen: 'Arthur.webp', rareza: 'SSR' },
-  { id: 'howzer', nombre: 'Howzer', imagen: 'Howzer.webp', rareza: 'SR' },
-  { id: 'gilthunder', nombre: 'Gilthunder', imagen: 'Gilthunder.webp', rareza: 'SR' },
-  { id: 'hendrickson', nombre: 'Hendrickson', imagen: 'Hendrickson.webp', rareza: 'SSR' },
-  { id: 'tristan', nombre: 'Tristan', imagen: 'Tristan.webp', rareza: 'SSR' },
-]
-
-const personajesTier = [
-  ...personajes,
-  ...extrasTierList.filter(ext => !personajes.some(p => p.id === ext.id)),
-]
-
 const niveles = [
   { id: 'S', nombre: 'NIVEL S', color: '#C9A45D' },
   { id: 'A', nombre: 'NIVEL A', color: '#9C75C9' },
@@ -643,7 +629,7 @@ function App() {
     }
   }
 
-  const disponibles = personajesTier.filter(
+  const disponibles = personajes.filter(
     personaje =>
       !ubicaciones[personaje.id] &&
       personaje.nombre.toLowerCase().includes(busqueda.toLowerCase())
@@ -665,9 +651,6 @@ function App() {
         onDoubleClick={() => {
           if (colocado) devolverPersonaje(personaje.id)
         }}
-        onError={e => {
-          e.currentTarget.style.display = 'none'
-        }}
         title={
           colocado
             ? 'Arrastra para cambiar de nivel o haz doble clic para devolverlo'
@@ -679,9 +662,6 @@ function App() {
           alt={personaje.nombre}
           className="retrato-personaje"
           draggable="false"
-          onError={e => {
-            e.currentTarget.src = '/channels4_profile.jpg'
-          }}
         />
         <strong>{personaje.nombre}</strong>
       </div>
@@ -758,17 +738,18 @@ function App() {
           </div>
         </section>
 
-        {/* ENCICLOPEDIA SPLIT EDITORIAL */}
+        {/* ENCICLOPEDIA EN 3 COLUMNAS EQUILIBRADAS */}
         <section className="encyclopedia-section" id="personajes">
           <div className="encyclopedia-heading">
             <span>✦ ARCHIVO DE LEYENDAS ✦</span>
             <h2>Enciclopedia de personajes</h2>
             <p>
-              Retrato de archivo a la izquierda · Estadísticas, lore y maestrías a la derecha.
+              Retrato a la izquierda · Estadísticas e historia al centro · Maestrías a la derecha.
             </p>
           </div>
 
-          <div className="encyclopedia-split">
+          <div className="encyclopedia-triptych">
+            {/* 1. IZQUIERDA: IMAGEN EN GRANDE */}
             <div className="cinematic-stage">
               <div className="cinematic-glow"></div>
 
@@ -812,10 +793,10 @@ function App() {
               <div className="cinematic-decoration">
                 <span>✦</span>
                 <span>✧</span>
-                <span>✦</span>
               </div>
             </div>
 
+            {/* 2. CENTRO: FICHA, ESTADÍSTICAS, PASIVA E HISTORIA */}
             <div className="cinematic-details-card">
               <div className="details-header">
                 <span>✦ FICHA DEL PERSONAJE · {personajeActual.rareza}</span>
@@ -871,8 +852,16 @@ function App() {
                 <small>HISTORIA Y RESEÑA</small>
                 <p>{personajeActual.historia}</p>
               </div>
+            </div>
 
-              {maestriasActuales.length > 0 && maestriaSeleccionada && (
+            {/* 3. DERECHA: MAESTRÍAS Y HABILIDADES */}
+            <aside className="masteries-panel">
+              <div className="details-header">
+                <span>✦ ARSENAL &amp; HABILIDADES</span>
+                <h3>Maestrías</h3>
+              </div>
+
+              {maestriasActuales.length > 0 && maestriaSeleccionada ? (
                 <div className="masteries-block">
                   <div className="masteries-tabs">
                     {maestriasActuales.map((m, idx) => (
@@ -906,8 +895,12 @@ function App() {
                     ))}
                   </div>
                 </div>
+              ) : (
+                <p className="empty-masteries">
+                  Maestrías pendientes de registrar para este personaje.
+                </p>
               )}
-            </div>
+            </aside>
           </div>
         </section>
 
@@ -915,7 +908,7 @@ function App() {
           <div className="section-heading">
             <span>✦ CREADOR MAHU</span>
             <h2>Construye tu propia leyenda.</h2>
-            <p>Todos los personajes disponibles (SSR + SR + extras temporales).</p>
+            <p>Organiza a tus personajes y crea tu clasificación.</p>
           </div>
 
           <div className="tier-editor">
@@ -980,7 +973,7 @@ function App() {
                       {nivel.nombre}
                     </div>
                     <div className="tier-slots">
-                      {personajesTier
+                      {personajes
                         .filter(p => ubicaciones[p.id] === nivel.id)
                         .map(p => tarjeta(p, true))}
                       <span className="drop-hint">
@@ -997,7 +990,7 @@ function App() {
                 <span className="editor-label">COLECCIÓN DE PERSONAJES</span>
                 <h3>Personajes disponibles</h3>
                 <span className="character-count">
-                  {disponibles.length} disponibles de {personajesTier.length}
+                  {disponibles.length} disponibles de {personajes.length}
                 </span>
               </div>
               <input
@@ -1025,7 +1018,8 @@ function App() {
             <span>✦ REGISTRO DE LA ORDEN</span>
             <h2>Potenciales de tu cuenta.</h2>
             <p>
-              Solo personajes SSR. Escribe el número (0 a 10) y la P se añade sola.
+              Escribe solo el número (0 a 10) y la P se añade sola. Deja vacío
+              lo que no tengas.
             </p>
           </div>
 
@@ -1043,7 +1037,7 @@ function App() {
                   className="search-input potenciales-search"
                   value={busquedaPotencial}
                   onChange={e => setBusquedaPotencial(e.target.value)}
-                  placeholder="Buscar personaje SSR..."
+                  placeholder="Buscar personaje..."
                 />
               </div>
 
