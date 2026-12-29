@@ -1023,8 +1023,7 @@ function App() {
             <span>✦ REGISTRO DE LA ORDEN</span>
             <h2>Potenciales de tu cuenta.</h2>
             <p>
-              Escribe solo el número (0 a 10) y la P se añade sola. Deja vacío
-              lo que no tengas.
+              Escribe solo el número (0 a 10)
             </p>
           </div>
 
