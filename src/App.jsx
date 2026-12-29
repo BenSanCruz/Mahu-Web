@@ -33,6 +33,23 @@ function guardarStorageSeguro(clave, valor) {
   }
 }
 
+function leerStorageJSON(clave, fallback) {
+  try {
+    const raw = localStorage.getItem(clave)
+    return raw ? JSON.parse(raw) : fallback
+  } catch {
+    return fallback
+  }
+}
+
+function guardarStorageSeguro(clave, valor) {
+  try {
+    localStorage.setItem(clave, typeof valor === 'string' ? valor : JSON.stringify(valor))
+  } catch {
+    // Ignorar errores de almacenamiento
+  }
+}
+
 function App() {
   const [personajeActivo, setPersonajeActivo] = useState(0)
   const [maestriaActiva, setMaestriaActiva] = useState(0)
@@ -109,6 +126,7 @@ function App() {
       }
     }
     window.addEventListener('keydown', manejarTeclado)
+    
     return () => window.removeEventListener('keydown', manejarTeclado)
   }, [historial])
 
@@ -264,19 +282,26 @@ function App() {
   const personajeActual = personajes[personajeActivo]
   const maestriasActuales = personajeActual.maestrias || []
   const maestriaSeleccionada = maestriasActuales[maestriaActiva] || maestriasActuales[0]
-
+  const personajeBuild =
+    personajes.find(p => p.id === buildPersonajeId) || personajes[0]
+  const maestriasBuild = personajeBuild?.maestrias || []
+  const maestriaBuild = maestriasBuild[buildMaestriaIdx] || maestriasBuild[0]
+  const claveNotaBuild = `${personajeBuild?.id || ''}:${buildMaestriaIdx}`
+  const potencialRegistrado = potenciales[personajeBuild?.id]
   return (
     <div className="mahu">
       <header className="navbar">
         <a className="logo" href="#inicio">
+      
           MAHU<span>.</span>
         </a>
-        <nav>
+      <nav>
           <a href="#inicio">Inicio</a>
           <a href="#personajes">Personajes</a>
+          <a href="#builds">Builds</a>
           <a href="#tierlist">Creador de listas</a>
           <a href="#potenciales">Potenciales</a>
-        </nav>
+      </nav>
         <a className="navbar-logo-link" href="#inicio" title="MAHU">
           <img
             src="/channels4_profile.jpg"
