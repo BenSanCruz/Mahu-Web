@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import html2canvas from 'html2canvas'
 import './App.css'
+import { personajes } from './data/personajes'
 
 const YOUTUBE_URL = 'https://www.youtube.com/@Mahu-'
-
-import { personajes } from './data/personajes'
 
 const niveles = [
   { id: 'S', nombre: 'NIVEL S', color: '#C9A45D' },
@@ -33,23 +32,6 @@ function guardarStorageSeguro(clave, valor) {
   }
 }
 
-function leerStorageJSON(clave, fallback) {
-  try {
-    const raw = localStorage.getItem(clave)
-    return raw ? JSON.parse(raw) : fallback
-  } catch {
-    return fallback
-  }
-}
-
-function guardarStorageSeguro(clave, valor) {
-  try {
-    localStorage.setItem(clave, typeof valor === 'string' ? valor : JSON.stringify(valor))
-  } catch {
-    // Ignorar errores de almacenamiento
-  }
-}
-
 function App() {
   const [personajeActivo, setPersonajeActivo] = useState(0)
   const [maestriaActiva, setMaestriaActiva] = useState(0)
@@ -62,7 +44,7 @@ function App() {
   useEffect(() => {
     guardarStorageSeguro('mahu-builds-notas', notasBuilds)
   }, [notasBuilds])
-  
+
   function seleccionarPersonaje(indice) {
     const normalizado = (indice + personajes.length) % personajes.length
     setPersonajeActivo(normalizado)
@@ -126,7 +108,7 @@ function App() {
       }
     }
     window.addEventListener('keydown', manejarTeclado)
-    
+
     return () => window.removeEventListener('keydown', manejarTeclado)
   }, [historial])
 
@@ -280,7 +262,7 @@ function App() {
   }
 
   const personajeActual = personajes[personajeActivo]
-  const maestriasActuales = personajeActual.maestrias || []
+  const maestriasActuales = personajeActual?.maestrias || []
   const maestriaSeleccionada = maestriasActuales[maestriaActiva] || maestriasActuales[0]
   const personajeBuild =
     personajes.find(p => p.id === buildPersonajeId) || personajes[0]
@@ -288,20 +270,20 @@ function App() {
   const maestriaBuild = maestriasBuild[buildMaestriaIdx] || maestriasBuild[0]
   const claveNotaBuild = `${personajeBuild?.id || ''}:${buildMaestriaIdx}`
   const potencialRegistrado = potenciales[personajeBuild?.id]
+
   return (
     <div className="mahu">
       <header className="navbar">
         <a className="logo" href="#inicio">
-      
           MAHU<span>.</span>
         </a>
-      <nav>
+        <nav>
           <a href="#inicio">Inicio</a>
           <a href="#personajes">Personajes</a>
           <a href="#builds">Builds</a>
           <a href="#tierlist">Creador de listas</a>
           <a href="#potenciales">Potenciales</a>
-      </nav>
+        </nav>
         <a className="navbar-logo-link" href="#inicio" title="MAHU">
           <img
             src="/channels4_profile.jpg"
@@ -328,8 +310,8 @@ function App() {
               <a href="#tierlist" className="primary-button">
                 Crear mi lista ↗
               </a>
-              <a href="#potenciales" className="secondary-button">
-                Potenciales de la Orden
+              <a href="#builds" className="secondary-button">
+                Ver builds
               </a>
               <a
                 href={YOUTUBE_URL}
@@ -517,6 +499,98 @@ function App() {
                 </p>
               )}
             </aside>
+          </div>
+        </section>
+
+        <section className="builds-section" id="builds">
+          <div className="section-heading">
+            <span>✦ GUÍAS Y CONFIGURACIÓN</span>
+            <h2>Builds por maestría.</h2>
+            <p>Conectadas a tu enciclopedia y a tu registro de Potenciales.</p>
+          </div>
+
+          <div className="builds-panel">
+            <div className="builds-selector">
+              {personajes.map((p, idx) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`build-char-chip ${p.id === personajeBuild?.id ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setBuildPersonajeId(p.id)
+                    setBuildMaestriaIdx(0)
+                    setPersonajeActivo(idx)
+                    setMaestriaActiva(0)
+                  }}
+                >
+                  <img src={`/personajes/${p.imagen}`} alt={p.nombre} />
+                  <span>{p.nombre}</span>
+                </button>
+              ))}
+            </div>
+
+            {personajeBuild && (
+              <div className="builds-layout">
+                <div className="builds-summary-card">
+                  <div className="builds-char-head">
+                    <img
+                      src={`/personajes/${personajeBuild.imagen}`}
+                      alt={personajeBuild.nombre}
+                      className="builds-avatar"
+                    />
+                    <div>
+                      <span className="editor-label">
+                        {personajeBuild.rareza} ·{' '}
+                        {potencialRegistrado ? `POTENCIAL P${potencialRegistrado}` : 'SIN POTENCIAL'}
+                      </span>
+                      <h3>{personajeBuild.nombre}</h3>
+                      <p>{maestriaBuild?.arma || personajeBuild.arma}</p>
+                    </div>
+                  </div>
+
+                  <div className="masteries-tabs">
+                    {maestriasBuild.map((m, idx) => (
+                      <button
+                        key={m.arma}
+                        type="button"
+                        className={`mastery-tab ${idx === buildMaestriaIdx ? 'is-active' : ''}`}
+                        onClick={() => setBuildMaestriaIdx(idx)}
+                      >
+                        <strong>{m.arma}</strong>
+                        <span>{m.rol} · {m.elemento}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="builds-details-grid">
+                  <div className="build-block">
+                    <small>MAESTRÍA SELECCIONADA</small>
+                    <p>
+                      {maestriaBuild
+                        ? `${maestriaBuild.arma} (${maestriaBuild.rol} · ${maestriaBuild.elemento})`
+                        : personajeBuild.arma}
+                    </p>
+                  </div>
+
+                  <div className="build-block build-notes-block">
+                    <small>NOTAS DE EQUIPO / SET</small>
+                    <textarea
+                      className="build-notes-textarea"
+                      rows={3}
+                      value={notasBuilds[claveNotaBuild] || ''}
+                      onChange={e =>
+                        setNotasBuilds(prev => ({
+                          ...prev,
+                          [claveNotaBuild]: e.target.value,
+                        }))
+                      }
+                      placeholder="Anota aquí tu set, compañeros o ajustes para esta maestría..."
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -765,3 +839,6 @@ function App() {
 }
 
 export default App
+```[cite: 10]
+
+Haz **Commit changes...** y espera el deploy. Si al cargar la página la sección se ve sin diseño, avísame y te doy el bloque exacto para pegar al final de `src/App.css`.
