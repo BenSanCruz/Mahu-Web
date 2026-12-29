@@ -688,10 +688,430 @@ const personajes = [
       },
     ],
   },
-  { id: 'gowther', nombre: 'Gowther', imagen: 'Gowther.webp', rol: 'Soporte / Ruptor', elemento: 'Físico / Trueno', arma: 'Grimorio / Varita', rareza: 'SSR', historia: 'La Cabra de la Lujuria, un muñeco mágico capaz de alterar los recuerdos y la mente en su búsqueda por comprender las emociones.' },
-  { id: 'guila', nombre: 'Guila', imagen: 'Guila.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Fuego', arma: 'Lanza / Estoque / Escudo', rareza: 'SSR', historia: 'Caballero Sacro de Liones especializada en ataques explosivos de fuego, dispuesta a todo por proteger a su hermano menor.' },
-  { id: 'jericho', nombre: 'Jericho', imagen: 'Jericho.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Hielo', arma: 'Espadas dobles / Estoque / Lanza', rareza: 'SSR', historia: 'Aprendiz de Caballero Sacro que domina técnicas de hielo y combate veloz para demostrar su valía.' },
-  { id: 'khala', nombre: 'Khala', imagen: 'Khala.webp', rol: 'Soporte / Ruptor', elemento: 'Tierra / Viento', arma: 'Guanteletes / Espadas dobles', rareza: 'SSR', historia: 'Personaje de Seven Deadly Sins: Origin enfocado en apoyar al grupo combinando agilidad de viento y fuerza de tierra.' },
+  {
+    id: 'gilthunder',
+    nombre: 'Gilthunder',
+    imagen: 'Gilthunder.webp',
+    rol: 'Ruptor / Guardián / Atacante',
+    elemento: 'Trueno',
+    arma: 'Espada larga / Espada y escudo / Lanza',
+    rareza: 'SR',
+    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
+    pasivaAventura: { nombre: 'Lightning Javelin', descripcion: 'Llena en gran medida el medidor de Trueno de un objeto según el nivel de carga.' },
+    historia: 'Caballero Sagrado de Liones, hijo del antiguo Gran Maestro Zaratras y portador de la magia "Thunderbolt". Junto con Howzer y Griamore forma parte del Trío de Alborotadores.',
+    maestrias: [
+      {
+        arma: 'Maestría de Espada larga (Longsword Mastery)',
+        rol: 'Ruptor',
+        elemento: 'Thunder',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Thunderstrike', meta: '7 golpes · Daño 108% · Medidor +10 · Magia +3', descripcion: 'Ataque básico con espada larga de Trueno.' },
+          { tipo: 'Habilidad normal', nombre: 'Lightning Sword', meta: 'CD 15.6 s · 5 golpes · Daño 176% · Coste 136 T·108 M', descripcion: '176% ATQ; reduce el enfriamiento del Ataque especial en 1 s por cada golpe a un enemigo Electrocutado.' },
+          { tipo: 'Ataque especial', nombre: 'Lightning Divide', meta: 'CD 10.4 s · 2 golpes · Daño 109% · Coste 80 T·31 M', descripcion: '109% ATQ; el primer golpe aumenta la duración de Electrocución en 3 s.' },
+          { tipo: 'Definitiva', nombre: 'Lightning Flash', meta: 'CD 10 s · 2 golpes · Daño 259% · Cargas 2', descripcion: '259% ATQ y reduce la Resistencia a Estallido de Rayo de los enemigos en rango en un 20% por 5 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Lightning Strike', meta: '1 golpe · Daño 86% · Coste 175 M', descripcion: '86% ATQ y aplica Electrocución por 10 s (a objetivos cercanos al golpear).' },
+          { tipo: 'Pasiva', nombre: "Lightning King's Strike", meta: '1 golpe', descripcion: '+20 Medidor de Estallido por golpe a Electrocutados; al activar Estallido de Rayo, -15% Resistencia a Rayo por 20 s.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Espada y escudo (Sword and Shield Mastery)',
+        rol: 'Guardián',
+        elemento: 'Thunder',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Lightning Barrier Strike', meta: '5 golpes · Daño 79% · Medidor +19 · Magia +8', descripcion: 'Ataque básico con espada y escudo de Trueno.' },
+          { tipo: 'Habilidad normal', nombre: 'Judgment', meta: 'CD 35 s · 1 golpe · Daño 170% · Coste 565 T·666 M', descripcion: '170% ATQ y Barreras del 10% PS máx. por 20 s; si el enemigo está Inmovilizado, Barreras de Rayo del 15% PS máx. (refleja 15% del daño).' },
+          { tipo: 'Ataque especial', nombre: 'Lightning Barrier', meta: '1 golpe · Daño 84%', descripcion: 'Inmune a Reacciones, -40% daño recibido y Provoca hasta 10 s; al recibir 5 golpes inflige 84% ATQ.' },
+          { tipo: 'Definitiva', nombre: 'Shackles of the Lightning King', meta: 'CD 10 s · 2 golpes · Daño 214% · Cargas 3', descripcion: '214% ATQ, Inmoviliza por 8 s y atrae al objetivo.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Blue Lightning', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con espada y escudo.' },
+          { tipo: 'Pasiva', nombre: 'Lightning Incarnate', meta: '1 golpe · Daño 10%', descripcion: '-10% daño recibido con Barrera activa; al retirarse Barrera de Rayo, -15% Resistencia a Rayo por 30 s.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Lanza (Lance Mastery)',
+        rol: 'Atacante',
+        elemento: 'Thunder',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Lightning Thrust', meta: '4 golpes · Daño 138% · Medidor +36 · Magia +12', descripcion: 'Ataque básico con lanza de Trueno (ver valores en captura).' },
+          { tipo: 'Habilidad normal', nombre: 'Charge Electricity', meta: 'CD 13.2 s · 3 golpes · Daño 208% · Coste 142 T·124 M', descripcion: '208% ATQ y aplica Electrocución por 10 s (también a objetivos cercanos al golpear).' },
+          { tipo: 'Ataque especial', nombre: 'Lightning Surge', meta: 'CD 7.5 s · 1 golpe · Daño 135% · Coste 76 T·33 M', descripcion: '135% ATQ; aplica Parálisis si está Electrocutado (-15% Resistencia a Rayo).' },
+          { tipo: 'Definitiva', nombre: 'Lightning Bolt', meta: 'CD 10 s · 1 golpe · Daño 343% · Cargas 3', descripcion: '343% ATQ; contra Estallido de Rayo reduce el CD del Ataque especial en un 50%.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Lightning Lance', meta: '1 golpe · Daño 96% · Coste 225 M', descripcion: 'Ataque de relevo con lanza.' },
+          { tipo: 'Pasiva', nombre: 'Burning Lightning', meta: '1 golpe · Daño 25%', descripcion: 'Atacar a un enemigo Paralizado aumenta el daño en un 25%.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'gowther',
+    nombre: 'Gowther',
+    imagen: 'Gowther.webp',
+    rol: 'Soporte / Ruptor',
+    elemento: 'Físico / Trueno',
+    arma: 'Grimorio / Bastón / Varita',
+    rareza: 'SSR',
+    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
+    pasivaAventura: { nombre: 'Object Detection', descripcion: 'Marca en el mapa del mundo las ubicaciones de objetos especiales.' },
+    historia: 'La Cabra de la Lujuria, un muñeco mágico capaz de alterar los recuerdos y la mente en su búsqueda por comprender las emociones.',
+    maestrias: [
+      {
+        arma: 'Maestría de Grimorio (Grimoire Mastery)',
+        rol: 'Soporte',
+        elemento: 'Physical',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Invasion Edge', meta: '9 golpes · Daño 74% · Medidor +43 · Magia +8', descripcion: 'Ataque básico con grimorio Físico.' },
+          { tipo: 'Habilidad normal', nombre: 'Nightmare Link', meta: 'CD 27.7 s · 1 golpe · Daño 117% · Coste 674 T·291 M', descripcion: '117% ATQ y aplica Enlace por 30 s (-10% Prob. Bloqueo; daño adicional del 100% ATQ de Gowther al ser golpeado por aliados).' },
+          { tipo: 'Ataque especial', nombre: 'Memory Break', meta: 'CD 11.8 s · 1 golpe · Daño 67% · Coste 261 T·55 M', descripcion: '67% ATQ, atrae al enemigo y reduce su DEF en un 20% por 30 s.' },
+          { tipo: 'Definitiva', nombre: 'Blackout Field', meta: 'CD 60 s · 1 golpe · Daño 250% · Cargas 5', descripcion: '250% ATQ y aplica Apagón por 5 s (detiene acciones y +100% daño recibido; CD reaplicación 60 s).' },
+          { tipo: 'Habilidad de relevo', nombre: 'Darkness Boom', meta: '1 golpe · Daño 55% · Coste 350 M', descripcion: 'Ataque de relevo con grimorio.' },
+          { tipo: 'Pasiva', nombre: 'Alter Ego', meta: '1 golpe', descripcion: 'Cada golpe aliado a un enemigo con Enlace aplica Sincronía por 15 s (máx. 25: +1% ATQ).' },
+        ],
+      },
+      {
+        arma: 'Maestría de Bastón (Staff Mastery)',
+        rol: 'Soporte',
+        elemento: 'Thunder',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Mind Impulse', meta: '4 golpes · Daño 71% · Medidor +43 · Magia +8', descripcion: 'Ataque básico con bastón de Trueno.' },
+          { tipo: 'Habilidad normal', nombre: 'Circle Impact', meta: 'CD 19.9 s · 1 golpe · Daño 110% · Coste 502 T·217 M', descripcion: '110% ATQ y otorga Carga por 30 s (+35% eficiencia de duración de mejoras y +25% daño de Rayo).' },
+          { tipo: 'Ataque especial', nombre: 'Invasion Field', meta: 'CD 16.3 s · 1 golpe · Coste 346 T·73 M', descripcion: '3% ATQ cada 0.2 s por 6 s y -40% Resistencia a Rayo por 30 s.' },
+          { tipo: 'Definitiva', nombre: 'Prism Ray', meta: 'CD 10 s · 2 golpes · Daño 205% · Cargas 2', descripcion: '205% ATQ; Combinado basado en su Definitiva da +35% eficiencia de carga mágica a aliados de Rayo por 20 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Pain Slash', meta: '1 golpe · Daño 62% · Coste 350 M', descripcion: 'Ataque de relevo con bastón.' },
+          { tipo: 'Pasiva', nombre: 'Invasion Sense', meta: '1 golpe · Daño 0.3%', descripcion: '+0.3% Perforación del ATQ (máx. 80) y +30% eficiencia de duración de desventajas tras Combinado.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Varita (Wand Mastery)',
+        rol: 'Ruptor',
+        elemento: 'Thunder',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Brute Strike', meta: '5 golpes · Daño 97% · Medidor +12 · Magia +4', descripcion: 'Ataque básico con varita de Trueno.' },
+          { tipo: 'Habilidad normal', nombre: 'Arrow Barrage', meta: 'CD 28.1 s · 1 golpe · Daño 122% · Coste 186 T·148 M', descripcion: '122% ATQ, sube Medidor de Estallido y reduce DEF de Rayo en 6% de DEF por 30 s (máx. 4).' },
+          { tipo: 'Ataque especial', nombre: 'Savage Arrow', meta: '1 golpe · Daño 30%', descripcion: 'Inmune a Reacciones y -30% daño; 90%/350% ATQ (+100% Daño Crítico vs Estallido de Rayo; +25% Rompe Defensa con barrera).' },
+          { tipo: 'Definitiva', nombre: 'Eclipse Arrow', meta: 'CD 10 s · 1 golpe · Daño 275% · Cargas 2', descripcion: '275% ATQ (+40% ATQ adicional vs Estallido de Rayo, hasta 240%).' },
+          { tipo: 'Habilidad de relevo', nombre: 'Brute Drop', meta: '1 golpe · Daño 85% · Coste 175 M', descripcion: 'Ataque de relevo con varita.' },
+          { tipo: 'Pasiva', nombre: 'Trick Sense', meta: '1 golpe', descripcion: '+10% ATQ de Rayo por 30 s (máx. 3000) cuando un aliado activa Estallido de Rayo.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'griamore',
+    nombre: 'Griamore',
+    imagen: 'Griamore.webp',
+    rol: 'Guardián / Atacante / Soporte',
+    elemento: 'Físico',
+    arma: 'Espada y escudo / Nunchakus / Guanteletes',
+    rareza: 'SR',
+    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
+    pasivaAventura: { nombre: 'Speed Star', descripcion: 'Se enrolla como una bola para moverse rápido, encadenando acciones como saltar y obteniendo inmunidad a ciertos efectos de estado.' },
+    historia: 'Caballero Sagrado de Liones, hijo del antiguo Gran Maestro Dreyfus y portador de la magia "Wall". Dispuesto a todo por la princesa Veronica; forma parte del Trío de Alborotadores.',
+    maestrias: [
+      {
+        arma: 'Maestría de Espada y escudo (Sword and Shield Mastery)',
+        rol: 'Guardián',
+        elemento: 'Physical',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Shield Strike', meta: '4 golpes · Daño 77% · Medidor +38 · Magia +17', descripcion: 'Ataque básico con espada y escudo.' },
+          { tipo: 'Habilidad normal', nombre: 'Drop Attack', meta: 'CD 14 s · 2 golpes · Daño 168% · Coste 285 T·335 M', descripcion: '168% ATQ + 45% DEF adicional.' },
+          { tipo: 'Ataque especial', nombre: 'Shield Impact', meta: '1 golpe · Daño 40%', descripcion: 'Inmune a Reacciones, -40% daño y +100 Medidor de Relevo al recibir golpes hasta 10 s (se retira tras 5 golpes).' },
+          { tipo: 'Definitiva', nombre: 'Wall Drop Strike', meta: 'CD 10 s · 1 golpe · Daño 221% · Cargas 3', descripcion: '221% ATQ y -5% Resistencia a Ruptura por 40 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Shell Drop', meta: '1 golpe · Daño 85% · Coste 650 M', descripcion: '85% ATQ y Barreras del 150% DEF para aliados por 20 s.' },
+          { tipo: 'Pasiva', nombre: 'Wall Master', meta: '1 golpe · Daño 15%', descripcion: 'Aliados con Barrera aumentan su DEF en un 15%.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Nunchakus (Nunchaku Mastery)',
+        rol: 'Atacante',
+        elemento: 'Physical',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Wall Smash', meta: '4 golpes · Daño 148% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con nunchakus.' },
+          { tipo: 'Habilidad normal', nombre: 'Wall Push', meta: 'CD 13.5 s · 1 golpe · Daño 284% · Coste 133 T·116 M', descripcion: '284% ATQ; reduce el CD del Ataque especial en un 75% si el héroe tiene Barrera.' },
+          { tipo: 'Ataque especial', nombre: 'Wall Sphere', meta: 'CD 15.1 s · 1 golpe · Daño 186% · Coste 122 T·52 M', descripcion: 'Consume Barrera (+15% ATQ por 20 s), inflige 186% ATQ y otorga Barrera del 50% ATQ por 5 s.' },
+          { tipo: 'Definitiva', nombre: 'Wall Crash', meta: 'CD 10 s · 1 golpe · Daño 425% · Cargas 3', descripcion: '425% ATQ; consume Barrera (+50% daño de Definitiva) y Aturde 8 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Wall Rising', meta: '1 golpe · Daño 113% · Coste 225 M', descripcion: 'Ataque de relevo con nunchakus.' },
+          { tipo: 'Pasiva', nombre: 'Physical Prowess', meta: '1 golpe', descripcion: 'Restaura 250 del Medidor de Relevo cuando el Ataque especial otorga Barrera.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Guanteletes (Gauntlet Mastery)',
+        rol: 'Soporte',
+        elemento: 'Physical',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Gravity Punch', meta: '4 golpes · Daño 61% · Medidor +54 · Magia +12', descripcion: 'Ataque básico con guanteletes.' },
+          { tipo: 'Habilidad normal', nombre: 'Shield Rush', meta: 'CD 17 s · 1 golpe · Daño 128% · Coste 532 T·230 M', descripcion: '128% ATQ; restaura 300 del Medidor de Relevo si el objetivo está Aturdido.' },
+          { tipo: 'Ataque especial', nombre: 'Power Punch', meta: 'CD 10.5 s · 1 golpe · Daño 83% · Coste 296 T·63 M', descripcion: '83% ATQ y Aturde por 5 s.' },
+          { tipo: 'Definitiva', nombre: 'Emission Shield', meta: 'CD 10 s · 1 golpe · Daño 179% · Cargas 3', descripcion: '179% ATQ; +30% daño contra enemigos Aturdidos.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Shield Fist', meta: '1 golpe · Daño 59% · Coste 350 M', descripcion: '59% ATQ y otorga Barreras a aliados (valores pendientes en captura).' },
+          { tipo: 'Pasiva', nombre: 'Muscle Memory', meta: '1 golpe', descripcion: 'Acertar la Habilidad normal en un enemigo Aturdido da +10% ATQ aliado por 40 s.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'guila',
+    nombre: 'Guila',
+    imagen: 'Guila.webp',
+    rol: 'Atacante / Guardián / Ruptor',
+    elemento: 'Fuego',
+    arma: 'Lanza / Espada y escudo / Estoque',
+    rareza: 'SSR',
+    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
+    pasivaAventura: { nombre: 'Flame Charge', descripcion: 'Llena en gran medida el medidor de Fuego de un objeto según el nivel de carga.' },
+    historia: 'Vice Gran Maestra del Reino de Liones, nombrada a los 22 años por sus habilidades excepcionales. Dispuesta a todo por Zeal, su única familia.',
+    maestrias: [
+      {
+        arma: 'Maestría de Lanza (Lance Mastery)',
+        rol: 'Atacante',
+        elemento: 'Fire',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Flame Shot', meta: '6 golpes · Daño 159% · Medidor +21 · Magia +7', descripcion: '159% ATQ (1.er: 23%, 2.º: 25%, 3.º: 42%, 4.º: 69%); [Forma Demoníaca] 188% ATQ.' },
+          { tipo: 'Habilidad normal', nombre: 'Shot Bombs', meta: 'CD 15 s · 1 golpe · Daño 246% · Coste 155 T·135 M', descripcion: '246% ATQ + 2 Impulso; [Forma Demoníaca] 276% ATQ (+30% vs Estallido de Fuego).' },
+          { tipo: 'Ataque especial', nombre: 'Flame Cannon', meta: 'CD 7.5 s · 1 golpe · Daño 183% · Coste 76 T·33 M', descripcion: '183% ATQ + 2 Impulso; [Forma Demoníaca] 215% ATQ (-50% CD Habilidad normal en crítico).' },
+          { tipo: 'Definitiva', nombre: 'Demon Form', meta: 'CD 40 s · 1 golpe · Cargas 2', descripcion: 'Entra en Forma Demoníaca por 30 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Fire Drop', meta: '1 golpe · Daño 104% · Coste 225 M', descripcion: 'Ataque de relevo con lanza.' },
+          { tipo: 'Pasiva', nombre: 'Blazing Devil', meta: '1 golpe', descripcion: 'Gana Impulso por 30 s (máx. 10: +3% Prob. Crít. en Forma Demoníaca; al máximo reduce CD de Habilidad normal vs Estallido de Fuego).' },
+        ],
+      },
+      {
+        arma: 'Maestría de Espada y escudo (Sword and Shield Mastery)',
+        rol: 'Guardián',
+        elemento: 'Fire',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Flame Guard Slash', meta: '4 golpes · Daño 89% · Medidor +38 · Magia +17', descripcion: 'Ataque básico con espada y escudo de Fuego.' },
+          { tipo: 'Habilidad normal', nombre: 'Ground Ignition', meta: 'CD 32 s · 1 golpe · Daño 164% · Coste 565 T·666 M', descripcion: 'Barreras del 20% PS máx. por 20 s + 164% ATQ.' },
+          { tipo: 'Ataque especial', nombre: 'Flame Rampart', meta: '1 golpe · Daño 65%', descripcion: 'Inmune a Reacciones, -65% daño, Provoca, refleja 45% ATQ y al recibir 5 golpes inflige 65% ATQ.' },
+          { tipo: 'Definitiva', nombre: 'Radiant Explosion', meta: 'CD 10 s · 1 golpe · Cargas 3', descripcion: 'Por 10 s, +20% daño de Fuego recibido en rango y 8% ATQ cada 0.4 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Shield Drop', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con espada y escudo.' },
+          { tipo: 'Pasiva', nombre: 'Burning Protection', meta: '1 golpe · Daño 30%', descripcion: '+30% daño de Fuego aliado mientras la barrera propia esté activa.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Estoque (Rapier Mastery)',
+        rol: 'Ruptor',
+        elemento: 'Fire',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Blazing Stab', meta: '8 golpes · Daño 92% · Medidor +7 · Magia +2', descripcion: '92% ATQ; [Forma Demoníaca] 151% ATQ.' },
+          { tipo: 'Habilidad normal', nombre: 'Blazing Burst', meta: 'CD 15 s · 1 golpe · Daño 187% · Coste 133 T·105 M', descripcion: '187% ATQ + Quemadura 20 s (máx. 5); [Forma Demoníaca] 223% ATQ (+150% ATQ al máx. reducción DEF).' },
+          { tipo: 'Ataque especial', nombre: 'Blazing Thrust', meta: 'CD 11.9 s · 2 golpes · Daño 122% · Coste 88 T·34 M', descripcion: '122% ATQ (+150 Medidor de Estallido vs Quemados); [Forma Demoníaca] 160% ATQ (+5 s Quemadura con 3+).' },
+          { tipo: 'Definitiva', nombre: 'Demon Form', meta: 'CD 40 s · 1 golpe · Cargas 2', descripcion: 'Entra en Forma Demoníaca por 30 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Blazing Slash', meta: '1 golpe · Daño 87% · Coste 175 M', descripcion: 'Ataque de relevo con estoque.' },
+          { tipo: 'Pasiva', nombre: 'Prominence', meta: '1 golpe · Daño 30%', descripcion: '+30 Medidor de Estallido vs Quemados, +2 Quemaduras al activar Estallido de Fuego (máx. 5) y escalado en Forma Demoníaca.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'hendrickson',
+    nombre: 'Hendrickson',
+    imagen: 'Hendrickson.webp',
+    rol: 'Guardián / Atacante',
+    elemento: 'Sagrado / Físico / Oscuridad',
+    arma: 'Espada larga / Espadas dobles / Lanza',
+    rareza: 'SR',
+    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
+    pasivaAventura: { nombre: 'Phytocommunication', descripcion: 'Marca puntos de recolección cercanos.' },
+    historia: 'Un druida que ahora dirige una botica. En el pasado sirvió como Gran Maestro de los Caballeros Sagrados, pero fue manipulado por Fraudrin y actuó para provocar el resurgimiento de los Demonios. Tras liberarse de ese control, se dedica incansablemente a expiar sus errores.',
+    maestrias: [
+      {
+        arma: 'Maestría de Espada larga (Longsword Mastery)',
+        rol: 'Guardián',
+        elemento: 'Holy',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Radiant Slash', meta: '4 golpes · Daño 75% · Medidor +38 · Magia +17', descripcion: 'Ataque básico con espada larga de atributo Sagrado.' },
+          { tipo: 'Habilidad normal', nombre: 'Defensive Spell', meta: 'CD 14 s · 1 golpe · Coste 316 T·372 M', descripcion: 'Aumenta la Defensa de todos los héroes aliados en un 20% durante 40 s.' },
+          { tipo: 'Ataque especial', nombre: 'Divine Pierce', meta: 'CD 7.5 s · 1 golpe · Daño 99% · Coste 163 T·94 M', descripcion: 'Inflige daño igual al 99% del Ataque. Aumenta la Eficiencia de Curación del héroe en un 10% durante 30 s.' },
+          { tipo: 'Definitiva', nombre: 'Magic Unleashed', meta: 'CD 10 s · 1 golpe · Cargas 4', descripcion: 'Restaura los PS de los aliados en rango en un 0.5% de PS máx. + 25% del Ataque cada 1 s durante 10 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Thrusting Slash', meta: '1 golpe · Daño 85% · Coste 650 M', descripcion: 'Ataque de relevo con espada larga.' },
+          { tipo: 'Pasiva', nombre: "Grandmaster's Rally", meta: '1 golpe', descripcion: 'Usar la Habilidad de relevo restaura el Medidor Mágico en 500 si tienes 3 puntos de Magia o menos.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Espadas dobles (Dual Swords Mastery)',
+        rol: 'Atacante',
+        elemento: 'Physical',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Dual Strike', meta: '8 golpes · Daño 143% · Medidor +21 · Magia +7', descripcion: 'Inflige daño igual al 143% del Ataque. 15% de probabilidad de reducir el enfriamiento del Ataque especial en 1 s. 1.er golpe: 21%, 2.º: 22%, 3.º: 37%, 4.º: 63%.' },
+          { tipo: 'Habilidad normal', nombre: 'Rapid Edge', meta: 'CD 12 s · 1 golpe · Daño 281% · Coste 133 T·116 M', descripcion: 'Inflige daño igual al 281% del Ataque. Los ataques por la espalda aumentan el Daño Crítico en un 30%.' },
+          { tipo: 'Ataque especial', nombre: 'Flash Sword', meta: 'CD 11.6 s · 1 golpe · Daño 178% · Coste 101 T·43 M', descripcion: 'Se teletransporta detrás del enemigo e inflige daño igual al 178% del Ataque. Atacar a un enemigo con velocidad de movimiento reducida lo Aturde durante 5 s y aumenta la Probabilidad Crítica del héroe en un 10% durante 20 s.' },
+          { tipo: 'Definitiva', nombre: "Knight's Sword", meta: 'CD 10 s · 1 golpe · Daño 421% · Cargas 3', descripcion: 'Inflige daño igual al 421% del Ataque. Reduce la velocidad de movimiento en un 30% durante 20 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Double Slash', meta: '2 golpes · Daño 127% · Coste 225 M', descripcion: 'Ataque de relevo con espadas dobles.' },
+          { tipo: 'Pasiva', nombre: 'Morale Boost', meta: '1 golpe', descripcion: 'Cuando un héroe aliado ataca a un enemigo con velocidad de movimiento reducida, su Probabilidad Crítica aumenta en un 10%.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Lanza (Lance Mastery)',
+        rol: 'Atacante',
+        elemento: 'Dark',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Abyss Lance', meta: '4 golpes · Daño 110% · Medidor +23 · Magia +7', descripcion: 'Ataque básico con lanza de atributo Oscuridad.' },
+          { tipo: 'Habilidad normal', nombre: '"Acid Tower"', meta: 'CD 15.7 s · 1 golpe · Daño 273% · Coste 160 T·140 M', descripcion: 'Inflige daño igual al 273% del Ataque. Aumenta el daño en un 30% cuando el héroe tiene Berserk.' },
+          { tipo: 'Ataque especial', nombre: 'Abyss Lance Breaker', meta: 'CD 15 s · 1 golpe · Daño 161% · Coste 121 T·52 M', descripcion: 'Inflige daño igual al 161% del Ataque. El héroe obtiene Berserk durante 10 s (Prob. Crít. +15%, Daño Crítico +30%, consume 2% de PS máx./s; no consume PS si está en 5% o menos).' },
+          { tipo: 'Definitiva', nombre: '"Acid Down"', meta: 'CD 10 s · 1 golpe · Daño 387% · Cargas 2', descripcion: 'Inflige daño igual al 387% del Ataque. Atacar a enemigos con Estallido de Oscuridad activo aumenta la Probabilidad Crítica en un 25%. El golpe final elimina el Estallido de Oscuridad del objetivo.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Dark Stab', meta: '1 golpe · Daño 130% · Coste 225 M', descripcion: 'Ataque de relevo con lanza de Oscuridad.' },
+          { tipo: 'Pasiva', nombre: 'Veteran Holy Knight', meta: '1 golpe · Daño 12%', descripcion: 'Inflige daño adicional igual al 12% del Ataque al atacar a un enemigo con Estallido de Oscuridad activo.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'howzer',
+    nombre: 'Howzer',
+    imagen: 'Howzer.webp',
+    rol: 'Atacante / Soporte / Guardián',
+    elemento: 'Viento',
+    arma: 'Lanza / Guanteletes / Nunchakus',
+    rareza: 'SR',
+    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
+    pasivaAventura: { nombre: 'Updraft', descripcion: 'Crea una potente corriente ascendente para generar impulso.' },
+    historia: 'Actual Gran Maestro de los Caballeros Sagrados del Reino de Liones. Sus técnicas emplean su magia "Tempest". Nació plebeyo y escaló rangos hasta liderar la orden con un fuerte sentido del deber.',
+    maestrias: [
+      {
+        arma: 'Maestría de Lanza (Lance Mastery)',
+        rol: 'Atacante',
+        elemento: 'Wind',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Lance Strike', meta: '4 golpes · Daño 158% · Medidor +21 · Magia +7', descripcion: 'Inflige daño igual al 158% del Ataque. 1.er golpe: 22%, 2.º: 24%, 3.º: 42%, 4.º: 70%.' },
+          { tipo: 'Habilidad normal', nombre: 'Pulling Gust', meta: 'CD 15.7 s · 1 golpe · Daño 276% · Coste 160 T·140 M', descripcion: 'Inflige daño igual al 276% del Ataque. Aplica Sangrado durante 20 s si el héroe tiene Ráfaga (10% del daño/s, -20% Eficiencia de Curación; -6% adicional en crítico, máx. 10).' },
+          { tipo: 'Ataque especial', nombre: 'Gale Lance Burst', meta: 'CD 18 s · 1 golpe · Daño 147% · Coste 120 T·51 M', descripcion: 'Inflige daño igual al 147% del Ataque. El héroe obtiene Ráfaga durante 20 s (+15% daño adicional en Habilidad normal o Definitiva).' },
+          { tipo: 'Definitiva', nombre: 'Super Cyclone', meta: 'CD 10 s · 2 golpes · Daño 406% · Cargas 3', descripcion: 'Inflige daño igual al 406% del Ataque y atrae a los enemigos hacia el centro. Aumenta la Probabilidad Crítica en un 50% contra objetivos Sangrando.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Wind Drop', meta: '5 golpes · Daño 135% · Coste 225 M', descripcion: 'Ataque de relevo con lanza de Viento.' },
+          { tipo: 'Pasiva', nombre: 'Heart of the Storm', meta: '1 golpe', descripcion: 'Cada ataque contra un enemigo con Estallido de Viento activo aumenta el daño de Viento en un 3% durante 20 s (máx. 8 veces).' },
+        ],
+      },
+      {
+        arma: 'Maestría de Guanteletes (Gauntlet Mastery)',
+        rol: 'Soporte',
+        elemento: 'Wind',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Wind Punch', meta: '6 golpes · Daño 75% · Medidor +54 · Magia +12', descripcion: 'Inflige daño igual al 75% del Ataque. 50% de probabilidad de reiniciar el enfriamiento del Ataque especial en el golpe final. 1.er: 11%, 2.º: 12%, 3.º: 19%, 4.º: 33%.' },
+          { tipo: 'Habilidad normal', nombre: 'Combo', meta: 'CD 18.7 s · 2 golpes · Daño 107% · Coste 570 T·247 M', descripcion: 'Inflige daño igual al 107% del Ataque. 50% de probabilidad de reiniciar el enfriamiento del Ataque especial.' },
+          { tipo: 'Ataque especial', nombre: 'Cyclone Impact', meta: 'CD 10.8 s · 2 golpes · Daño 75% · Coste 106 T·25 M', descripcion: 'Inflige daño igual al 75% del Ataque. El segundo golpe reduce la Resistencia Crítica en un 5% durante 40 s si el objetivo está Sangrando (máx. 3). 1.er: 25%, 2.º: 50%.' },
+          { tipo: 'Definitiva', nombre: 'Whirl Shock', meta: 'CD 10 s · 5 golpes · Cargas 3', descripcion: 'Aumenta el Daño Crítico de todos los aliados de Viento en un 30% y luego inflige daño igual al 212% del Ataque durante 40 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Rising Fist', meta: '8 golpes · Daño 62% · Coste 350 M', descripcion: 'Ataque de relevo con guanteletes.' },
+          { tipo: 'Pasiva', nombre: 'Roar of the Storm', meta: '1 golpe · Daño 20%', descripcion: 'Cuando un héroe aliado ataca a un enemigo Sangrando, su daño de Viento aumenta en un 20%.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Nunchakus (Nunchaku Mastery)',
+        rol: 'Guardián',
+        elemento: 'Wind',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Wind Smash', meta: '5 golpes · Daño 87% · Medidor +38 · Magia +17', descripcion: 'Inflige daño igual al 87% del Ataque. 1.er: 13%, 2.º: 14%, 3.º: 23%, 4.º: 37%.' },
+          { tipo: 'Habilidad normal', nombre: 'Storm Breaker', meta: '1 golpe · Daño 4%', descripcion: 'Inflige 4% del Ataque a enemigos cercanos mientras se mantiene la postura. Otorga Barrera del 75% del Ataque por 15 s tras 10 impactos; el golpe final hace 74% y restaura 200 del Medidor de Relevo.' },
+          { tipo: 'Ataque especial', nombre: 'Precise Stab', meta: 'CD 12.6 s · 2 golpes · Daño 80% · Coste 229 T·132 M', descripcion: 'Inflige daño igual al 80% del Ataque, atrae al enemigo hacia el héroe y lo Aturde durante 4 s.' },
+          { tipo: 'Definitiva', nombre: 'Gust', meta: 'CD 10 s · 1 golpe · Daño 214% · Cargas 3', descripcion: 'Inflige daño igual al 214% del Ataque. Si el héroe tiene Barrera, reduce la Resistencia Crítica del enemigo en un 15% durante 40 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Chain Uppercut', meta: '2 golpes · Daño 73% · Coste 650 M', descripcion: 'Inflige daño igual al 73% del Ataque. Restaura el Medidor de Relevo en un valor pendiente en captura al asestar un golpe crítico.' },
+          { tipo: 'Pasiva', nombre: 'Eye of the Storm', meta: '1 golpe', descripcion: 'Cada ataque contra un enemigo con Estallido de Viento activo reduce su Resistencia al Viento en un 15% durante 20 s.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'jericho',
+    nombre: 'Jericho',
+    imagen: 'Jericho.webp',
+    rol: 'Ruptor / Guardián / Atacante',
+    elemento: 'Hielo',
+    arma: 'Espadas dobles / Lanza / Estoque',
+    rareza: 'SSR',
+    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
+    pasivaAventura: { nombre: 'Ice Field', descripcion: 'Congela el agua en un radio definido mientras consume Aguante.' },
+    historia: 'Fue Caballero Sagrado de Liones y mentora de Lancelot, hijo de Ban y Elaine. Por motivos desconocidos se convirtió en Caballero Sagrado de Camelot bajo el mando del rey Arturo, entrando en conflicto abierto con Liones.',
+    maestrias: [
+      {
+        arma: 'Maestría de Espadas dobles (Dual Swords Mastery)',
+        rol: 'Ruptor',
+        elemento: 'Ice',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Dual Ice Cut', meta: '5 golpes · Daño 87% · Medidor +21 · Magia +6', descripcion: 'Ataque básico con espadas dobles de Hielo.' },
+          { tipo: 'Habilidad normal', nombre: 'Weapon Enchantment', meta: 'CD 30 s · 2 golpes · Coste 226 T·179 M', descripcion: 'Obtiene Sable Helado durante 10 s e inflige 161% del Ataque. Con Sable Helado, los Ataques normales teletransportan tras el objetivo (+15% ATQ y +20 Medidor de Estallido).' },
+          { tipo: 'Ataque especial', nombre: 'Ice Twin Dance', meta: 'CD 13.6 s · 6 golpes · Daño 101% · Coste 97 T·38 M', descripcion: 'Inflige 101% del Ataque. El golpe final aumenta el Medidor de Estallido en 300 mientras Sable Helado está activo.' },
+          { tipo: 'Definitiva', nombre: 'Ice Needle', meta: 'CD 10 s · 7 golpes · Daño 246% · Cargas 3', descripcion: 'Inflige 246% del Ataque. Cada golpe inflige 40% adicional del daño realizado mientras Sable Helado está activo.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Frozen Slash', meta: '1 golpe · Daño 87% · Coste 175 M', descripcion: 'Inflige 87% del Ataque. Aplica Congelar si el objetivo tiene Estallido de Frío activo (duración y daño reflejo pendientes en captura).' },
+          { tipo: 'Pasiva', nombre: 'Frozen Edge', meta: '1 golpe', descripcion: 'Activar el Estallido de Frío del héroe reduce la Resistencia al Frío del enemigo en un 25% durante 30 s y restaura 1 Punto de Relevo.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Lanza (Lance Mastery)',
+        rol: 'Guardián',
+        elemento: 'Ice',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Ice Stab', meta: '5 golpes · Daño 89% · Medidor +38 · Magia +16', descripcion: 'Ataque básico con lanza de Hielo.' },
+          { tipo: 'Habilidad normal', nombre: 'Ice Rock', meta: 'CD 35.4 s · 1 golpe · Daño 148% · Coste 565 T·666 M', descripcion: 'Inflige 148% del Ataque. El golpe final otorga Barreras del 20% de PS máx. por 20 s; si el aliado ya tenía Barrera, +20% daño de Frío aliado por 40 s.' },
+          { tipo: 'Ataque especial', nombre: 'Ice Wave', meta: 'CD 10 s · 1 golpe · Daño 214% · Cargas 3', descripcion: 'Inflige 214% del Ataque. Cada golpe otorga 1 acumulación de Aliento Helado mientras el héroe tenga Barrera.' },
+          { tipo: 'Definitiva', nombre: 'Ice Field', meta: 'CD 10 s · 1 golpe · Daño 214% · Cargas 3', descripcion: 'Inflige 214% del Ataque y Congela por 6 s. Aumenta el daño en un 10% por cada acumulación de Aliento Helado.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Frozen Slicer', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Inflige 72% del Ataque. El golpe final otorga Barreras del 12% de PS máx. y 2 acumulaciones de Aliento Helado por 10 s.' },
+          { tipo: 'Pasiva', nombre: 'Frozen Protection', meta: '1 golpe', descripcion: 'Los aliados obtienen Aliento Helado por 20 s con cada golpe si tienen Barrera (máx. 10; al máximo +20% daño de Frío).' },
+        ],
+      },
+      {
+        arma: 'Maestría de Estoque (Rapier Mastery)',
+        rol: 'Atacante',
+        elemento: 'Ice',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Frost Slash', meta: '7 golpes · Daño 136% · Medidor +21 · Magia +6', descripcion: 'Inflige 136% del Ataque; 19% de probabilidad de reducir la DEF de Frío (valores exactos pendientes en captura). 1.er: 21%, 2.º: 35%, 3.º: 61%.' },
+          { tipo: 'Habilidad normal', nombre: 'Ice Blade Dance', meta: 'CD 22.1 s · 5 golpes · Daño 201% · Coste 206 T·180 M', descripcion: 'Aumenta el daño de Frío en un 20% por 10 s e inflige 201% del Ataque (+50% Prob. Crít. contra objetivos Enfriados o Congelados).' },
+          { tipo: 'Ataque especial', nombre: 'Frostfang Stab', meta: 'CD 17.2 s · 5 golpes · Daño 160% · Coste 135 T·58 M', descripcion: 'Inflige 160% del Ataque (+50% Prob. Crít. vs Enfriados/Congelados; cada golpe reduce el CD de Habilidad normal en 2 s).' },
+          { tipo: 'Definitiva', nombre: 'Glacial Blitz', meta: 'CD 10 s · 5 golpes · Daño 451% · Cargas 3', descripcion: 'Inflige 451% del Ataque (+50% Prob. Crít. vs Enfriados/Congelados; cada golpe reduce el CD de Ataque especial y Habilidad normal en 2 s).' },
+          { tipo: 'Habilidad de relevo', nombre: 'Cold Strike', meta: '2 golpes · Daño 132% · Coste 225 M', descripcion: 'Ataque de relevo con estoque de Hielo.' },
+          { tipo: 'Pasiva', nombre: 'Glacial Barrage', meta: '1 golpe', descripcion: 'Aumenta el Daño Crítico en un 3% por 5 s al atacar a un enemigo Enfriado o Congelado (máx. 25 veces).' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'khala',
+    nombre: 'Khala',
+    imagen: 'Khala.webp',
+    rol: 'Ruptor / Atacante',
+    elemento: 'Tierra / Viento',
+    arma: 'Guanteletes / Nunchakus / Espadas dobles',
+    rareza: 'SSR',
+    stats: { hp: '2,000', atk: '250', def: '200', spd: '500', accuracy: '80', block: '50', crit: '10' },
+    pasivaAventura: { nombre: 'Deft Fingers', descripcion: 'Permite obtener recompensas 3 veces seguidas usando llaves de cubo adicionales si Khala está en el equipo (excluye Frenesí de Corrupción y Frenesí Masivo).' },
+    historia: 'Una ladrona de Ravens que posee la magia "Shaper", capaz de copiar temporalmente cualquier objeto. Jamás copia dinero, convencida de que el honor define a un ladrón.',
+    maestrias: [
+      {
+        arma: 'Maestría de Guanteletes (Gauntlet Mastery)',
+        rol: 'Ruptor',
+        elemento: 'Earth',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Combo Blast', meta: '12 golpes · Daño 107% · Medidor +12 · Magia +4', descripcion: 'Ataque básico con guanteletes de Tierra.' },
+          { tipo: 'Habilidad normal', nombre: 'Hook Blast', meta: 'CD 26 s · 6 golpes · Coste 174 T·138 M', descripcion: 'Inmune a Reacciones; +50% del Daño Crítico como daño de Habilidad normal aliado por 40 s (máx. 60%), 110% ATQ y trompo explosivo del 140% ATQ.' },
+          { tipo: 'Ataque especial', nombre: 'Impact Mine', meta: 'CD 20 s · 4 golpes · Daño 150% · Coste 113 T·44 M', descripcion: '150% ATQ y genera 5 bombas alrededor (cada contacto sube Medidor de Estallido en 1.5% ATQ, máx. 200, y hace 30% ATQ; explotan a los 1.5 s). 1.er: 66%, 2.º: 84%.' },
+          { tipo: 'Definitiva', nombre: 'Blast Top', meta: 'CD 10 s · 1 golpe · Daño 300% · Cargas 2', descripcion: '300% ATQ; cada golpe sube Medidor de Estallido en 2% ATQ (máx. 300) y +50% daño de Habilidad normal de Tierra recibido por 30 s.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Bomb Drop', meta: '1 golpe · Daño 85% · Coste 175 M', descripcion: 'Ataque de relevo con guanteletes.' },
+          { tipo: 'Pasiva', nombre: 'Trickster', meta: '1 golpe', descripcion: 'El Ataque de Tierra aumenta en un 10% del Ataque del héroe por 30 s cuando un aliado activa Estallido de Tierra (máx. 3000).' },
+        ],
+      },
+      {
+        arma: 'Maestría de Nunchakus (Nunchaku Mastery)',
+        rol: 'Ruptor',
+        elemento: 'Wind',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Gale Sweep', meta: '16 golpes · Daño 103% · Medidor +6 · Magia +2', descripcion: 'Ataque básico con nunchakus de Viento.' },
+          { tipo: 'Habilidad normal', nombre: 'Whirlwind', meta: '1 golpe', descripcion: 'Inmune a Reacciones al lanzar; valores de daño y medidor pendientes en captura.' },
+          { tipo: 'Ataque especial', nombre: 'Windmill', meta: 'CD 18 s · 1 golpe · Daño 124% · Coste 103 T·40 M', descripcion: '124% ATQ; cada golpe aplica 1 acumulación de Viento Amargo por 40 s (máx. 50; +10% daño de Estallido de Viento activo por acumulación).' },
+          { tipo: 'Definitiva', nombre: 'Gale Snare', meta: 'CD 10 s · 17 golpes · Daño 290% · Cargas 2', descripcion: '290% ATQ (+0.5% ATQ a Medidor de Estallido por golpe, máx. 100); el golpe final hace +350% ATQ contra Estallido de Viento activo.' },
+          { tipo: 'Habilidad de relevo', nombre: 'Swallow Dive', meta: '2 golpes · Daño 87% · Coste 175 M', descripcion: 'Ataque de relevo con nunchakus.' },
+          { tipo: 'Pasiva', nombre: 'Wind Acrobat', meta: '1 golpe · Daño 15%', descripcion: 'Contra Viento Amargo +15% Prob. Crít. aliada; al activar Estallido de Viento, +50% Daño Crítico de Viento por 30 s y barreras del 250% ATQ por 20 s.' },
+        ],
+      },
+      {
+        arma: 'Maestría de Espadas dobles (Dual Swords Mastery)',
+        rol: 'Atacante',
+        elemento: 'Wind',
+        habilidades: [
+          { tipo: 'Ataque normal', nombre: 'Twin Edge', meta: '19 golpes · Daño 232% · Medidor +4 · Magia +2', descripcion: '232% ATQ; 10 golpes otorgan Shaper - Espadas dobles (+30% daño de Viento en combate). Sin Espejo-Shaper, +15 Magia por golpe. 1.er: 26%, 2.º: 29%, 3.º: 46%, 4.º: 58%, 5.º: 73%.' },
+          { tipo: 'Habilidad normal', nombre: 'Blade Volley', meta: 'CD 19 s · 12 golpes · Daño 164% · Coste 97 T·85 M', descripcion: 'Otorga Shaper - Espadas dobles (164% ATQ); con Espejo-Shaper se convierte en Ataque normal: Shaper - Blade Volley (otorga Shaper - Espada larga, +60% DEF crítica, 184% ATQ).' },
+          { tipo: 'Ataque especial', nombre: 'Mirror Dive', meta: 'CD 13 s · 3 golpes · Daño 115% · Coste 66 T·28 M', descripcion: 'Otorga Shaper - Espadas dobles (115% ATQ); con Espejo-Shaper se convierte en Ataque normal: Shaper - Mirror Dive (otorga Shaper - Hacha, +20% Resistencia Crítica, 137% ATQ).' },
+          { tipo: 'Definitiva', nombre: 'Mirror Arsenal', meta: 'CD 10 s · 1 golpe · Cargas 1', descripcion: 'Zona 20 s que otorga Espejo-Shaper cada 1 s por 10 s; con Espejo-Shaper pasa a Shaper - Mirage Blade (294% ATQ, +1 Espejismo, máx. 5; con los 3 Shaper, +360% ATQ extra).' },
+          { tipo: 'Habilidad de relevo', nombre: 'Hook Slash', meta: '6 golpes · Daño 131% · Coste 225 M', descripcion: 'Ataque de relevo con espadas dobles.' },
+          { tipo: 'Pasiva', nombre: 'Copycat', meta: '1 golpe · Daño 40%', descripcion: '+40% Resistencia Crítica como Prob. Crít. (máx. 30%) y +35% DEF crítica como Daño Crítico (máx. 70%). Con los 3 Shaper reinicia CDs; cada Shaper - Espadas dobles da +10% daño básico y +6 Perforación por 20 s (máx. 10).' },
+        ],
+      },
+    ],
+  },
   { id: 'king', nombre: 'King', imagen: 'King.webp', rol: 'Soporte / Ruptor / Daño (DPS)', elemento: 'Tierra / Luz / Físico', arma: 'Varita / Bastón / Grimorio', rareza: 'SSR', historia: 'El Oso de la Pereza y Rey de las Hadas, protector del Bosque del Rey Hada junto a su inseparable tesoro sagrado.' },
   { id: 'lancelot', nombre: 'Lancelot', imagen: 'Lancelot.webp', rol: 'Daño (DPS) / Soporte / Ruptor', elemento: 'Físico / Tierra / Luz', arma: 'Espada larga / Guanteletes / Bastón', rareza: 'SSR', historia: 'Hijo de Ban y Elaine, un joven prodigio con un talento de combate extraordinario que viaja por Britannia.' },
   { id: 'mannie', nombre: 'Mannie', imagen: 'Mannie.webp', rol: 'Daño (DPS) / Soporte / Ruptor', elemento: 'Hielo / Luz', arma: 'Espada larga / Bastón / Espadas dobles', rareza: 'SSR', historia: 'Sacerdotisa de la tribu Draco y hermana de Drake; tras su sacrificio, jura proteger y guiar a su pueblo.' },
@@ -1004,7 +1424,6 @@ function App() {
           </div>
         </section>
 
-        {/* ENCICLOPEDIA EN 3 COLUMNAS EQUILIBRADAS */}
         <section className="encyclopedia-section" id="personajes">
           <div className="encyclopedia-heading">
             <span>✦ ARCHIVO DE LEYENDAS ✦</span>
@@ -1015,7 +1434,6 @@ function App() {
           </div>
 
           <div className="encyclopedia-triptych">
-            {/* 1. IZQUIERDA: IMAGEN EN GRANDE */}
             <div className="cinematic-stage">
               <div className="cinematic-glow"></div>
 
@@ -1062,7 +1480,6 @@ function App() {
               </div>
             </div>
 
-            {/* 2. CENTRO: FICHA, ESTADÍSTICAS, PASIVA E HISTORIA */}
             <div className="cinematic-details-card">
               <div className="details-header">
                 <span>✦ FICHA DEL PERSONAJE · {personajeActual.rareza}</span>
@@ -1120,7 +1537,6 @@ function App() {
               </div>
             </div>
 
-            {/* 3. DERECHA: MAESTRÍAS Y HABILIDADES */}
             <aside className="masteries-panel">
               <div className="details-header">
                 <span>✦ ARSENAL &amp; HABILIDADES</span>
