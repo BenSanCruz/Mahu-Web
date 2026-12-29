@@ -840,5 +840,3 @@ function App() {
 
 export default App
 ```[cite: 10]
-
-Haz **Commit changes...** y espera el deploy. Si al cargar la página la sección se ve sin diseño, avísame y te doy el bloque exacto para pegar al final de `src/App.css`.
