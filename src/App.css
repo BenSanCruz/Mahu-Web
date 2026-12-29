@@ -253,13 +253,13 @@ img {
   color: #e4d5f9;
 }
 
-/* ENCICLOPEDIA SPLIT EDITORIAL */
+/* ENCICLOPEDIA EN 3 COLUMNAS EQUILIBRADAS */
 .encyclopedia-section {
   position: relative;
-  padding: 85px 7%;
+  padding: 85px 5%;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 20% 35%, #5b2d7a55, transparent 55%),
+    radial-gradient(ellipse at 18% 35%, #5b2d7a55, transparent 55%),
     radial-gradient(ellipse at 85% 65%, #c9a45d1f, transparent 50%),
     linear-gradient(180deg, #100b1b, #1b1029 55%, #100b1b);
   border-top: 1px solid #d8b66b30;
@@ -292,20 +292,19 @@ img {
   margin: 0;
 }
 
-.encyclopedia-split {
-  max-width: 1360px;
+.encyclopedia-triptych {
+  max-width: 1440px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(320px, 0.92fr) minmax(380px, 1.08fr);
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: minmax(290px, 0.92fr) minmax(320px, 0.98fr) minmax(330px, 1.1fr);
+  gap: 20px;
+  align-items: stretch;
 }
 
 .cinematic-stage {
-  position: sticky;
-  top: 24px;
+  position: relative;
   isolation: isolate;
-  min-height: 640px;
+  height: 690px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -330,8 +329,8 @@ img {
 
 .cinematic-glow {
   position: absolute;
-  width: 380px;
-  height: 380px;
+  width: 340px;
+  height: 340px;
   border: 1px solid #d8b66b55;
   border-radius: 50%;
   box-shadow: 0 0 40px #b28a5133, inset 0 0 45px #9c75c933;
@@ -345,15 +344,15 @@ img {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  padding-bottom: 64px;
+  padding-bottom: 68px;
 }
 
 .cinematic-character img {
   position: relative;
   z-index: 1;
   height: 82%;
-  max-height: 540px;
-  max-width: 84%;
+  max-height: 560px;
+  max-width: 88%;
   width: auto;
   object-fit: contain;
   object-position: center bottom;
@@ -374,16 +373,16 @@ img {
 
 .cinematic-counter {
   position: absolute;
-  top: 22px;
-  left: 24px;
+  top: 20px;
+  left: 22px;
   z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   color: #e5c678;
   font-size: 10px;
   letter-spacing: 3px;
-  background: rgba(16, 11, 27, 0.72);
+  background: rgba(16, 11, 27, 0.78);
   padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid rgba(216, 182, 107, 0.35);
@@ -392,12 +391,12 @@ img {
 .cinematic-counter strong {
   color: #fff;
   font-family: 'Playfair Display', serif;
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .cinematic-counter small {
   color: #b6a9c5;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .cinematic-arrow {
@@ -405,13 +404,13 @@ img {
   z-index: 5;
   top: 46%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 60px;
+  width: 40px;
+  height: 56px;
   color: #e5c678;
-  background: rgba(16, 11, 27, 0.82);
+  background: rgba(16, 11, 27, 0.85);
   border: 1px solid #d8b66b88;
   border-radius: 10px;
-  font-size: 36px;
+  font-size: 32px;
   line-height: 1;
   cursor: pointer;
   transition: 0.2s ease;
@@ -423,11 +422,11 @@ img {
 }
 
 .cinematic-prev {
-  left: 18px;
+  left: 14px;
 }
 
 .cinematic-next {
-  right: 18px;
+  right: 14px;
 }
 
 .cinematic-info {
@@ -436,7 +435,7 @@ img {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 72px 20px 26px;
+  padding: 68px 18px 24px;
   text-align: center;
   background: linear-gradient(transparent, #100b1be6 38%, #100b1b);
 }
@@ -444,41 +443,47 @@ img {
 .cinematic-info > span {
   color: #e5c678;
   font-size: 10px;
-  letter-spacing: 3.5px;
+  letter-spacing: 3px;
 }
 
 .cinematic-info h3 {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 3.6vw, 48px);
+  font-size: clamp(28px, 3vw, 42px);
   color: #fff;
 }
 
 .cinematic-decoration {
   position: absolute;
-  top: 24px;
-  right: 24px;
+  top: 22px;
+  right: 22px;
   z-index: 3;
   display: flex;
   gap: 8px;
   color: #e5c678b5;
-  font-size: 16px;
+  font-size: 15px;
   pointer-events: none;
 }
 
-/* FICHA DERECHA */
-.cinematic-details-card {
-  padding: 26px 28px;
+/* CENTRO Y DERECHA: MISMO ALTO EQUILIBRADO */
+.cinematic-details-card,
+.masteries-panel {
+  height: 690px;
+  padding: 22px 24px;
   background: linear-gradient(155deg, rgba(35, 21, 52, 0.96), rgba(18, 12, 31, 0.98));
   border: 1px solid #d8b66b59;
   border-radius: 18px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .details-header {
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid rgba(216, 182, 107, 0.25);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
 }
 
 .details-header span {
@@ -490,26 +495,27 @@ img {
 
 .details-header h3 {
   font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  margin: 6px 0 0;
+  font-size: 28px;
+  margin: 4px 0 0;
   color: #fff3d1;
 }
 
 .details-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
 }
 
 .detail-item {
-  padding: 12px 14px;
+  padding: 10px 12px;
   background: #120b1e;
   border: 1px solid #c9a45d38;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .detail-item small,
@@ -522,25 +528,26 @@ img {
 
 .detail-item strong {
   color: #f5efff;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
 }
 
 .stat-chip {
   background: #120b1e;
   border: 1px solid #c9a45d38;
   border-radius: 9px;
-  padding: 10px 6px;
+  padding: 8px 6px;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .stat-chip small {
@@ -551,15 +558,16 @@ img {
 
 .stat-chip strong {
   color: #f5d88c;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .adventure-box {
   background: rgba(201, 164, 93, 0.09);
   border: 1px solid rgba(216, 182, 107, 0.38);
   border-radius: 12px;
-  padding: 12px 16px;
-  margin-bottom: 16px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
 }
 
 .adventure-box small {
@@ -571,42 +579,47 @@ img {
 }
 
 .adventure-box p {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   color: #e8def5;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .details-lore {
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid #ffffff14;
+  overflow-y: auto;
+  padding-right: 4px;
+  flex: 1;
 }
 
 .details-lore p {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: #d2c5e0;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13.5px;
+  line-height: 1.65;
 }
 
 .masteries-block {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid #ffffff14;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .masteries-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
 }
 
 .mastery-tab {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 9px 13px;
+  padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid #c9a45d44;
   background: #120b1e;
@@ -631,9 +644,9 @@ img {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 440px;
   overflow-y: auto;
   padding-right: 4px;
+  flex: 1;
 }
 
 .skill-card {
@@ -641,6 +654,7 @@ img {
   border: 1px solid #ffffff14;
   border-radius: 10px;
   padding: 12px 14px;
+  flex-shrink: 0;
 }
 
 .skill-head {
@@ -661,7 +675,7 @@ img {
 
 .skill-head h4 {
   margin: 2px 0 0;
-  font-size: 16px;
+  font-size: 15px;
   color: #f5efff;
 }
 
@@ -676,9 +690,15 @@ img {
 
 .skill-card p {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.55;
   color: #c7b8d6;
+}
+
+.empty-masteries {
+  color: #b6a9c5;
+  font-size: 13px;
+  margin: 8px 0 0;
 }
 
 /* TIER LIST */
@@ -1122,15 +1142,16 @@ footer {
   font-size: 12px;
 }
 
-@media (max-width: 980px) {
-  .encyclopedia-split {
+@media (max-width: 1180px) {
+  .encyclopedia-triptych {
     grid-template-columns: 1fr;
   }
 
-  .cinematic-stage {
-    position: relative;
-    top: 0;
-    min-height: 480px;
+  .cinematic-stage,
+  .cinematic-details-card,
+  .masteries-panel {
+    height: auto;
+    min-height: 460px;
   }
 }
 
