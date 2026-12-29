@@ -416,9 +416,9 @@ const personajes = [
 
           { tipo: 'Habilidad normal', nombre: 'Bomba de Semillas', meta: 'CD 18.2 s · 4 golpes · Daño 106% · Coste 559 T·242 M', descripcion: 'Reduce Resistencia Crítica 6% por 40 s (máx. 4).' },
 
-          { tipo: 'Ataque especial', nombre: 'Fruta Destello', meta: '1 golpe', description: '11% ATQ cada 0.8 s y +5% Prob. Crít. aliado.' },
+          { tipo: 'Ataque especial', nombre: 'Fruta Destello', meta: '1 golpe', descripcion: '11% ATQ cada 0.8 s y +5% Prob. Crít. aliado.' },
 
-          { tipo: 'Definitiva', nombre: 'Incensario Excéntrico', meta: 'CD 10 s · 1 golpe · Cargas 3', description: '-20% Resistencia a Viento y aplica Semilla de Viento.' },
+          { tipo: 'Definitiva', nombre: 'Incensario Excéntrico', meta: 'CD 10 s · 1 golpe · Cargas 3', descripcion: '-20% Resistencia a Viento y aplica Semilla de Viento.' },
 
           { tipo: 'Habilidad de relevo', nombre: 'Aquí Viene Daisy', meta: '1 golpe · Daño 59% · Coste 350 M', descripcion: 'Ataque de relevo con varita.' },
 
@@ -3139,6 +3139,342 @@ const personajes = [
           { tipo: 'Habilidad de relevo', nombre: 'Ember Flare', meta: '4 golpes · Daño 64% · Coste 350 M', descripcion: 'Ataque de relevo con nunchakus.' },
 
           { tipo: 'Pasiva', nombre: 'Firebrand', meta: '1 golpe', descripcion: 'Pasiva de maestría de nunchakus.' },
+
+        ],
+
+      },
+
+    ],
+
+  },
+
+  {
+
+    id: 'slader',
+
+    nombre: 'Slader',
+
+    imagen: 'Slader.webp',
+
+    rol: 'Atacante / Soporte / Ruptor',
+
+    elemento: 'Fuego / Físico',
+
+    arma: 'Espadón / Hacha / Nunchakus',
+
+    rareza: 'SR',
+
+    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
+
+    pasivaAventura: {
+
+      nombre: 'Erase Presence',
+
+      descripcion: 'Reinicia el aggro de los enemigos normales y evita que vuelvan a generar aggro mientras se usa Aguante.',
+
+    },
+
+    historia: 'Antiguo capitán de <Roars of Dawn>, una orden de caballeros que sirvió directamente bajo el rey. Guarda lealtad inquebrantable al antiguo rey Bartra y actúa conforme a su voluntad.',
+
+    maestrias: [
+
+      {
+
+        arma: 'Maestría de Espadón (Greatsword Mastery)',
+
+        rol: 'Atacante',
+
+        elemento: 'Fuego',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Giant Sword', meta: '7 golpes · Daño 143% · Medidor +20 · Magia +7', descripcion: 'Ataque básico con espadón de Fuego.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Power Drop', meta: 'CD 12 s · 5 golpes · Daño 278% · Coste 133 T·116 M', descripcion: 'Inflige daño igual al 278% del Ataque. Aumenta el daño infligido a enemigos Aturdidos en un 20%.' },
+
+          { tipo: 'Ataque especial', nombre: 'Finishing Strike', meta: 'CD 7.5 s · 3 golpes · Daño 186% · Coste 152 T·66 M', descripcion: 'Inflige daño igual al 186% del Ataque.' },
+
+          { tipo: 'Definitiva', nombre: 'Power Smite', meta: 'CD 10 s · 2 golpes · Daño 416% · Cargas 3', descripcion: 'Inflige daño igual al 416% del Ataque. Si el enemigo tiene Estallido de Fuego activado, queda Aturdido durante 5 s.' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Strike', meta: '1 golpe · Daño 118% · Coste 225 M', descripcion: 'Ataque de relevo con espadón de Fuego.' },
+
+          { tipo: 'Pasiva', nombre: 'Burning Flame', meta: '1 golpe · Daño 15%', descripcion: 'Atacar a un enemigo con Estallido de Fuego activado aumenta el daño en un 15% y potencia el Ataque especial durante 10 s para infligir daño igual al 242% del Ataque.' },
+
+        ],
+
+      },
+
+      {
+
+        arma: 'Maestría de Hacha (Axe Mastery)',
+
+        rol: 'Soporte',
+
+        elemento: 'Físico',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Axe Swing', meta: '5 golpes · Daño 51% · Medidor +30 · Magia +6', descripcion: 'Ataque básico con hacha de atributo Físico.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Axe Charge', meta: 'CD 12 s · 2 golpes · Daño 121% · Coste 417 T·181 M', descripcion: 'Inflige daño igual al 121% del Ataque y otorga al héroe Sangrado Potenciado durante 20 s (aumenta el daño de Sangrado infligido en un 20%).' },
+
+          { tipo: 'Ataque especial', nombre: 'Charged Strike', meta: '1 golpe · Daño 64%', descripcion: 'Inflige 64% / 110% del Ataque según el nivel de carga y aplica Sangrado durante 20 s. A carga máxima reduce la Resistencia Crítica del enemigo en un 20% por 30 s (Sangrado: daño de Viento del 10%/s, -20% Eficiencia de Curación, -6% adicional al acertar crítico, máx. 10).' },
+
+          { tipo: 'Definitiva', nombre: 'Bloody Arc', meta: 'CD 10 s · 5 golpes · Daño 190% · Cargas 3', descripcion: 'Inflige daño igual al 190% del Ataque. El golpe final es crítico y aplica Herida Profunda durante 15 s si el enemigo está Sangrando (+25% daño recibido).' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Axe Slash', meta: '3 golpes · Daño 63% · Coste 350 M', descripcion: 'Ataque de relevo con hacha.' },
+
+          { tipo: 'Pasiva', nombre: 'Bloodstain', meta: '1 golpe · Daño 30%', descripcion: 'Cuando un héroe aliado ataca a un enemigo Sangrando, su Daño Crítico aumenta en un 30%.' },
+
+        ],
+
+      },
+
+      {
+
+        arma: 'Maestría de Nunchakus (Nunchaku Mastery)',
+
+        rol: 'Ruptor',
+
+        elemento: 'Físico',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Triple Swing', meta: '4 golpes · Daño 102% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con nunchakus de atributo Físico.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Chain Thrust', meta: 'CD 16.2 s · 4 golpes · Daño 171% · Coste 140 T·111 M', descripcion: 'Inflige daño igual al 171% del Ataque. Además aumenta el Medidor de Estallido en 30 cada vez que golpea a un enemigo Aturdido.' },
+
+          { tipo: 'Ataque especial', nombre: 'Chain Stab', meta: 'CD 10.5 s · 1 golpe · Daño 93% · Coste 81 T·31 M', descripcion: 'Inflige daño igual al 93% del Ataque y Aturde durante 5 s.' },
+
+          { tipo: 'Definitiva', nombre: 'Iron Fury', meta: 'CD 10 s · 1 golpe · Daño 252% · Cargas 3', descripcion: 'Aumenta el daño de Habilidad de relevo de todos los héroes aliados en un 40% por 30 s y luego inflige daño igual al 252% del Ataque.' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Blade Wave', meta: '1 golpe · Daño 86% · Coste 175 M', descripcion: 'Inflige daño igual al 86% del Ataque. Aumenta el Medidor de Estallido en 100 al atacar enemigos Aturdidos.' },
+
+          { tipo: 'Pasiva', nombre: 'Roaring Mask', meta: '1 golpe', descripcion: 'Restaura 2 Puntos de Relevo cuando el héroe activa un Estallido.' },
+
+        ],
+
+      },
+
+    ],
+
+  },
+
+  {
+
+    id: 'tioreh',
+
+    nombre: 'Tioreh',
+
+    imagen: 'Tioreh.webp',
+
+    rol: 'Soporte / Guardián',
+
+    elemento: 'Fuego / Tierra',
+
+    arma: 'Grimorio / Varita / Bastón',
+
+    rareza: 'SR',
+
+    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
+
+    pasivaAventura: {
+
+      nombre: 'Vines of the Sacred Tree',
+
+      descripcion: 'Invoca lianas sagradas para moverse rápidamente una distancia determinada.',
+
+    },
+
+    historia: 'La séptima hija de King, el Rey de las Hadas, y Diane, la Reina Gigante. Incapaz de resistir su anhelo y curiosidad por el mundo exterior, dejó el Bosque del Rey Hada para viajar al Reino de Liones. Aunque su audacia puede causar malentendidos, posee un corazón cálido y amable.',
+
+    maestrias: [
+
+      {
+
+        arma: 'Maestría de Grimorio (Grimoire Mastery)',
+
+        rol: 'Soporte',
+
+        elemento: 'Fuego',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Fire Bolt', meta: '10 golpes · Daño 62% · Medidor +57 · Magia +12', descripcion: 'Inflige 62% del Ataque (1.er: 10%, 2.º: 11%, 3.º: 16%, 4.º: 25%). Los Ataques normales potenciados infligen 95% del Ataque (1.er: 14%, 2.º: 15%, 3.º: 24%, 4.º: 42%).' },
+
+          { tipo: 'Habilidad normal', nombre: 'Fire Ejection', meta: 'CD 20.8 s · 10 golpes · Daño 350% · Coste 618 T·268 M', descripcion: 'Inflige 350% del Ataque mientras se mantiene la postura y reduce la Resistencia al Fuego del enemigo un 15% por 40 s. Usarla de nuevo cancela la postura por 86% ATQ. +10% daño cada 5 golpes contra Combustión (máx. 15).' },
+
+          { tipo: 'Ataque especial', nombre: 'Lion Beam', meta: 'CD 15 s · 1 golpe · Coste 381 T·81 M', descripcion: 'Potencia los Ataques normales por 10 s (233% ATQ; 1.er: 34%, 2.º: 37%, 3.º: 61%, 4.º: 101%) y aplica Combustión por 20 s con cada golpe (-20% ATQ).' },
+
+          { tipo: 'Definitiva', nombre: 'Dragon Breath', meta: 'CD 10 s · 2 golpes · Daño 180% · Cargas 2', descripcion: 'Inflige 180% del Ataque. Aumenta el daño infligido a enemigos afectados por Combustión en un 20%.' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Fire Strike', meta: '1 golpe · Daño 65% · Coste 350 M', descripcion: 'Ataque de relevo con grimorio de Fuego.' },
+
+          { tipo: 'Pasiva', nombre: 'Blessing of the Spirits: Dragon', meta: '1 golpe · Daño 8%', descripcion: 'Cuando un héroe aliado ataca a un enemigo con Resistencia al Fuego reducida, su Probabilidad Crítica aumenta en un 8%.' },
+
+        ],
+
+      },
+
+      {
+
+        arma: 'Maestría de Varita (Wand Mastery)',
+
+        rol: 'Guardián',
+
+        elemento: 'Fuego',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Fairy Flame', meta: '5 golpes · Daño 110% · Medidor +33 · Magia +15', descripcion: 'Ataque básico con varita de Fuego.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Healing Fox', meta: 'CD 28 s · 1 golpe · Coste 565 T·666 M', descripcion: 'Restaura los PS de los aliados en rango en un 0.35% de PS máx. + 14% del Ataque cada 0.7 s durante 10 s.' },
+
+          { tipo: 'Ataque especial', nombre: 'Bear Embrace', meta: '1 golpe', descripcion: 'Por cada 1 s que el héroe mantenga la postura, la Defensa de todos los aliados aumenta en un 5% durante 40 s (máx. 3 veces).' },
+
+          { tipo: 'Definitiva', nombre: 'Burning Lion', meta: 'CD 10 s · 1 golpe · Daño 227% · Cargas 2', descripcion: 'Inflige 227% del Ataque y aplica Quemadura por 20 s (máx. 5; daño de Fuego del 3% ATQ/s y -0.15% DEF por activación, máx. 100).' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Fire Mist', meta: '1 golpe · Daño 72% · Coste 650 M', descripcion: 'Ataque de relevo con varita de Fuego.' },
+
+          { tipo: 'Pasiva', nombre: 'Blessing of the Spirits: Fox', meta: '1 golpe · Daño 30%', descripcion: 'Usar la Habilidad de relevo restaura un 15% de PS si los PS restantes son del 30% o menos (CD: 60 s).' },
+
+        ],
+
+      },
+
+      {
+
+        arma: 'Maestría de Bastón (Staff Mastery)',
+
+        rol: 'Soporte',
+
+        elemento: 'Tierra',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Shooting Star', meta: '6 golpes · Daño 74% · Medidor +54 · Magia +12', descripcion: 'Ataque básico con bastón de Tierra.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Summon: Sheep', meta: 'CD 25 s · 1 golpe · Daño 138% · Coste 646 T·279 M', descripcion: 'Inflige 138% del Ataque y crea 5 Lanas alrededor. Aumenta el Medidor de Estallido de los enemigos que pisan Lana en 100 e inflige daño igual al 20% de la Defensa.' },
+
+          { tipo: 'Ataque especial', nombre: 'Celestial Bloom', meta: 'CD 10.2 s · 1 golpe · Coste 290 T·62 M', descripcion: 'Durante 5 s, cada 1 s aumenta el daño de Tierra de los aliados en rango en un 3% durante 40 s (máx. 5 veces).' },
+
+          { tipo: 'Definitiva', nombre: 'Bear Landing', meta: 'CD 10 s · 1 golpe · Daño 161% · Cargas 2', descripcion: 'Inflige 161% del Ataque. Atacar a un enemigo con Estallido de Tierra activado inflige daño adicional igual al 80% de la Defensa.' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Earth Circle', meta: '1 golpe · Daño 62% · Coste 350 M', descripcion: 'Ataque de relevo con bastón de Tierra.' },
+
+          { tipo: 'Pasiva', nombre: 'Blessing of the Spirits: Bear', meta: '1 golpe', descripcion: 'Aumenta la Defensa de todos los héroes aliados en un 25% durante 40 s cuando un aliado activa Estallido de Tierra.' },
+
+        ],
+
+      },
+
+    ],
+
+  },
+
+  {
+
+    id: 'tristan',
+
+    nombre: 'Tristan',
+
+    imagen: 'Tristan.webp',
+
+    rol: 'Ruptor / Atacante',
+
+    elemento: 'Fuego / Viento',
+
+    arma: 'Espadas dobles / Espadón / Espada larga',
+
+    rareza: 'SR',
+
+    stats: { hp: '1,200', atk: '200', def: '160', spd: '500', accuracy: '50', block: '30', crit: '5' },
+
+    pasivaAventura: {
+
+      nombre: 'Control Locus Stone',
+
+      descripcion: 'Controla Piedras Locus, las cuales están cargadas con poder místico.',
+
+    },
+
+    historia: 'El hijo de Meliodas y Elizabeth, y príncipe del Reino de Liones. Admira y toma como ejemplo a <Los Siete Pecados Capitales>. Aunque por naturaleza es educado y cauteloso, afrontará cualquier peligro si significa proteger a quienes le importan.',
+
+    maestrias: [
+
+      {
+
+        arma: 'Maestría de Espadas dobles (Dual Swords Mastery)',
+
+        rol: 'Ruptor',
+
+        elemento: 'Fuego',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Dual Flame Slash', meta: '9 golpes · Daño 111% · Medidor +10 · Magia +3', descripcion: 'Ataque básico con espadas dobles de Fuego.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Vertical Slice', meta: 'CD 16.2 s · 3 golpes · Daño 200% · Coste 140 T·111 M', descripcion: 'Inflige 200% del Ataque. Además aumenta el Medidor de Estallido en 200 si la Resistencia al Fuego del enemigo está reducida.' },
+
+          { tipo: 'Ataque especial', nombre: 'Dual Inferno Slash', meta: 'CD 7.8 s · 1 golpe · Daño 91% · Coste 67 T·26 M', descripcion: 'Inflige 91% del Ataque y reduce la Resistencia al Fuego del enemigo en un 10% durante 30 s.' },
+
+          { tipo: 'Definitiva', nombre: 'Rain of Fire', meta: 'CD 10 s · 2 golpes · Daño 241% · Cargas 2', descripcion: 'Aumenta la Eficiencia de Estallido de Fuego del héroe en un 30% por 20 s y luego inflige daño igual al 241% del Ataque.' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Burning Blow', meta: '2 golpes · Daño 87% · Coste 175 M', descripcion: 'Ataque de relevo con espadas dobles de Fuego.' },
+
+          { tipo: 'Pasiva', nombre: 'Vigorous Spirit', meta: '1 golpe', descripcion: 'Aumenta el daño de Fuego de todos los aliados en un 5% por 30 s cuando un aliado activa Estallido de Fuego (máx. 5 veces).' },
+
+        ],
+
+      },
+
+      {
+
+        arma: 'Maestría de Espadón (Greatsword Mastery)',
+
+        rol: 'Atacante',
+
+        elemento: 'Fuego',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Flame Sword', meta: '5 golpes · Daño 162% · Medidor +22 · Magia +7', descripcion: 'Ataque básico con espadón de Fuego.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Punisher', meta: 'CD 12 s · 1 golpe · Daño 275% · Coste 133 T·116 M', descripcion: 'Inflige 275% del Ataque y luego elimina Ascua (Ember) de sí mismo.' },
+
+          { tipo: 'Ataque especial', nombre: 'Infinite Fire Slash', meta: '1 golpe · Daño 8%', descripcion: 'Inflige 8% del Ataque a enemigos cercanos mientras se mantiene la postura y 81% con el golpe final. 50% de probabilidad de obtener 1 acumulación de Ascua por 10 s con cada golpe (máx. 10; Ascua: +2% daño de Habilidad normal y +3% daño de Definitiva).' },
+
+          { tipo: 'Definitiva', nombre: 'Severing Cut', meta: 'CD 10 s · 5 golpes · Daño 405% · Cargas 3', descripcion: 'Inflige 405% / 435% / 467% del Ataque según el nivel de carga y luego elimina Ascua de sí mismo.' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Surprise Attack', meta: '1 golpe · Daño 137% · Coste 225 M', descripcion: 'Ataque de relevo con espadón de Fuego.' },
+
+          { tipo: 'Pasiva', nombre: 'Sense of Justice', meta: '1 golpe', descripcion: 'Cada vez que el Ataque especial golpea, la Probabilidad Crítica del héroe aumenta en un 1% durante 10 s (máx. 20 veces).' },
+
+        ],
+
+      },
+
+      {
+
+        arma: 'Maestría de Espada larga (Longsword Mastery)',
+
+        rol: 'Ruptor',
+
+        elemento: 'Viento',
+
+        habilidades: [
+
+          { tipo: 'Ataque normal', nombre: 'Wind Sword', meta: '5 golpes · Daño 106% · Medidor +21 · Magia +7', descripcion: 'Ataque básico con espada larga de Viento.' },
+
+          { tipo: 'Habilidad normal', nombre: 'Wind Thrust', meta: 'CD 17.9 s · 2 golpes · Daño 173% · Coste 151 T·119 M', descripcion: 'Inflige 173% del Ataque. Además aumenta el Medidor de Estallido en 200 si el enemigo está Sangrando.' },
+
+          { tipo: 'Ataque especial', nombre: 'Storm Sword', meta: 'CD 9.3 s · 1 golpe · Daño 103% · Coste 75 T·29 M', descripcion: 'Inflige 103% del Ataque y aplica Sangrado durante 20 s (daño de Viento del 10%/s, -20% Eficiencia de Curación, -6% adicional al acertar crítico, máx. 10).' },
+
+          { tipo: 'Definitiva', nombre: 'Blade Storm', meta: 'CD 10 s · 9 golpes · Daño 263% · Cargas 2', descripcion: 'Aumenta la Eficiencia de Estallido de Viento del héroe en un 30% por 20 s y luego inflige daño igual al 263% del Ataque.' },
+
+          { tipo: 'Habilidad de relevo', nombre: 'Wind Strike', meta: '1 golpe · Daño 88% · Coste 175 M', descripcion: 'Ataque de relevo con espada larga de Viento.' },
+
+          { tipo: 'Pasiva', nombre: 'Heightened Spirit', meta: '1 golpe', descripcion: 'Cuando el héroe activa Estallido de Viento, el daño de Viento de todos los aliados aumenta en un 15% por 30 s.' },
 
         ],
 
