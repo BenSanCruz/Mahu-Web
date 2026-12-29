@@ -445,4 +445,100 @@ export default function App() {
       <header style={{ position: "sticky", top: 0, zIndex: 20, background: "#10131b", borderBottom: "1px solid rgba(245,158,11,0.25)", padding: "14px 16px" }}>
         <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
           <div>
-            <div style={{ fontSize: 11, letterSpacing: "0
+            <div style={{ fontSize: 11, letterSpacing: "0.2em", color: "#fbbf24", textTransform: "uppercase" }}>Seven Deadly Sins: Origin</div>
+            <h1 style={{ margin: "2px 0 0", fontSize: 22, color: "#fef3c7" }}>MAHU — Compendio de Personajes</h1>
+          </div>
+          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" style={{ color: "#fde68a", textDecoration: "none", border: "1px solid rgba(251,191,36,0.45)", background: "rgba(245,158,11,0.12)", padding: "8px 14px", borderRadius: 10, fontSize: 14, fontWeight: 600 }}>
+            YouTube @Mahu-
+          </a>
+        </div>
+      </header>
+
+      <main style={{ maxWidth: 1280, margin: "0 auto", padding: "20px 16px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20, alignItems: "start" }}>
+        <aside style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={boxStyle}>
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nombre, elemento o arma..." style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", borderRadius: 10, border: "1px solid #334155", background: "#0b0d12", color: "#f8fafc", marginBottom: 10 }} />
+            <div style={{ display: "flex", gap: 8 }}>
+              {["ALL", "SSR", "SR"].map((r) => (
+                <button key={r} onClick={() => setRarityFilter(r)} style={{ flex: 1, padding: "8px", borderRadius: 10, border: "1px solid #334155", cursor: "pointer", fontWeight: 700, fontSize: 12, background: rarityFilter === r ? "#fbbf24" : "#1e293b", color: rarityFilter === r ? "#090d16" : "#e2e8f0" }}>
+                  {r === "ALL" ? "Todos" : r}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+            {filteredCharacters.map((c) => {
+              const active = c.id === char.id;
+              return (
+                <button key={c.id} onClick={() => { setSelectedId(c.id); setActiveMasteryIndex(0); }} style={{ padding: 0, overflow: "hidden", borderRadius: 14, border: active ? "2px solid #fbbf24" : "1px solid #1e293b", background: "#121622", color: "#f1f5f9", textAlign: "left", cursor: "pointer" }}>
+                  <img src={c.image} alt={c.name} style={cardImgStyle} />
+                  <div style={{ padding: "8px 10px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, fontSize: 14 }}>
+                      <span>{c.name}</span>
+                      <span style={{ fontSize: 10, color: "#fde68a" }}>{c.rarity}</span>
+                    </div>
+                    <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>{c.elements.join(" · ")}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        <section style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ ...boxStyle, padding: 0, overflow: "hidden", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+            <img src={char.image} alt={char.name} style={{ width: "100%", height: "100%", maxHeight: 360, objectFit: "cover", objectPosition: "top", display: "block", background: "#090b10" }} />
+            <div style={{ padding: 20 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+                <span style={{ background: "#fbbf24", color: "#090d16", fontWeight: 700, fontSize: 11, padding: "3px 9px", borderRadius: 999 }}>{char.rarity}</span>
+                <span style={{ border: "1px solid #334155", fontSize: 11, padding: "3px 9px", borderRadius: 999 }}>{char.role}</span>
+                {char.elements.map((el) => <span key={el} style={{ border: "1px solid #334155", fontSize: 11, padding: "3px 9px", borderRadius: 999 }}>{el}</span>)}
+              </div>
+              <h2 style={{ margin: "0 0 8px", fontSize: 28, color: "#fef3c7" }}>{char.name}</h2>
+              <p style={{ margin: "0 0 14px", fontSize: 14, lineHeight: 1.5, color: "#cbd5e1" }}>{char.story}</p>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(64px, 1fr))", gap: 6, marginBottom: 14 }}>
+                {[["PS", char.stats.hp], ["ATQ", char.stats.atk], ["DEF", char.stats.def], ["VEL", char.stats.spd], ["PREC", char.stats.accuracy], ["BLOQ", char.stats.block], ["CRÍT %", char.stats.crit]].map(([k, v]) => (
+                  <div key={k} style={{ background: "#0b0d12", border: "1px solid #1e293b", borderRadius: 10, padding: "6px 4px", textAlign: "center" }}>
+                    <div style={{ fontSize: 10, color: "#94a3b8" }}>{k}</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#fde68a" }}>{v}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.28)", borderRadius: 12, padding: 12 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "#fbbf24", textTransform: "uppercase" }}>Pasiva de aventura · {char.adventurePassive.name}</div>
+                <p style={{ margin: "4px 0 0", fontSize: 13 }}>{char.adventurePassive.description}</p>
+              </div>
+            </div>
+          </div>
+
+          <div style={boxStyle}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+              {char.masteries.map((m, i) => (
+                <button key={m.weapon} onClick={() => setActiveMasteryIndex(i)} style={{ padding: "8px 12px", borderRadius: 12, border: i === activeMasteryIndex ? "1px solid #fbbf24" : "1px solid #334155", background: i === activeMasteryIndex ? "rgba(251,191,36,0.14)" : "#0b0d12", color: "#f8fafc", cursor: "pointer", textAlign: "left" }}>
+                  <div style={{ fontSize: 13, fontWeight: 600 }}>{m.weapon}</div>
+                  <div style={{ fontSize: 11, color: "#94a3b8" }}>{m.role} · {m.element}</div>
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {mastery.skills.map((s) => (
+                <div key={`${mastery.weapon}-${s.type}-${s.name}`} style={{ background: "#0b0d12", border: "1px solid #1e293b", borderRadius: 12, padding: 12 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 8 }}>
+                    <div>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "#fbbf24", textTransform: "uppercase" }}>{s.type}</div>
+                      <h3 style={{ margin: "2px 0 0", fontSize: 16 }}>{s.name}</h3>
+                    </div>
+                    {s.meta && <span style={{ fontSize: 11, color: "#cbd5e1", background: "#121622", border: "1px solid #334155", borderRadius: 8, padding: "4px 8px" }}>{s.meta}</span>}
+                  </div>
+                  <p style={{ margin: "6px 0 0", fontSize: 13, lineHeight: 1.5, color: "#cbd5e1" }}>{s.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
