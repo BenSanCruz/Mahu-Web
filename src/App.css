@@ -253,13 +253,14 @@ img {
   color: #e4d5f9;
 }
 
-/* ENCICLOPEDIA CINEMATOGRÁFICA */
+/* ENCICLOPEDIA SPLIT EDITORIAL */
 .encyclopedia-section {
   position: relative;
   padding: 85px 7%;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 40%, #55316d55, transparent 55%),
+    radial-gradient(ellipse at 20% 35%, #5b2d7a55, transparent 55%),
+    radial-gradient(ellipse at 85% 65%, #c9a45d1f, transparent 50%),
     linear-gradient(180deg, #100b1b, #1b1029 55%, #100b1b);
   border-top: 1px solid #d8b66b30;
   border-bottom: 1px solid #d8b66b30;
@@ -269,7 +270,7 @@ img {
   position: relative;
   z-index: 2;
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 36px;
 }
 
 .encyclopedia-heading > span {
@@ -282,40 +283,58 @@ img {
 .encyclopedia-heading h2 {
   font-family: 'Playfair Display', serif;
   font-size: clamp(30px, 4vw, 46px);
-  margin: 15px 0;
+  margin: 12px 0 8px;
 }
 
 .encyclopedia-heading p {
   color: #b6a9c5;
   font-size: 14px;
+  margin: 0;
+}
+
+.encyclopedia-split {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.92fr) minmax(380px, 1.08fr);
+  gap: 24px;
+  align-items: start;
 }
 
 .cinematic-stage {
-  position: relative;
+  position: sticky;
+  top: 24px;
   isolation: isolate;
-  max-width: 1150px;
-  min-height: 570px;
-  margin: 0 auto;
+  min-height: 640px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #d8b66b66;
-  border-radius: 16px;
+  border: 1px solid #d8b66b77;
+  border-radius: 18px;
   background:
-    radial-gradient(ellipse at 50% 55%, #8753ad55, transparent 45%),
-    radial-gradient(ellipse at 50% 100%, #bd955622, transparent 60%),
-    linear-gradient(145deg, #291938, #100b1b 65%, #24152f);
-  box-shadow: 0 20px 80px #00000070, inset 0 0 100px #00000055;
+    radial-gradient(ellipse at 50% 45%, #9d5ed155, transparent 52%),
+    radial-gradient(ellipse at 50% 100%, #e5c67828, transparent 62%),
+    linear-gradient(160deg, #2b183d, #120b1f 62%, #1d102a);
+  box-shadow: 0 24px 80px #00000080, inset 0 0 90px #00000060;
+}
+
+.cinematic-stage::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(229, 198, 120, 0.22);
+  border-radius: 12px;
+  pointer-events: none;
 }
 
 .cinematic-glow {
   position: absolute;
-  width: 440px;
-  height: 440px;
+  width: 380px;
+  height: 380px;
   border: 1px solid #d8b66b55;
   border-radius: 50%;
-  box-shadow: 0 0 35px #b28a5133, inset 0 0 45px #9c75c933;
+  box-shadow: 0 0 40px #b28a5133, inset 0 0 45px #9c75c933;
   pointer-events: none;
 }
 
@@ -326,57 +345,76 @@ img {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  padding-bottom: 64px;
 }
 
 .cinematic-character img {
   position: relative;
   z-index: 1;
-  height: 86%;
-  max-height: 500px;
-  max-width: 65%;
+  height: 82%;
+  max-height: 540px;
+  max-width: 84%;
   width: auto;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 15px 35px #000000aa);
+  filter: drop-shadow(0 18px 36px #000000cc);
+  animation: cinematic-appear 0.4s ease both;
+}
+
+@keyframes cinematic-appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .cinematic-counter {
   position: absolute;
-  top: 25px;
-  left: 30px;
-  z-index: 3;
+  top: 22px;
+  left: 24px;
+  z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  color: #c9a45d;
+  gap: 4px;
+  color: #e5c678;
   font-size: 10px;
   letter-spacing: 3px;
+  background: rgba(16, 11, 27, 0.72);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(216, 182, 107, 0.35);
 }
 
 .cinematic-counter strong {
   color: #fff;
   font-family: 'Playfair Display', serif;
-  font-size: 23px;
+  font-size: 22px;
 }
 
 .cinematic-counter small {
-  color: #a995bc;
+  color: #b6a9c5;
   font-size: 13px;
 }
 
 .cinematic-arrow {
   position: absolute;
   z-index: 5;
-  top: 45%;
-  width: 48px;
-  height: 65px;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 60px;
   color: #e5c678;
-  background: #100b1bcc;
+  background: rgba(16, 11, 27, 0.82);
   border: 1px solid #d8b66b88;
-  border-radius: 8px;
-  font-size: 42px;
+  border-radius: 10px;
+  font-size: 36px;
   line-height: 1;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .cinematic-arrow:hover {
@@ -385,11 +423,11 @@ img {
 }
 
 .cinematic-prev {
-  left: 25px;
+  left: 18px;
 }
 
 .cinematic-next {
-  right: 25px;
+  right: 18px;
 }
 
 .cinematic-info {
@@ -398,69 +436,80 @@ img {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 85px 20px 30px;
+  padding: 72px 20px 26px;
   text-align: center;
-  background: linear-gradient(transparent, #100b1bdb 35%, #100b1b);
+  background: linear-gradient(transparent, #100b1be6 38%, #100b1b);
 }
 
 .cinematic-info > span {
-  color: #d8b66b;
+  color: #e5c678;
   font-size: 10px;
-  letter-spacing: 4px;
+  letter-spacing: 3.5px;
 }
 
 .cinematic-info h3 {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-family: 'Playfair Display', serif;
-  font-size: clamp(35px, 5vw, 55px);
+  font-size: clamp(32px, 3.6vw, 48px);
   color: #fff;
 }
 
 .cinematic-decoration {
   position: absolute;
-  top: 28%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 75%;
+  top: 24px;
+  right: 24px;
+  z-index: 3;
   display: flex;
-  justify-content: space-between;
-  color: #e5c67888;
-  font-size: 22px;
+  gap: 8px;
+  color: #e5c678b5;
+  font-size: 16px;
   pointer-events: none;
 }
 
-/* FICHA DEL PERSONAJE */
+/* FICHA DERECHA */
 .cinematic-details-card {
-  max-width: 1150px;
-  margin: 22px auto 0;
-  padding: 26px 30px;
-  background: linear-gradient(145deg, #211530, #140d21);
-  border: 1px solid #d8b66b4d;
-  border-radius: 14px;
+  padding: 26px 28px;
+  background: linear-gradient(155deg, rgba(35, 21, 52, 0.96), rgba(18, 12, 31, 0.98));
+  border: 1px solid #d8b66b59;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.details-header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(216, 182, 107, 0.25);
+  margin-bottom: 16px;
 }
 
 .details-header span {
-  color: #d8b66b;
+  color: #e5c678;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
+.details-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin: 6px 0 0;
+  color: #fff3d1;
+}
+
 .details-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin: 16px 0 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .detail-item {
-  padding: 14px 16px;
+  padding: 12px 14px;
   background: #120b1e;
-  border: 1px solid #c9a45d35;
-  border-radius: 8px;
+  border: 1px solid #c9a45d38;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .detail-item small,
@@ -478,15 +527,15 @@ img {
 
 .stats-strip {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 16px;
 }
 
 .stat-chip {
   background: #120b1e;
-  border: 1px solid #c9a45d35;
-  border-radius: 8px;
+  border: 1px solid #c9a45d38;
+  border-radius: 9px;
   padding: 10px 6px;
   text-align: center;
   display: flex;
@@ -506,11 +555,11 @@ img {
 }
 
 .adventure-box {
-  background: rgba(201, 164, 93, 0.08);
-  border: 1px solid rgba(216, 182, 107, 0.35);
-  border-radius: 10px;
+  background: rgba(201, 164, 93, 0.09);
+  border: 1px solid rgba(216, 182, 107, 0.38);
+  border-radius: 12px;
   padding: 12px 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .adventure-box small {
@@ -525,17 +574,17 @@ img {
   margin: 6px 0 0;
   color: #e8def5;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .details-lore {
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid #ffffff14;
 }
 
 .details-lore p {
-  margin: 10px 0 0;
-  color: #c7b8d6;
+  margin: 8px 0 0;
+  color: #d2c5e0;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -549,7 +598,7 @@ img {
 .masteries-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
@@ -557,18 +606,19 @@ img {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px 14px;
+  padding: 9px 13px;
   border-radius: 10px;
   border: 1px solid #c9a45d44;
   background: #120b1e;
   color: #e8def5;
   cursor: pointer;
   text-align: left;
+  transition: 0.18s ease;
 }
 
 .mastery-tab.is-active {
   border-color: #e5c678;
-  background: rgba(216, 182, 107, 0.16);
+  background: rgba(216, 182, 107, 0.18);
   color: #fff3cc;
 }
 
@@ -581,6 +631,9 @@ img {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .skill-card {
@@ -1067,6 +1120,18 @@ footer {
   gap: 15px;
   color: #9e8cac;
   font-size: 12px;
+}
+
+@media (max-width: 980px) {
+  .encyclopedia-split {
+    grid-template-columns: 1fr;
+  }
+
+  .cinematic-stage {
+    position: relative;
+    top: 0;
+    min-height: 480px;
+  }
 }
 
 @media (max-width: 900px) {
