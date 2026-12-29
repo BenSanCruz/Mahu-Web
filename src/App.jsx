@@ -4,7 +4,7 @@ import './App.css'
 
 const YOUTUBE_URL = 'https://www.youtube.com/@Mahu-'
 
-
+import { personajes } from './data/personajes'
 
 const niveles = [
   { id: 'S', nombre: 'NIVEL S', color: '#C9A45D' },
