@@ -47,8 +47,11 @@ function App() {
   }, [notasBuilds])
   
   function seleccionarPersonaje(indice) {
-    setPersonajeActivo((indice + personajes.length) % personajes.length)
+    const normalizado = (indice + personajes.length) % personajes.length
+    setPersonajeActivo(normalizado)
     setMaestriaActiva(0)
+    setBuildPersonajeId(personajes[normalizado].id)
+    setBuildMaestriaIdx(0)
   }
 
   function personajeAnterior() {
