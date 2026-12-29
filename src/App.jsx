@@ -418,156 +418,35 @@ const personajes = [
       },
     ],
   },
-  {
-    id: 'elaine',
-    nombre: 'Elaine',
-    imagen: 'Elaine.webp',
-    rol: 'Daño (DPS) / Ruptor',
-    elemento: 'Viento / Tierra',
-    arma: 'Varita / Grimorio',
-    rareza: 'SSR',
-    historia: 'Hermana menor del Rey Hada King y guardiana de la Fuente de la Juventud, ligada profundamente a la vida de Ban.',
-  },
-  {
-    id: 'elizabeth',
-    nombre: 'Elizabeth',
-    imagen: 'Elizabeth.webp',
-    rol: 'Ruptor / Soporte',
-    elemento: 'Tierra / Luz / Viento',
-    arma: 'Varita / Grimorio / Bastón',
-    rareza: 'SSR',
-    historia: 'Princesa de Liones y reencarnación de una antigua diosa, atrapada en una maldición eterna junto a su amado Meliodas.',
-  },
-  {
-    id: 'escanor',
-    nombre: 'Escanor',
-    imagen: 'Escanor.webp',
-    rol: 'Daño (DPS) / Soporte',
-    elemento: 'Fuego',
-    arma: 'Hacha / Escudo',
-    rareza: 'SSR',
-    historia: 'El León del Orgullo, cuyo poder se dispara bajo la luz del sol hasta convertirse en el guerrero más imponente.',
-  },
-  {
-    id: 'estia',
-    nombre: 'Estia',
-    imagen: 'Estia.webp',
-    rol: 'Soporte / Ruptor',
-    elemento: 'Luz / Hielo',
-    arma: 'Varita / Grimorio / Estoque',
-    rareza: 'SSR',
-    historia: 'Heroína de Seven Deadly Sins: Origin dedicada a sostener al equipo mediante magia de luz, hielo y ruptura elemental.',
-  },
-  {
-    id: 'gowther',
-    nombre: 'Gowther',
-    imagen: 'Gowther.webp',
-    rol: 'Soporte / Ruptor',
-    elemento: 'Físico / Trueno',
-    arma: 'Grimorio / Varita',
-    rareza: 'SSR',
-    historia: 'La Cabra de la Lujuria, un muñeco mágico capaz de alterar los recuerdos y la mente en su búsqueda por comprender las emociones.',
-  },
-  {
-    id: 'guila',
-    nombre: 'Guila',
-    imagen: 'Guila.webp',
-    rol: 'Ruptor / Daño (DPS) / Soporte',
-    elemento: 'Fuego',
-    arma: 'Lanza / Estoque / Escudo',
-    rareza: 'SSR',
-    historia: 'Caballero Sacro de Liones especializada en ataques explosivos de fuego, dispuesta a todo por proteger a su hermano menor.',
-  },
-  {
-    id: 'jericho',
-    nombre: 'Jericho',
-    imagen: 'Jericho.webp',
-    rol: 'Ruptor / Daño (DPS) / Soporte',
-    elemento: 'Hielo',
-    arma: 'Espadas dobles / Estoque / Lanza',
-    rareza: 'SSR',
-    historia: 'Aprendiz de Caballero Sacro que domina técnicas de hielo y combate veloz para demostrar su valía.',
-  },
-  {
-    id: 'khala',
-    nombre: 'Khala',
-    imagen: 'Khala.webp',
-    rol: 'Soporte / Ruptor',
-    elemento: 'Tierra / Viento',
-    arma: 'Guanteletes / Espadas dobles',
-    rareza: 'SSR',
-    historia: 'Personaje de Seven Deadly Sins: Origin enfocado en apoyar al grupo combinando agilidad de viento y fuerza de tierra.',
-  },
-  {
-    id: 'king',
-    nombre: 'King',
-    imagen: 'King.webp',
-    rol: 'Soporte / Ruptor / Daño (DPS)',
-    elemento: 'Tierra / Luz / Físico',
-    arma: 'Varita / Bastón / Grimorio',
-    rareza: 'SSR',
-    historia: 'El Oso de la Pereza y Rey de las Hadas, protector del Bosque del Rey Hada junto a su inseparable tesoro sagrado.',
-  },
-  {
-    id: 'lancelot',
-    nombre: 'Lancelot',
-    imagen: 'Lancelot.webp',
-    rol: 'Daño (DPS) / Soporte / Ruptor',
-    elemento: 'Físico / Tierra / Luz',
-    arma: 'Espada larga / Guanteletes / Bastón',
-    rareza: 'SSR',
-    historia: 'Hijo de Ban y Elaine, un joven prodigio con un talento de combate extraordinario que viaja por Britannia.',
-  },
-  {
-    id: 'mannie',
-    nombre: 'Mannie',
-    imagen: 'Mannie.webp',
-    rol: 'Daño (DPS) / Soporte / Ruptor',
-    elemento: 'Hielo / Luz',
-    arma: 'Espada larga / Bastón / Espadas dobles',
-    rareza: 'SSR',
-    historia: 'Sacerdotisa de la tribu Draco y hermana de Drake; tras su sacrificio, jura proteger y guiar a su pueblo.',
-  },
-  {
-    id: 'melascula',
-    nombre: 'Melascula',
-    imagen: 'Melascula.webp',
-    rol: 'Daño (DPS) / Soporte',
-    elemento: 'Fuego / Oscuridad',
-    arma: 'Lanza / Estoque / Espada y escudo',
-    rareza: 'SSR',
-    historia: 'Integrante de los Diez Mandamientos asociada al mandamiento de la Fe, conocida por su magia oscura y su vínculo con las almas.',
-  },
-  {
-    id: 'meliodas',
-    nombre: 'Meliodas',
-    imagen: 'Meliodas.webp',
-    rol: 'Daño (DPS) / Ruptor',
-    elemento: 'Oscuridad',
-    arma: 'Espada larga / Hacha / Espadas dobles',
-    rareza: 'SSR',
-    historia: 'Príncipe de los demonios e hijo del Rey Demonio, quien busca liberar de una maldición a su amada Elizabeth.',
-  },
-  {
-    id: 'merlin',
-    nombre: 'Merlin',
-    imagen: 'Merlin.webp',
-    rol: 'Daño (DPS) / Ruptor',
-    elemento: 'Hielo / Trueno / Fuego',
-    arma: 'Grimorio / Varita / Bastón',
-    rareza: 'SSR',
-    historia: 'El Jabalí de la Gula, la maga más grande de Britannia, famosa por su dominio arcano y su insaciable sed de conocimiento.',
-  },
-  {
-    id: 'seranox',
-    nombre: 'Seranox',
-    imagen: 'Seranox.webp',
-    rol: 'Soporte / Ruptor',
-    elemento: 'Fuego / Hielo',
-    arma: 'Grimorio / Nunchakus / Estoque',
-    rareza: 'SSR',
-    historia: 'Especialista original de Seven Deadly Sins: Origin que potencia equipos de fuego y controla el flujo de los estallidos.',
-  },
+  { id: 'elaine', nombre: 'Elaine', imagen: 'Elaine.webp', rol: 'Daño (DPS) / Ruptor', elemento: 'Viento / Tierra', arma: 'Varita / Grimorio', rareza: 'SSR', historia: 'Hermana menor del Rey Hada King y guardiana de la Fuente de la Juventud, ligada profundamente a la vida de Ban.' },
+  { id: 'elizabeth', nombre: 'Elizabeth', imagen: 'Elizabeth.webp', rol: 'Ruptor / Soporte', elemento: 'Tierra / Luz / Viento', arma: 'Varita / Grimorio / Bastón', rareza: 'SSR', historia: 'Princesa de Liones y reencarnación de una antigua diosa, atrapada en una maldición eterna junto a su amado Meliodas.' },
+  { id: 'escanor', nombre: 'Escanor', imagen: 'Escanor.webp', rol: 'Daño (DPS) / Soporte', elemento: 'Fuego', arma: 'Hacha / Escudo', rareza: 'SSR', historia: 'El León del Orgullo, cuyo poder se dispara bajo la luz del sol hasta convertirse en el guerrero más imponente.' },
+  { id: 'estia', nombre: 'Estia', imagen: 'Estia.webp', rol: 'Soporte / Ruptor', elemento: 'Luz / Hielo', arma: 'Varita / Grimorio / Estoque', rareza: 'SSR', historia: 'Heroína de Seven Deadly Sins: Origin dedicada a sostener al equipo mediante magia de luz, hielo y ruptura elemental.' },
+  { id: 'gowther', nombre: 'Gowther', imagen: 'Gowther.webp', rol: 'Soporte / Ruptor', elemento: 'Físico / Trueno', arma: 'Grimorio / Varita', rareza: 'SSR', historia: 'La Cabra de la Lujuria, un muñeco mágico capaz de alterar los recuerdos y la mente en su búsqueda por comprender las emociones.' },
+  { id: 'guila', nombre: 'Guila', imagen: 'Guila.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Fuego', arma: 'Lanza / Estoque / Escudo', rareza: 'SSR', historia: 'Caballero Sacro de Liones especializada en ataques explosivos de fuego, dispuesta a todo por proteger a su hermano menor.' },
+  { id: 'jericho', nombre: 'Jericho', imagen: 'Jericho.webp', rol: 'Ruptor / Daño (DPS) / Soporte', elemento: 'Hielo', arma: 'Espadas dobles / Estoque / Lanza', rareza: 'SSR', historia: 'Aprendiz de Caballero Sacro que domina técnicas de hielo y combate veloz para demostrar su valía.' },
+  { id: 'khala', nombre: 'Khala', imagen: 'Khala.webp', rol: 'Soporte / Ruptor', elemento: 'Tierra / Viento', arma: 'Guanteletes / Espadas dobles', rareza: 'SSR', historia: 'Personaje de Seven Deadly Sins: Origin enfocado en apoyar al grupo combinando agilidad de viento y fuerza de tierra.' },
+  { id: 'king', nombre: 'King', imagen: 'King.webp', rol: 'Soporte / Ruptor / Daño (DPS)', elemento: 'Tierra / Luz / Físico', arma: 'Varita / Bastón / Grimorio', rareza: 'SSR', historia: 'El Oso de la Pereza y Rey de las Hadas, protector del Bosque del Rey Hada junto a su inseparable tesoro sagrado.' },
+  { id: 'lancelot', nombre: 'Lancelot', imagen: 'Lancelot.webp', rol: 'Daño (DPS) / Soporte / Ruptor', elemento: 'Físico / Tierra / Luz', arma: 'Espada larga / Guanteletes / Bastón', rareza: 'SSR', historia: 'Hijo de Ban y Elaine, un joven prodigio con un talento de combate extraordinario que viaja por Britannia.' },
+  { id: 'mannie', nombre: 'Mannie', imagen: 'Mannie.webp', rol: 'Daño (DPS) / Soporte / Ruptor', elemento: 'Hielo / Luz', arma: 'Espada larga / Bastón / Espadas dobles', rareza: 'SSR', historia: 'Sacerdotisa de la tribu Draco y hermana de Drake; tras su sacrificio, jura proteger y guiar a su pueblo.' },
+  { id: 'melascula', nombre: 'Melascula', imagen: 'Melascula.webp', rol: 'Daño (DPS) / Soporte', elemento: 'Fuego / Oscuridad', arma: 'Lanza / Estoque / Espada y escudo', rareza: 'SSR', historia: 'Integrante de los Diez Mandamientos asociada al mandamiento de la Fe, conocida por su magia oscura y su vínculo con las almas.' },
+  { id: 'meliodas', nombre: 'Meliodas', imagen: 'Meliodas.webp', rol: 'Daño (DPS) / Ruptor', elemento: 'Oscuridad', arma: 'Espada larga / Hacha / Espadas dobles', rareza: 'SSR', historia: 'Príncipe de los demonios e hijo del Rey Demonio, quien busca liberar de una maldición a su amada Elizabeth.' },
+  { id: 'merlin', nombre: 'Merlin', imagen: 'Merlin.webp', rol: 'Daño (DPS) / Ruptor', elemento: 'Hielo / Trueno / Fuego', arma: 'Grimorio / Varita / Bastón', rareza: 'SSR', historia: 'El Jabalí de la Gula, la maga más grande de Britannia, famosa por su dominio arcano y su insaciable sed de conocimiento.' },
+  { id: 'seranox', nombre: 'Seranox', imagen: 'Seranox.webp', rol: 'Soporte / Ruptor', elemento: 'Fuego / Hielo', arma: 'Grimorio / Nunchakus / Estoque', rareza: 'SSR', historia: 'Especialista original de Seven Deadly Sins: Origin que potencia equipos de fuego y controla el flujo de los estallidos.' },
+]
+
+// Roster momentáneo para Tier List: agrega aquí cualquier imagen extra que tengas en /personajes/
+const extrasTierList = [
+  { id: 'arthur', nombre: 'Arthur', imagen: 'Arthur.webp', rareza: 'SSR' },
+  { id: 'howzer', nombre: 'Howzer', imagen: 'Howzer.webp', rareza: 'SR' },
+  { id: 'gilthunder', nombre: 'Gilthunder', imagen: 'Gilthunder.webp', rareza: 'SR' },
+  { id: 'hendrickson', nombre: 'Hendrickson', imagen: 'Hendrickson.webp', rareza: 'SSR' },
+  { id: 'tristan', nombre: 'Tristan', imagen: 'Tristan.webp', rareza: 'SSR' },
+]
+
+const personajesTier = [
+  ...personajes,
+  ...extrasTierList.filter(ext => !personajes.some(p => p.id === ext.id)),
 ]
 
 const niveles = [
@@ -764,14 +643,16 @@ function App() {
     }
   }
 
-  const disponibles = personajes.filter(
+  const disponibles = personajesTier.filter(
     personaje =>
       !ubicaciones[personaje.id] &&
       personaje.nombre.toLowerCase().includes(busqueda.toLowerCase())
   )
 
-  const personajesPotenciales = personajes.filter(personaje =>
-    personaje.nombre.toLowerCase().includes(busquedaPotencial.toLowerCase())
+  const personajesPotenciales = personajes.filter(
+    personaje =>
+      personaje.rareza !== 'SR' &&
+      personaje.nombre.toLowerCase().includes(busquedaPotencial.toLowerCase())
   )
 
   function tarjeta(personaje, colocado = false) {
@@ -784,6 +665,9 @@ function App() {
         onDoubleClick={() => {
           if (colocado) devolverPersonaje(personaje.id)
         }}
+        onError={e => {
+          e.currentTarget.style.display = 'none'
+        }}
         title={
           colocado
             ? 'Arrastra para cambiar de nivel o haz doble clic para devolverlo'
@@ -795,6 +679,9 @@ function App() {
           alt={personaje.nombre}
           className="retrato-personaje"
           draggable="false"
+          onError={e => {
+            e.currentTarget.src = '/channels4_profile.jpg'
+          }}
         />
         <strong>{personaje.nombre}</strong>
       </div>
@@ -871,152 +758,156 @@ function App() {
           </div>
         </section>
 
+        {/* ENCICLOPEDIA SPLIT EDITORIAL */}
         <section className="encyclopedia-section" id="personajes">
           <div className="encyclopedia-heading">
             <span>✦ ARCHIVO DE LEYENDAS ✦</span>
             <h2>Enciclopedia de personajes</h2>
             <p>
-              Descubre a los héroes y leyendas de Seven Deadly Sins: Origin.
+              Retrato de archivo a la izquierda · Estadísticas, lore y maestrías a la derecha.
             </p>
           </div>
 
-          <div className="cinematic-stage">
-            <div className="cinematic-glow"></div>
+          <div className="encyclopedia-split">
+            <div className="cinematic-stage">
+              <div className="cinematic-glow"></div>
 
-            <div className="cinematic-counter">
-              <span>ARCHIVO MAHU</span>
-              <strong>
-                {String(personajeActivo + 1).padStart(2, '0')}
-                <small> / {String(personajes.length).padStart(2, '0')}</small>
-              </strong>
-            </div>
-
-            <button
-              className="cinematic-arrow cinematic-prev"
-              onClick={personajeAnterior}
-              aria-label="Personaje anterior"
-            >
-              ‹
-            </button>
-
-            <div className="cinematic-character">
-              <img
-                key={personajeActual.id}
-                src={`/personajes/${personajeActual.imagen}`}
-                alt={personajeActual.nombre}
-              />
-            </div>
-
-            <button
-              className="cinematic-arrow cinematic-next"
-              onClick={personajeSiguiente}
-              aria-label="Personaje siguiente"
-            >
-              ›
-            </button>
-
-            <div className="cinematic-info">
-              <span>✧ PERSONAJE DESTACADO · {personajeActual.rareza} ✧</span>
-              <h3>{personajeActual.nombre}</h3>
-            </div>
-
-            <div className="cinematic-decoration">
-              <span>✦</span>
-              <span>✧</span>
-              <span>✦</span>
-            </div>
-          </div>
-
-          <div className="cinematic-details-card">
-            <div className="details-header">
-              <span>✦ FICHA DEL PERSONAJE · {personajeActual.rareza}</span>
-            </div>
-
-            <div className="details-grid">
-              <div className="detail-item">
-                <small>RAREZA</small>
-                <strong>{personajeActual.rareza}</strong>
+              <div className="cinematic-counter">
+                <span>ARCHIVO MAHU</span>
+                <strong>
+                  {String(personajeActivo + 1).padStart(2, '0')}
+                  <small> / {String(personajes.length).padStart(2, '0')}</small>
+                </strong>
               </div>
-              <div className="detail-item">
-                <small>ROL</small>
-                <strong>{personajeActual.rol}</strong>
+
+              <button
+                className="cinematic-arrow cinematic-prev"
+                onClick={personajeAnterior}
+                aria-label="Personaje anterior"
+              >
+                ‹
+              </button>
+
+              <div className="cinematic-character">
+                <img
+                  key={personajeActual.id}
+                  src={`/personajes/${personajeActual.imagen}`}
+                  alt={personajeActual.nombre}
+                />
               </div>
-              <div className="detail-item">
-                <small>ELEMENTO</small>
-                <strong>{personajeActual.elemento}</strong>
+
+              <button
+                className="cinematic-arrow cinematic-next"
+                onClick={personajeSiguiente}
+                aria-label="Personaje siguiente"
+              >
+                ›
+              </button>
+
+              <div className="cinematic-info">
+                <span>✧ PERSONAJE DESTACADO · {personajeActual.rareza} ✧</span>
+                <h3>{personajeActual.nombre}</h3>
               </div>
-              <div className="detail-item">
-                <small>ARMA</small>
-                <strong>{personajeActual.arma}</strong>
+
+              <div className="cinematic-decoration">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
               </div>
             </div>
 
-            {personajeActual.stats && (
-              <div className="stats-strip">
-                {[
-                  ['PS', personajeActual.stats.hp],
-                  ['ATQ', personajeActual.stats.atk],
-                  ['DEF', personajeActual.stats.def],
-                  ['VEL', personajeActual.stats.spd],
-                  ['PREC', personajeActual.stats.accuracy],
-                  ['BLOQ', personajeActual.stats.block],
-                  ['CRÍT %', personajeActual.stats.crit],
-                ].map(([etiqueta, valor]) => (
-                  <div className="stat-chip" key={etiqueta}>
-                    <small>{etiqueta}</small>
-                    <strong>{valor}</strong>
-                  </div>
-                ))}
+            <div className="cinematic-details-card">
+              <div className="details-header">
+                <span>✦ FICHA DEL PERSONAJE · {personajeActual.rareza}</span>
+                <h3>{personajeActual.nombre}</h3>
               </div>
-            )}
 
-            {personajeActual.pasivaAventura && (
-              <div className="adventure-box">
-                <small>PASIVA DE AVENTURA · {personajeActual.pasivaAventura.nombre}</small>
-                <p>{personajeActual.pasivaAventura.descripcion}</p>
-              </div>
-            )}
-
-            <div className="details-lore">
-              <small>HISTORIA Y RESEÑA</small>
-              <p>{personajeActual.historia}</p>
-            </div>
-
-            {maestriasActuales.length > 0 && maestriaSeleccionada && (
-              <div className="masteries-block">
-                <div className="masteries-tabs">
-                  {maestriasActuales.map((m, idx) => (
-                    <button
-                      key={m.arma}
-                      type="button"
-                      className={`mastery-tab ${idx === maestriaActiva ? 'is-active' : ''}`}
-                      onClick={() => setMaestriaActiva(idx)}
-                    >
-                      <strong>{m.arma}</strong>
-                      <span>{m.rol} · {m.elemento}</span>
-                    </button>
-                  ))}
+              <div className="details-grid">
+                <div className="detail-item">
+                  <small>RAREZA</small>
+                  <strong>{personajeActual.rareza}</strong>
                 </div>
+                <div className="detail-item">
+                  <small>ROL</small>
+                  <strong>{personajeActual.rol}</strong>
+                </div>
+                <div className="detail-item">
+                  <small>ELEMENTO</small>
+                  <strong>{personajeActual.elemento}</strong>
+                </div>
+                <div className="detail-item">
+                  <small>ARMA</small>
+                  <strong>{personajeActual.arma}</strong>
+                </div>
+              </div>
 
-                <div className="skills-list">
-                  {maestriaSeleccionada.habilidades.map(skill => (
-                    <div
-                      key={`${maestriaSeleccionada.arma}-${skill.tipo}-${skill.nombre}`}
-                      className="skill-card"
-                    >
-                      <div className="skill-head">
-                        <div>
-                          <span className="skill-type">{skill.tipo}</span>
-                          <h4>{skill.nombre}</h4>
-                        </div>
-                        {skill.meta && <span className="skill-meta">{skill.meta}</span>}
-                      </div>
-                      <p>{skill.descripcion}</p>
+              {personajeActual.stats && (
+                <div className="stats-strip">
+                  {[
+                    ['PS', personajeActual.stats.hp],
+                    ['ATQ', personajeActual.stats.atk],
+                    ['DEF', personajeActual.stats.def],
+                    ['VEL', personajeActual.stats.spd],
+                    ['PREC', personajeActual.stats.accuracy],
+                    ['BLOQ', personajeActual.stats.block],
+                    ['CRÍT %', personajeActual.stats.crit],
+                  ].map(([etiqueta, valor]) => (
+                    <div className="stat-chip" key={etiqueta}>
+                      <small>{etiqueta}</small>
+                      <strong>{valor}</strong>
                     </div>
                   ))}
                 </div>
+              )}
+
+              {personajeActual.pasivaAventura && (
+                <div className="adventure-box">
+                  <small>PASIVA DE AVENTURA · {personajeActual.pasivaAventura.nombre}</small>
+                  <p>{personajeActual.pasivaAventura.descripcion}</p>
+                </div>
+              )}
+
+              <div className="details-lore">
+                <small>HISTORIA Y RESEÑA</small>
+                <p>{personajeActual.historia}</p>
               </div>
-            )}
+
+              {maestriasActuales.length > 0 && maestriaSeleccionada && (
+                <div className="masteries-block">
+                  <div className="masteries-tabs">
+                    {maestriasActuales.map((m, idx) => (
+                      <button
+                        key={m.arma}
+                        type="button"
+                        className={`mastery-tab ${idx === maestriaActiva ? 'is-active' : ''}`}
+                        onClick={() => setMaestriaActiva(idx)}
+                      >
+                        <strong>{m.arma}</strong>
+                        <span>{m.rol} · {m.elemento}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="skills-list">
+                    {maestriaSeleccionada.habilidades.map(skill => (
+                      <div
+                        key={`${maestriaSeleccionada.arma}-${skill.tipo}-${skill.nombre}`}
+                        className="skill-card"
+                      >
+                        <div className="skill-head">
+                          <div>
+                            <span className="skill-type">{skill.tipo}</span>
+                            <h4>{skill.nombre}</h4>
+                          </div>
+                          {skill.meta && <span className="skill-meta">{skill.meta}</span>}
+                        </div>
+                        <p>{skill.descripcion}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </section>
 
@@ -1024,7 +915,7 @@ function App() {
           <div className="section-heading">
             <span>✦ CREADOR MAHU</span>
             <h2>Construye tu propia leyenda.</h2>
-            <p>Organiza a tus personajes y crea tu clasificación.</p>
+            <p>Todos los personajes disponibles (SSR + SR + extras temporales).</p>
           </div>
 
           <div className="tier-editor">
@@ -1089,7 +980,7 @@ function App() {
                       {nivel.nombre}
                     </div>
                     <div className="tier-slots">
-                      {personajes
+                      {personajesTier
                         .filter(p => ubicaciones[p.id] === nivel.id)
                         .map(p => tarjeta(p, true))}
                       <span className="drop-hint">
@@ -1106,7 +997,7 @@ function App() {
                 <span className="editor-label">COLECCIÓN DE PERSONAJES</span>
                 <h3>Personajes disponibles</h3>
                 <span className="character-count">
-                  {disponibles.length} disponibles de {personajes.length}
+                  {disponibles.length} disponibles de {personajesTier.length}
                 </span>
               </div>
               <input
@@ -1134,8 +1025,7 @@ function App() {
             <span>✦ REGISTRO DE LA ORDEN</span>
             <h2>Potenciales de tu cuenta.</h2>
             <p>
-              Escribe solo el número (0 a 10) y la P se añade sola. Deja vacío
-              lo que no tengas.
+              Solo personajes SSR. Escribe el número (0 a 10) y la P se añade sola.
             </p>
           </div>
 
@@ -1153,7 +1043,7 @@ function App() {
                   className="search-input potenciales-search"
                   value={busquedaPotencial}
                   onChange={e => setBusquedaPotencial(e.target.value)}
-                  placeholder="Buscar personaje..."
+                  placeholder="Buscar personaje SSR..."
                 />
               </div>
 
